@@ -21,6 +21,7 @@ jobs:
             --exclude='.*' \
             --exclude='upload_staging' \
             --include='*/' \
+            --include='sharing/0424aimoneychain' \
             --include='*.html' \
             --include='*.css' \
             --include='*.js' \
@@ -49,6 +50,16 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --destination \$web \
               --source upload_staging \
+              --overwrite \
+              --no-progress
+
+            az storage blob upload \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --container-name \$web \
+              --name sharing/0424aimoneychain \
+              --file upload_staging/sharing/0424aimoneychain \
+              --content-type text/html \
               --overwrite \
               --no-progress
 
