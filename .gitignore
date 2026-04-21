@@ -1,0 +1,69 @@
+# ===== deps =====
+node_modules/
+.pnpm-store/
+*.log
+
+# keep lock
+!pnpm-lock.yaml
+!package-lock.json
+!yarn.lock
+
+# ===== python =====
+__pycache__/
+*.py[cod]
+*.so
+
+# venv
+.venv/
+venv/
+env/
+
+# ===== build =====
+dist/
+build/
+out/
+coverage/
+htmlcov/
+
+# ===== cache =====
+.cache/
+.turbo/
+.parcel-cache/
+.eslintcache
+.pytest_cache/
+.mypy_cache/
+
+# ===== test =====
+.nyc_output/
+.jest/
+
+# ===== env =====
+.env
+.env.*
+!.env.example
+
+# ===== editor =====
+.vscode/
+.idea/
+*.swp
+*~
+
+# ===== os =====
+.DS_Store
+Thumbs.db
+
+# ===== misc =====
+tmp/
+temp/
+*.pid
+*.seed
+
+# ===== ai agent / codex =====
+.claude/
+.claude.json
+AGENTS.*
+CLAUDE.md
+
+# ===== logs =====
+logs/
+*.log

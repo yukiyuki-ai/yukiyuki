@@ -1,0 +1,36 @@
+name: Azure Blob Storage - yukiyuki-ai
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_and_deploy_job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          submodules: true
+          lfs: false
+
+      - name: Filter dot files to staging
+        run: |
+          mkdir -p upload_staging
+          rsync -av --exclude='.*' --exclude='upload_staging' . upload_staging/
+
+      - name: Upload to Azure Blob Storage
+        uses: azure/CLI@v1
+        with:
+          azcliversion: latest
+          inlineScript: |
+            echo "Uploading..."
+            az storage blob upload-batch \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --destination \$web \
+              --source upload_staging \
+              --overwrite \
+              --no-progress
+
+            echo "Deployment complete!"
