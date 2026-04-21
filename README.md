@@ -1,27 +1,27 @@
-# yukiyuki
+# yukiyuki.ai
 
-Yuki Liu 的个人静态分享站点，用来托管对外演讲 / 分享用的单文件 HTML。
+Yuki Liu 的个人静态网站仓库。
+
+当前根目录首页 `index.html` 是 `yukiyuki.ai` 的主首页：一个单页、双语、可直接上线的 personal editorial homepage / living profile / under-construction creative lab。
 
 ## 目录结构
 
-- `index.html`：站点首页，列出当前可访问的页面路径。
-- `sharing/`：对外分享的具体页面与素材，每个分享文件用同名前缀自成一组。
-  - `sharing/0424aimoneychain.html`：《当 AI 开始用钱》演示文稿（单文件 HTML，内联 CSS/JS）。
-  - `sharing/0424aimoneychain.md`：该演示的结构说明与替换指引。
-  - `sharing/yuki-wechat-qr-0415.jpg` / `.png`：演示第 2 页使用的公众号二维码。
-- `.github/workflows/deploy-prod.yml`：main 分支推送后自动部署到 Azure Blob Storage 静态站点 `$web` 容器。
+- `index.html`：站点首页，也就是 `yukiyuki.ai` 的首页本体。
+- `sharing/`：独立分享页与素材，适合演讲、notes、活动后内容等单文件页面。
+  - `sharing/0424aimoneychain.html`：公开分享页《当 AI 开始用钱》。
+  - `sharing/0424aimoneychain.md`：该分享页的结构说明。
+  - `sharing/yuki-wechat-qr-0415.jpg` / `.png`：相关素材。
+- `.github/workflows/deploy-prod.yml`：推送 `main` 后自动部署静态站点内容。
 
 ## 本地预览
 
-所有页面都是零依赖静态文件，直接用浏览器打开即可：
+这是一个零依赖静态站，直接打开即可：
 
 ```bash
 open index.html
-# 或者
-open sharing/0424aimoneychain.html
 ```
 
-如果需要通过 http:// 访问（某些浏览器对 `file://` 的相对路径更严格）：
+如果需要通过 `http://` 预览：
 
 ```bash
 python3 -m http.server 8000
@@ -31,10 +31,10 @@ python3 -m http.server 8000
 
 ## 部署
 
-推送到 `main` 会触发 `deploy-prod.yml`：把仓库里的 HTML / CSS / JS / 图片 / 字体等静态资源同步到 Azure Blob Storage 的 `$web` 容器。Markdown、日志、jsonl 等非站点资源不会被上传（由 workflow 里的 include/exclude 规则控制）。
+推送到 `main` 会触发 GitHub Actions，把静态站资源同步到 Azure Blob Storage 的 `$web` 容器。
 
-## 新增一个分享页
+## 后续扩展建议
 
-1. 在 `sharing/` 下新增 HTML（建议文件名带日期前缀，例如 `0424xxx.html`），相关素材和说明文件用相同前缀区分。
-2. 把链接加到根目录 `index.html` 的列表里。
-3. 推送 `main`，等待 GitHub Actions 跑完即可。
+- 首页继续在 `index.html` 上迭代，适合保持轻量和快速上线。
+- 新增独立内容时，优先放到 `sharing/` 下，再从首页卡片或导航链接过去。
+- 如果后面要扩展为多页站，可以保留当前首页作为 root landing page，再增加 `writing/`、`talks/`、`friends/` 等目录。
