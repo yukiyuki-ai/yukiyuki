@@ -52,6 +52,7 @@
       place-items: center;
       padding: 24px;
       scroll-snap-align: start;
+      perspective: 1600px;
     }
 
     .canvas {
@@ -70,6 +71,16 @@
       box-shadow: var(--shadow);
       overflow: hidden;
       position: relative;
+      opacity: 0.78;
+      transform: translateY(26px) scale(0.986);
+      filter: saturate(0.92) brightness(0.94);
+      transition:
+        opacity 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 420ms ease,
+        box-shadow 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform, opacity, filter;
     }
 
     .canvas::before {
@@ -82,6 +93,46 @@
       background-size: 56px 56px;
       mask-image: linear-gradient(180deg, rgba(0,0,0,0.52), transparent 66%);
       pointer-events: none;
+      opacity: 0.78;
+      transform: translate3d(0, 14px, 0) scale(1.012);
+      transition:
+        opacity 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 760ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform, opacity;
+    }
+
+    .slide.is-active .canvas {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: saturate(1) brightness(1);
+      box-shadow: 0 28px 96px rgba(0, 0, 0, 0.4);
+    }
+
+    .slide.is-active .canvas::before {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .slide.is-incoming .canvas {
+      opacity: 0.86;
+      transform: translateY(34px) scale(0.982);
+      filter: saturate(0.94) brightness(0.96);
+    }
+
+    .slide.is-incoming .canvas::before {
+      opacity: 0.74;
+      transform: translate3d(0, 24px, 0) scale(1.018);
+    }
+
+    .slide.is-outgoing .canvas {
+      opacity: 0.72;
+      transform: translateY(-18px) scale(0.992);
+      filter: saturate(0.9) brightness(0.92);
+    }
+
+    .slide.is-outgoing .canvas::before {
+      opacity: 0.62;
+      transform: translate3d(0, -12px, 0) scale(1.006);
     }
 
     .slide.dark .canvas {
@@ -976,10 +1027,29 @@
     .slide.is-active .layer-label.green,
     .slide.is-active .layer-label.green + .layer-card { animation-delay: 580ms; }
 
+    .stage-rail,
+    .maturity-caption,
+    .maturity-marker {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .slide.is-active .stage-rail {
+      animation: softScaleIn 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 260ms forwards;
+    }
+
+    .slide.is-active .maturity-caption {
+      animation: fadeRise 720ms cubic-bezier(0.2, 0.8, 0.2, 1) 820ms forwards;
+    }
+
+    .slide.is-active .maturity-marker {
+      animation: fadeRise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 980ms forwards;
+    }
+
     .slide.is-active .stage.now {
       animation-name: fadeRise, pulseGlow;
       animation-duration: 720ms, 2600ms;
-      animation-delay: 430ms, 1400ms;
+      animation-delay: 520ms, 1500ms;
       animation-fill-mode: forwards, none;
       animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1), ease-in-out;
       animation-iteration-count: 1, infinite;
@@ -992,6 +1062,22 @@
     .slide.is-active .closing-visual path[stroke="url(#waterGlow)"] {
       animation: waterShift 7.5s ease-in-out infinite;
       transform-box: fill-box;
+    }
+
+    .slide.is-active.closing .main > h2 {
+      animation-delay: 120ms;
+    }
+
+    .slide.is-active.closing .main > .closing-statement:first-of-type {
+      animation-delay: 260ms;
+    }
+
+    .slide.is-active.closing .main > .closing-statement:last-of-type {
+      animation-delay: 400ms;
+    }
+
+    .slide.is-active.closing .main > .final-question {
+      animation-delay: 620ms;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1027,6 +1113,9 @@
       .slide .main > .bottom-judgment,
       .slide .main > .closing-statement,
       .slide .main > .final-question,
+      .stage-rail,
+      .maturity-caption,
+      .maturity-marker,
       .identity-item,
       .matrix-cell,
       .scene-row:not(.header),
@@ -1039,6 +1128,13 @@
       .stage {
         opacity: 1;
         transform: none;
+      }
+
+      .canvas,
+      .canvas::before {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
       }
     }
 
@@ -1512,6 +1608,8 @@
       const progressBar = document.getElementById("progressBar");
       let current = 0;
       let wheelLock = false;
+      let transitionTimer = null;
+      const transitionDuration = 640;
 
       function clamp(index) {
         return Math.max(0, Math.min(slides.length - 1, index));
@@ -1521,15 +1619,39 @@
         progressBar.style.width = ((index + 1) / slides.length) * 100 + "%";
       }
 
-      function setActiveSlide(index) {
+      function setActiveSlide(index, previousIndex = null) {
+        if (transitionTimer) {
+          window.clearTimeout(transitionTimer);
+          transitionTimer = null;
+        }
+
         slides.forEach((slide, slideIndex) => {
-          slide.classList.toggle("is-active", slideIndex === index);
+          slide.classList.remove("is-active", "is-incoming", "is-outgoing");
+          if (slideIndex === index) {
+            slide.classList.add("is-active");
+            if (previousIndex !== null && previousIndex !== index) {
+              slide.classList.add("is-incoming");
+            }
+          } else if (previousIndex !== null && slideIndex === previousIndex) {
+            slide.classList.add("is-outgoing");
+          }
         });
+
+        if (previousIndex !== null && previousIndex !== index) {
+          transitionTimer = window.setTimeout(() => {
+            slides.forEach((slide) => {
+              slide.classList.remove("is-incoming", "is-outgoing");
+            });
+            transitionTimer = null;
+          }, transitionDuration);
+        }
       }
 
       function go(index) {
-        current = clamp(index);
-        setActiveSlide(current);
+        const nextIndex = clamp(index);
+        const previousIndex = current;
+        current = nextIndex;
+        setActiveSlide(current, previousIndex);
         slides[current].scrollIntoView({ behavior: "smooth", block: "start" });
         updateProgress(current);
       }
@@ -1545,8 +1667,14 @@
             bestIndex = index;
           }
         });
-        current = bestIndex;
-        setActiveSlide(current);
+        if (bestIndex !== current) {
+          const previousIndex = current;
+          current = bestIndex;
+          setActiveSlide(current, previousIndex);
+          updateProgress(current);
+          return;
+        }
+
         updateProgress(current);
       }
 
