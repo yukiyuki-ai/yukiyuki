@@ -1193,13 +1193,57 @@
     <section class="slide dark closing" data-title="结尾">
       <div class="canvas">
         <svg class="closing-visual" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect x="140" y="208" width="1320" height="500" rx="34" fill="none" stroke="#F8E3B0" stroke-width="20"/>
-          <rect x="236" y="286" width="1128" height="344" rx="26" fill="none" stroke="#5B9BEB" stroke-width="14"/>
-          <path d="M230 630 C398 504, 526 418, 702 420 C868 422, 966 530, 1130 526 C1262 522, 1356 454, 1440 386" fill="none" stroke="#F8E3B0" stroke-width="42" stroke-linecap="round"/>
-          <path d="M238 624 C380 566, 500 558, 650 566 C840 576, 940 662, 1088 640 C1224 620, 1320 536, 1400 448" fill="none" stroke="#5B9BEB" stroke-width="28" stroke-linecap="round"/>
-          <circle cx="554" cy="520" r="78" fill="none" stroke="#F8E3B0" stroke-width="16"/>
-          <circle cx="1118" cy="534" r="78" fill="none" stroke="#5B9BEB" stroke-width="16"/>
-          <path d="M660 286 L800 138 L940 286" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="waterGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5B9BEB" stop-opacity="0.55"/>
+              <stop offset="52%" stop-color="#F4F7FB" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#F4A62A" stop-opacity="0.52"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="transparent"/>
+          <g opacity="0.82">
+            <circle cx="245" cy="148" r="42" fill="none" stroke="#F4A62A" stroke-width="7"/>
+            <path d="M245 88 v-18 M245 226 v18 M185 148 h-18 M305 148 h18 M203 106 l-12 -12 M287 190 l12 12 M287 106 l12 -12 M203 190 l-12 12" fill="none" stroke="#F4A62A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M1320 104 q32 22 12 60 q-16 28 -50 30 q26 -12 30 -40 q4 -30 -18 -50 q12 -4 26 0z" fill="none" stroke="#DCE7F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="1392" cy="112" r="7" fill="none" stroke="#DCE7F8" stroke-width="4"/>
+            <circle cx="1434" cy="156" r="8" fill="none" stroke="#DCE7F8" stroke-width="4"/>
+            <circle cx="1366" cy="182" r="6" fill="none" stroke="#DCE7F8" stroke-width="4"/>
+          </g>
+
+          <g opacity="0.88">
+            <path d="M72 712 C238 654, 364 650, 490 672 C596 690, 648 726, 724 728" fill="none" stroke="#5B9BEB" stroke-width="20" stroke-linecap="round"/>
+            <path d="M876 728 C1030 734, 1148 700, 1270 672 C1382 646, 1472 652, 1560 690" fill="none" stroke="#F4A62A" stroke-width="18" stroke-linecap="round"/>
+            <path d="M520 652 C636 628, 720 624, 812 634 C916 646, 986 678, 1088 680" fill="none" stroke="url(#waterGlow)" stroke-width="28" stroke-linecap="round"/>
+            <path d="M520 690 C636 666, 720 662, 812 672 C916 684, 986 716, 1088 718" fill="none" stroke="url(#waterGlow)" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
+          </g>
+
+          <g transform="translate(162 218)" opacity="0.9">
+            <path d="M0 258 h388 v126 h-388 z" fill="rgba(91,155,235,0.10)" stroke="#5B9BEB" stroke-width="8"/>
+            <path d="M26 258 v-86 h76 v86 M116 258 v-126 h96 v126 M244 258 v-96 h66 v96 M320 258 v-120 h48 v120" fill="none" stroke="#5B9BEB" stroke-width="8"/>
+            <path d="M26 172 l38 -38 l38 38 M278 162 l33 -44 l33 44 M344 138 l24 -28 l24 28" fill="none" stroke="#5B9BEB" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M0 216 h388 M38 216 v-26 h44 v26 M118 216 v-26 h54 v26 M242 216 v-26 h44 v26 M328 216 v-26 h34 v26" fill="none" stroke="#5B9BEB" stroke-width="8"/>
+            <path d="M154 384 q42 -126 116 -126 q78 0 118 126" fill="none" stroke="#5B9BEB" stroke-width="8"/>
+            <circle cx="250" cy="52" r="44" fill="none" stroke="#5B9BEB" stroke-width="8"/>
+            <path d="M250 26 v28 M236 52 h28 M238 38 q14 -10 24 0" fill="none" stroke="#5B9BEB" stroke-width="7" stroke-linecap="round"/>
+            <text x="158" y="210" fill="#D9E8FB" font-size="50" font-weight="700" font-family="Arial, sans-serif">AI</text>
+          </g>
+
+          <g transform="translate(1014 224)" opacity="0.92">
+            <path d="M0 252 h372 v132 h-372 z" fill="rgba(244,166,42,0.10)" stroke="#F4A62A" stroke-width="8"/>
+            <path d="M24 252 v-88 h72 v88 M114 252 v-124 h106 v124 M258 252 v-102 h70 v102 M328 252 v-116 h44 v116" fill="none" stroke="#F4A62A" stroke-width="8"/>
+            <path d="M24 164 l36 -34 l36 34 M274 150 l35 -40 l35 40 M328 136 l22 -26 l22 26" fill="none" stroke="#F4A62A" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M0 212 h372 M30 212 v-24 h44 v24 M114 212 v-24 h52 v24 M258 212 v-24 h42 v24 M326 212 v-24 h30 v24" fill="none" stroke="#F4A62A" stroke-width="8"/>
+            <path d="M140 384 q34 -116 104 -116 q72 0 108 116" fill="none" stroke="#F4A62A" stroke-width="8"/>
+            <circle cx="204" cy="46" r="46" fill="none" stroke="#F4A62A" stroke-width="8"/>
+            <text x="178" y="62" fill="#F8E3B0" font-size="56" font-weight="700" font-family="Arial, sans-serif">B</text>
+            <text x="146" y="220" fill="#F8E3B0" font-size="40" font-weight="700" font-family="Arial, sans-serif">Crypto</text>
+          </g>
+
+          <g opacity="0.76">
+            <path d="M616 600 h112 l46 56 h-194 z" fill="none" stroke="#E7EEF8" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M826 600 h118 l-44 56 h-198 z" fill="none" stroke="#F8E3B0" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M762 676 q20 -18 46 0 q-18 18 -46 0z" fill="none" stroke="#DCE7F8" stroke-width="7"/>
+          </g>
         </svg>
         <div class="label-row"><div class="kicker">CLOSING</div></div>
         <div class="main">
