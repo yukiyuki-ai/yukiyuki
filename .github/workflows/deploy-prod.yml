@@ -14,10 +14,29 @@ jobs:
           submodules: true
           lfs: false
 
-      - name: Filter dot files to staging
+      - name: Stage static site assets
         run: |
           mkdir -p upload_staging
-          rsync -av --exclude='.*' --exclude='upload_staging' . upload_staging/
+          rsync -av --prune-empty-dirs \
+            --exclude='.*' \
+            --exclude='upload_staging' \
+            --include='*/' \
+            --include='*.html' \
+            --include='*.css' \
+            --include='*.js' \
+            --include='*.mjs' \
+            --include='*.jpg' \
+            --include='*.jpeg' \
+            --include='*.png' \
+            --include='*.gif' \
+            --include='*.webp' \
+            --include='*.svg' \
+            --include='*.ico' \
+            --include='*.pdf' \
+            --include='*.woff' \
+            --include='*.woff2' \
+            --exclude='*' \
+            . upload_staging/
 
       - name: Upload to Azure Blob Storage
         uses: azure/CLI@v1

@@ -93,7 +93,7 @@ Yuki Liu 刘雨晴｜Stablehunter CEO｜连续创业者
 yuki-wechat-qr-0415.jpg
 ```
 
-当前二维码使用同目录图片 `yuki-wechat-qr-0415.jpg`。如需替换，可改成：
+当前二维码使用 `sharing/yuki-wechat-qr-0415.jpg`。如需替换，可改成：
 
 ```html
 <img src="你的二维码图片路径" alt="公众号二维码" style="width:210px;height:210px;object-fit:cover;">
@@ -152,7 +152,7 @@ yuki-wechat-qr-0415.jpg
 
 - 已从 15 页升级为 17 页。
 - 已新增三块关键支点：关于我、AI Payment 五阶段、跨境支付现实问题。
-- “关于我”页已使用 openclaw-talk-yuki-0415.html 中的真实介绍信息，并引用 `yuki-wechat-qr-0415.jpg` 作为二维码。
+- “关于我”页已使用 openclaw-talk-yuki-0415.html 中的真实介绍信息，并引用 `sharing/yuki-wechat-qr-0415.jpg` 作为二维码。
 - 已按新增要求加入“稳定币支付：旧体系补充还是新金融范式起点”关键判断页。
 - 全场顺序已重排为：谁在讲 → 问题是什么 → 历史原点 → 当前阶段 → 为什么跨境支付先痛 → 稳定币场景 → 概念澄清 → 三层基础设施 → 律所视角收束。
 - 已将概念澄清页改为 Machine Payment / Agentic Payment / Smart Contract Payment 三者关系页，未使用 Oracle。
