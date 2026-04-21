@@ -2,13 +2,13 @@
 
 ## 文件结构
 
-- `ai-money-chain-finance-presentation.html`：单文件 HTML 演示文稿，CSS 和 JS 内联，可直接本地打开。
-- `README.md`：当前说明文件。
-- `README_ai_money_presentation.md`：主题说明副本，内容与本文件同步。
+- `0424aimoneychain.html`：单文件 HTML 演示文稿，CSS 和 JS 内联，可直接本地打开。
+- `yuki-wechat-qr-0415.jpg` / `yuki-wechat-qr-0415.png`：演示第 2 页使用的公众号二维码。
+- `0424aimoneychain.md`：当前说明文件（与该演示一一对应）。
 
 ## 如何打开
 
-直接双击 `ai-money-chain-finance-presentation.html`，或用浏览器打开。
+直接双击 `0424aimoneychain.html`，或用浏览器打开。
 
 演示控制：
 
@@ -93,7 +93,7 @@ Yuki Liu 刘雨晴｜Stablehunter CEO｜连续创业者
 yuki-wechat-qr-0415.jpg
 ```
 
-当前二维码使用 `sharing/yuki-wechat-qr-0415.jpg`。如需替换，可改成：
+当前二维码使用同目录下的 `yuki-wechat-qr-0415.jpg`。如需替换，可改成：
 
 ```html
 <img src="你的二维码图片路径" alt="公众号二维码" style="width:210px;height:210px;object-fit:cover;">

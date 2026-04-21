@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yukiyuki — 分享页索引</title>
+  <style>
+    :root {
+      --bg: #080b10;
+      --panel: rgba(255, 255, 255, 0.065);
+      --panel-strong: rgba(255, 255, 255, 0.105);
+      --line: rgba(255, 255, 255, 0.16);
+      --line-soft: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fb;
+      --muted: #aeb7c6;
+      --gold: #d8b866;
+      --cyan: #68d7cf;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    }
+
+    body {
+      background:
+        linear-gradient(115deg, rgba(216, 184, 102, 0.05), transparent 34%),
+        linear-gradient(245deg, rgba(104, 215, 207, 0.06), transparent 36%),
+        var(--bg);
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+    }
+
+    main {
+      width: min(100%, 720px);
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    ul.pages {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    ul.pages a {
+      display: block;
+      padding: 18px 20px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+    }
+
+    ul.pages a:hover {
+      border-color: var(--cyan);
+      background: var(--panel-strong);
+      transform: translateY(-1px);
+    }
+
+    .title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .title strong {
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    .title code {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>索引</h1>
+    </header>
+
+    <section>
+      <h2>分享页</h2>
+      <ul class="pages">
+        <li>
+          <a href="sharing/0424aimoneychain.html">
+            <div class="title">
+              <strong>当 AI 开始用钱</strong>
+              <code>/sharing/0424aimoneychain.html</code>
+            </div>
+            <p class="desc">从跨境支付到链上金融基础设施的演讲演示文稿（2025-04-24）。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; Yuki Liu. 版权所有。
+    </footer>
+  </main>
+</body>
+</html>
