@@ -6,19 +6,17 @@
   <title>当 AI 开始用钱：从跨境支付到链上金融基础设施</title>
   <style>
     :root {
-      --bg: #FAFBFD;
-      --ink: #1F2937;
-      --muted: #5B6573;
-      --line: #DDE4EF;
-      --line-strong: #C7D3E5;
-      --panel: #FFFFFF;
-      --soft-blue: #EAF3FF;
+      --bg: #0C1017;
+      --ink: #F4F7FB;
+      --muted: #AEB8C6;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.22);
       --blue: #5B9BEB;
-      --blue-deep: #1E3A5F;
+      --blue-deep: #D9E8FB;
       --orange: #F4A62A;
       --orange-soft: #F8E3B0;
       --green: #63C596;
-      --shadow: 0 22px 70px rgba(30, 58, 95, 0.14);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
     }
 
     * { box-sizing: border-box; }
@@ -36,9 +34,9 @@
 
     body {
       background:
-        linear-gradient(115deg, rgba(91, 155, 235, 0.10), transparent 32%),
-        linear-gradient(245deg, rgba(244, 166, 42, 0.11), transparent 34%),
-        var(--bg);
+        radial-gradient(circle at 12% 14%, rgba(91, 155, 235, 0.10), transparent 24%),
+        radial-gradient(circle at 88% 18%, rgba(244, 166, 42, 0.08), transparent 26%),
+        linear-gradient(180deg, #0C1017, #121823 58%, #0C1017);
     }
 
     .deck {
@@ -65,8 +63,9 @@
       gap: 18px;
       padding: 38px 52px 30px;
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.96), rgba(250,251,253,0.98)),
-        var(--panel);
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+        linear-gradient(180deg, rgba(91,155,235,0.05), transparent 24%),
+        linear-gradient(135deg, #171D27, #111721 72%);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
       overflow: hidden;
@@ -78,20 +77,19 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(30, 58, 95, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 58, 95, 0.035) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
       background-size: 56px 56px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.32), transparent 62%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.52), transparent 66%);
       pointer-events: none;
     }
 
     .slide.dark .canvas {
-      color: #F7FAFF;
       border-color: rgba(255,255,255,0.18);
       background:
-        radial-gradient(circle at 18% 18%, rgba(91,155,235,0.22), transparent 32%),
-        radial-gradient(circle at 84% 78%, rgba(244,166,42,0.20), transparent 34%),
-        linear-gradient(135deg, #132033, #08111F 64%, #0A0D14);
+        radial-gradient(circle at 18% 18%, rgba(91,155,235,0.18), transparent 30%),
+        radial-gradient(circle at 84% 78%, rgba(244,166,42,0.16), transparent 30%),
+        linear-gradient(135deg, #132033, #09111D 62%, #0A0D14);
     }
 
     .slide.dark .canvas::before {
@@ -125,7 +123,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--blue-deep);
+      color: rgba(217, 232, 251, 0.92);
     }
 
     .slide.dark .kicker { color: var(--orange-soft); }
@@ -152,7 +150,7 @@
       align-items: center;
       padding-top: 12px;
       border-top: 1px solid var(--line);
-      color: var(--muted);
+      color: rgba(247,250,255,0.56);
       font-size: 13px;
     }
 
@@ -174,7 +172,7 @@
       font-size: 40px;
       line-height: 1.14;
       font-weight: 740;
-      color: var(--blue-deep);
+      color: var(--ink);
       max-width: 1120px;
     }
 
@@ -191,13 +189,11 @@
 
     .lead {
       margin-top: 20px;
-      color: var(--muted);
+      color: rgba(244,247,251,0.78);
       font-size: 20px;
       line-height: 1.52;
       max-width: 980px;
     }
-
-    .slide.dark .lead { color: rgba(247,250,255,0.78); }
 
     .accent-blue { color: var(--blue); }
     .accent-orange { color: var(--orange); }
@@ -222,7 +218,7 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
+      grid-template-columns: minmax(0, 1fr) 320px;
       gap: 56px;
       align-items: center;
       margin-top: 34px;
@@ -237,8 +233,8 @@
 
     .identity-item {
       padding: 15px 18px;
-      border-left: 4px solid var(--blue);
-      background: rgba(91,155,235,0.08);
+      border-left: 4px solid var(--orange);
+      background: rgba(255,255,255,0.05);
       color: var(--ink);
       font-size: 17px;
       line-height: 1.46;
@@ -246,41 +242,33 @@
 
     .qr-box {
       display: grid;
-      gap: 14px;
+      gap: 16px;
       justify-items: center;
-      color: var(--muted);
+      color: rgba(244,247,251,0.72);
       text-align: center;
+      padding: 24px 20px 20px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.05);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
     }
 
     .qr-frame {
-      width: 232px;
-      height: 232px;
+      width: 264px;
+      height: 264px;
       display: grid;
       place-items: center;
-      border: 1px dashed var(--line-strong);
-      background:
-        linear-gradient(90deg, rgba(30,58,95,0.05) 1px, transparent 1px),
-        linear-gradient(rgba(30,58,95,0.05) 1px, transparent 1px),
-        #fff;
-      background-size: 24px 24px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #fff;
       position: relative;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
     }
 
-    .qr-placeholder {
-      width: 150px;
-      height: 150px;
-      display: grid;
-      place-items: center;
-      border: 10px solid var(--ink);
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 15px;
-      text-align: center;
-      line-height: 1.35;
-      background:
-        linear-gradient(90deg, var(--ink) 14px, transparent 14px) 0 0 / 44px 44px,
-        linear-gradient(var(--ink) 14px, transparent 14px) 0 0 / 44px 44px,
-        #fff;
+    .qr-frame img {
+      width: 232px;
+      height: 232px;
+      object-fit: cover;
+      display: block;
+      background: #fff;
     }
 
     .question-page h2 {
@@ -293,8 +281,8 @@
       padding: 20px 24px;
       max-width: 760px;
       border-left: 5px solid var(--orange);
-      background: var(--orange-soft);
-      color: #5B3B05;
+      background: rgba(244,166,42,0.16);
+      color: var(--orange-soft);
       font-size: 24px;
       line-height: 1.45;
       font-weight: 700;
@@ -322,7 +310,7 @@
     .risk-card,
     .note-card {
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.86);
+      background: rgba(255,255,255,0.045);
       padding: 22px;
     }
 
@@ -335,12 +323,12 @@
 
     .compare-panel.ai {
       border-top: 5px solid var(--blue);
-      background: linear-gradient(180deg, var(--soft-blue), #fff 58%);
+      background: linear-gradient(180deg, rgba(91,155,235,0.16), rgba(255,255,255,0.04) 68%);
     }
 
     .compare-panel.crypto {
       border-top: 5px solid var(--orange);
-      background: linear-gradient(180deg, #FFF3D7, #fff 58%);
+      background: linear-gradient(180deg, rgba(244,166,42,0.16), rgba(255,255,255,0.04) 68%);
     }
 
     .bullets {
@@ -375,8 +363,8 @@
       max-width: 740px;
       text-align: center;
       border: 1px solid var(--line);
-      color: var(--blue-deep);
-      background: #fff;
+      color: var(--ink);
+      background: rgba(255,255,255,0.04);
       font-size: 20px;
       font-weight: 740;
     }
@@ -395,14 +383,14 @@
 
     .thesis-box {
       padding: 26px;
-      background: #fff;
+      background: rgba(255,255,255,0.04);
       border: 1px solid var(--line);
       border-left: 6px solid var(--blue);
     }
 
     .thesis-box:nth-child(2) { border-left-color: var(--orange); }
     .thesis-box strong { color: var(--muted); font-size: 14px; }
-    .thesis-box h3 { margin-top: 10px; color: var(--blue-deep); }
+    .thesis-box h3 { margin-top: 10px; color: var(--ink); }
 
     .quote-layout {
       display: grid;
@@ -458,47 +446,123 @@
       font-size: 16px;
     }
 
-    .stage-ladder {
+    .maturity-shell {
+      margin-top: 32px;
+      padding: 24px 26px 28px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 8% 20%, rgba(91,155,235,0.10), transparent 24%),
+        radial-gradient(circle at 92% 82%, rgba(244,166,42,0.10), transparent 22%),
+        rgba(255,255,255,0.04);
+    }
+
+    .stage-rail {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 30px;
-      align-items: stretch;
+      gap: 14px;
+      align-items: end;
+      min-height: 308px;
+    }
+
+    .stage-rail::before {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 46px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(91,155,235,0.42), rgba(244,166,42,0.55));
     }
 
     .stage {
-      min-height: 190px;
+      position: relative;
+      z-index: 1;
+      min-height: 184px;
       display: grid;
       gap: 12px;
       align-content: start;
-      position: relative;
+      padding: 18px 16px 18px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(14,18,25,0.78);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     }
 
+    .stage::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      width: 2px;
+      height: 36px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .stage-1 { transform: translateY(46px); }
+    .stage-2 { transform: translateY(20px); }
+    .stage-3 { transform: translateY(0); }
+    .stage-4 { transform: translateY(-18px); }
+    .stage-5 { transform: translateY(-36px); }
+
     .stage .num {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       display: grid;
       place-items: center;
       border-radius: 999px;
-      background: #EEF4FC;
-      color: var(--blue-deep);
+      background: rgba(255,255,255,0.08);
+      color: var(--ink);
       font-weight: 800;
     }
 
     .stage.now {
       border-color: rgba(244,166,42,0.64);
-      background: linear-gradient(180deg, #FFF3D7, #fff 72%);
+      background:
+        linear-gradient(180deg, rgba(244,166,42,0.18), rgba(255,255,255,0.06) 72%),
+        rgba(14,18,25,0.86);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.24);
     }
 
-    .stage.now .num { background: var(--orange); color: #fff; }
+    .stage.now .num {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 0 0 6px rgba(244,166,42,0.16);
+    }
+
     .stage p { color: var(--muted); line-height: 1.4; font-size: 15px; }
+
+    .stage-phase {
+      color: rgba(244,247,251,0.62);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .maturity-caption {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .maturity-marker {
+      padding: 10px 14px;
+      background: rgba(244,166,42,0.14);
+      border: 1px solid rgba(244,166,42,0.34);
+      color: var(--orange-soft);
+      font-weight: 760;
+    }
 
     .callout {
       margin-top: 24px;
       padding: 15px 18px;
-      background: #EAF7F0;
-      border: 1px solid rgba(99,197,150,0.44);
-      color: #1C6B45;
+      background: rgba(99,197,150,0.12);
+      border: 1px solid rgba(99,197,150,0.34);
+      color: #A6F0C2;
       font-size: 19px;
       font-weight: 740;
     }
@@ -532,7 +596,7 @@
     .scene-table {
       margin-top: 28px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255,255,255,0.045);
     }
 
     .scene-row {
@@ -547,8 +611,8 @@
     .scene-row:last-child { border-bottom: 0; }
     .scene-row > div { padding: 18px 20px; border-right: 1px solid var(--line); }
     .scene-row > div:last-child { border-right: 0; }
-    .scene-row.header { background: var(--blue-deep); color: #fff; font-weight: 760; }
-    .scene-row:not(.header) strong { color: var(--blue-deep); }
+    .scene-row.header { background: rgba(91,155,235,0.18); color: #fff; font-weight: 760; }
+    .scene-row:not(.header) strong { color: var(--ink); }
     .scene-row p { color: var(--muted); line-height: 1.42; font-size: 15px; margin-top: 4px; }
 
     .relation-map {
@@ -570,7 +634,7 @@
     .concept-tag {
       width: fit-content;
       padding: 7px 10px;
-      background: var(--soft-blue);
+      background: rgba(91,155,235,0.16);
       color: var(--blue-deep);
       font-size: 13px;
       font-weight: 760;
@@ -578,10 +642,10 @@
 
     .concept-card.agentic {
       border-color: rgba(244,166,42,0.55);
-      background: linear-gradient(180deg, #FFF5DE, #fff 68%);
+      background: linear-gradient(180deg, rgba(244,166,42,0.16), rgba(255,255,255,0.04) 68%);
     }
 
-    .concept-card.contract .concept-tag { background: #EAF7F0; color: #1C6B45; }
+    .concept-card.contract .concept-tag { background: rgba(99,197,150,0.16); color: #B6F1CF; }
     .concept-card ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.42; font-size: 15px; }
     .concept-line { color: var(--blue-deep); font-weight: 760; font-size: 15px; }
 
@@ -595,7 +659,7 @@
     .agent-step {
       padding: 28px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255,255,255,0.04);
       min-height: 210px;
       display: grid;
       gap: 18px;
@@ -627,7 +691,7 @@
       min-height: 106px;
       padding: 18px 22px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255,255,255,0.04);
     }
 
     .infra-row .layer {
@@ -639,7 +703,7 @@
 
     .infra-row .question {
       padding: 12px 14px;
-      background: var(--soft-blue);
+      background: rgba(91,155,235,0.12);
       color: var(--blue-deep);
       font-weight: 760;
       text-align: center;
@@ -655,15 +719,15 @@
 
     .layer-label {
       padding: 28px;
-      background: var(--blue-deep);
+      background: linear-gradient(180deg, rgba(91,155,235,0.22), rgba(17,23,33,0.88));
       color: #fff;
       display: grid;
       gap: 16px;
       align-content: center;
     }
 
-    .layer-label.orange { background: #80540A; }
-    .layer-label.green { background: #1D6B49; }
+    .layer-label.orange { background: linear-gradient(180deg, rgba(244,166,42,0.28), rgba(17,23,33,0.9)); }
+    .layer-label.green { background: linear-gradient(180deg, rgba(99,197,150,0.22), rgba(17,23,33,0.9)); }
     .layer-label .layer-num { font-size: 54px; line-height: 1; font-weight: 800; opacity: 0.86; }
     .layer-label p { color: rgba(255,255,255,0.78); line-height: 1.45; }
 
@@ -704,7 +768,7 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      opacity: 0.20;
+      opacity: 0.34;
       pointer-events: none;
     }
 
@@ -738,7 +802,7 @@
       right: 0;
       bottom: 0;
       height: 3px;
-      background: rgba(30,58,95,0.10);
+      background: rgba(255,255,255,0.08);
       z-index: 20;
     }
 
@@ -766,7 +830,7 @@
       .two-col,
       .cards-3,
       .quote-layout,
-      .stage-ladder,
+      .stage-rail,
       .scene-row,
       .relation-map,
       .agent-steps,
@@ -774,7 +838,8 @@
       .layer-stack,
       .layer-grid,
       .risk-grid,
-      .thesis-grid {
+      .thesis-grid,
+      .maturity-caption {
         grid-template-columns: 1fr;
       }
     }
@@ -799,16 +864,20 @@
         <div class="label-row"><div class="kicker">POINT OF VIEW</div></div>
         <div class="main">
           <h2>关于我</h2>
-          <p class="lead">我为什么持续关注 AI × Payment × Crypto 的交叉点</p>
           <div class="about-grid">
-            <div class="identity-list">
-              <div class="identity-item">Stablehunter 创始人，长期研究 AI 与支付基础设施的交叉演进。</div>
-              <div class="identity-item">关注 Agentic Payment、稳定币支付、链上金融接口与真实商业落地。</div>
-              <div class="identity-item">更关心“谁能真的把钱动起来”，而不是概念热度本身。</div>
+            <div>
+              <p class="lead">我为什么持续关注 AI × Payment × Crypto 的交叉点</p>
+              <h3 style="margin-top: 18px; color: var(--ink);">Yuki Liu 刘雨晴｜Stablehunter CEO｜连续创业者</h3>
+              <div class="identity-list">
+                <div class="identity-item">前齿轮易创联合创始人兼 COO，中国人民大学管理学硕士。</div>
+                <div class="identity-item">达沃斯全球杰出青年，Forbes China 30 Under 30，清华五道口区块链俱乐部荣誉导师。</div>
+                <div class="identity-item">长期关注 AI、数字技术与新金融基础设施的交叉演进，持续研究 AI Agent、稳定币、PayFi、RWA 以及 AI 与 Crypto 的融合创新。</div>
+                <div class="identity-item">更关心新技术如何进入企业流程、组织与经营场景，以及“谁能真的把钱动起来”。</div>
+              </div>
             </div>
             <div class="qr-box">
-              <div class="qr-frame"><div class="qr-placeholder">公众号<br>二维码</div></div>
-              <p>此处替换为我的公众号二维码</p>
+              <div class="qr-frame"><img src="yuki-wechat-qr-0415.jpg" alt="Yuki Liu 公众号二维码"></div>
+              <p class="muted">会后想继续看 AI × Payment × Crypto 的交叉观察，可以扫码关注。</p>
             </div>
           </div>
         </div>
@@ -911,12 +980,18 @@
         <div class="main">
           <h2>AI Payment 的五个阶段：<br>我们今天大概在哪</h2>
           <p class="lead">更像自动驾驶的早期阶段，而不是已经全面商用。</p>
-          <div class="stage-ladder">
-            <div class="stage"><span class="num">1</span><h3>信息辅助</h3><p>AI 帮用户找商品、比价格、做推荐，但不碰支付。</p></div>
-            <div class="stage now"><span class="num">2</span><h3>人在回路的支付辅助</h3><p>AI 准备订单和付款建议，最后由人确认。</p></div>
-            <div class="stage now"><span class="num">3</span><h3>有限授权下的代理支付</h3><p>AI 在金额、场景、商户范围内执行付款。</p></div>
-            <div class="stage"><span class="num">4</span><h3>多步骤自主交易</h3><p>AI 完成采购、订阅、结算、对账等连续流程。</p></div>
-            <div class="stage"><span class="num">5</span><h3>机器原生经济协作</h3><p>机器与机器完成 API 调用、服务付费、结算和分配。</p></div>
+          <div class="maturity-shell">
+            <div class="stage-rail">
+              <div class="stage stage-1"><span class="stage-phase">Stage 1</span><span class="num">1</span><h3>信息辅助</h3><p>AI 帮用户找商品、比价格、做推荐，但不碰支付。</p></div>
+              <div class="stage stage-2 now"><span class="stage-phase">Stage 2</span><span class="num">2</span><h3>人在回路的支付辅助</h3><p>AI 准备订单和付款建议，最后由人确认。</p></div>
+              <div class="stage stage-3 now"><span class="stage-phase">Stage 3</span><span class="num">3</span><h3>有限授权下的代理支付</h3><p>AI 在金额、场景、商户范围内执行付款。</p></div>
+              <div class="stage stage-4"><span class="stage-phase">Stage 4</span><span class="num">4</span><h3>多步骤自主交易</h3><p>AI 完成采购、订阅、结算、对账等连续流程。</p></div>
+              <div class="stage stage-5"><span class="stage-phase">Stage 5</span><span class="num">5</span><h3>机器原生经济协作</h3><p>机器与机器完成 API 调用、服务付费、结算和分配。</p></div>
+            </div>
+            <div class="maturity-caption">
+              <span>成熟度更像从支付辅助过渡到有限授权代理，而不是已经进入完全自主交易。</span>
+              <span class="maturity-marker">当前市场：更接近 2 → 3</span>
+            </div>
           </div>
           <div class="callout">今天市场更像是从 2 走向 3，而不是已经到了 4 或 5。</div>
         </div>
@@ -1118,10 +1193,13 @@
     <section class="slide dark closing" data-title="结尾">
       <div class="canvas">
         <svg class="closing-visual" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M160 730 C250 505, 395 375, 560 345 C735 314, 842 430, 1010 396 C1175 362, 1288 226, 1435 172" fill="none" stroke="#F8E3B0" stroke-width="58" stroke-linecap="round"/>
-          <path d="M190 740 C300 612, 425 548, 565 535 C748 518, 890 610, 1056 560 C1230 508, 1348 356, 1468 260" fill="none" stroke="#5B9BEB" stroke-width="38" stroke-linecap="round"/>
-          <circle cx="558" cy="345" r="92" fill="none" stroke="#F8E3B0" stroke-width="18"/>
-          <circle cx="1012" cy="396" r="92" fill="none" stroke="#5B9BEB" stroke-width="18"/>
+          <rect x="140" y="208" width="1320" height="500" rx="34" fill="none" stroke="#F8E3B0" stroke-width="20"/>
+          <rect x="236" y="286" width="1128" height="344" rx="26" fill="none" stroke="#5B9BEB" stroke-width="14"/>
+          <path d="M230 630 C398 504, 526 418, 702 420 C868 422, 966 530, 1130 526 C1262 522, 1356 454, 1440 386" fill="none" stroke="#F8E3B0" stroke-width="42" stroke-linecap="round"/>
+          <path d="M238 624 C380 566, 500 558, 650 566 C840 576, 940 662, 1088 640 C1224 620, 1320 536, 1400 448" fill="none" stroke="#5B9BEB" stroke-width="28" stroke-linecap="round"/>
+          <circle cx="554" cy="520" r="78" fill="none" stroke="#F8E3B0" stroke-width="16"/>
+          <circle cx="1118" cy="534" r="78" fill="none" stroke="#5B9BEB" stroke-width="16"/>
+          <path d="M660 286 L800 138 L940 286" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="label-row"><div class="kicker">CLOSING</div></div>
         <div class="main">
