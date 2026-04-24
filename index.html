@@ -4,26 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yuki | yukiyuki.ai</title>
-  <meta name="description" content="Yuki's personal internet home on AI x crypto x payment, AI access, ordinary stories, and global market GTM.">
-  <meta name="theme-color" content="#F7F5EF">
+  <meta name="description" content="Yuki's personal internet home: AI, payment, signal, stories, and global GTM.">
+  <meta name="theme-color" content="#0C1224">
   <style>
     :root {
-      --bg: #F7F5EF;
-      --panel: #FFFDF8;
-      --ink: #1F2430;
-      --text-2: #5B6472;
-      --blue: #4B9EFF;
-      --blue-soft: #EAF2FF;
-      --yellow: #F5C84C;
-      --yellow-soft: #FFF3D6;
-      --mint: #78D8BF;
-      --mint-soft: #EDF9F4;
-      --border: #E7E1D8;
+      --bg: #0C1224;
+      --panel: #121A2F;
+      --panel-alt: #0F1730;
+      --text: #F5F8FF;
+      --muted: #93A0B8;
+      --blue: #4DA3FF;
+      --violet: #7C5CFF;
+      --mint: #00D7A7;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
       --content: 1160px;
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-sm: 14px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
       --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
@@ -38,8 +36,8 @@
     body {
       margin: 0;
       min-height: 100vh;
+      color: var(--text);
       font-family: var(--sans);
-      color: var(--ink);
       background: var(--bg);
     }
 
@@ -54,9 +52,9 @@
     }
 
     button {
+      border: 0;
       font: inherit;
       color: inherit;
-      background: none;
       cursor: pointer;
     }
 
@@ -66,7 +64,7 @@
     }
 
     .page {
-      padding: 22px 0 56px;
+      padding: 24px 0 56px;
     }
 
     .topbar {
@@ -78,47 +76,64 @@
     .topnav {
       display: flex;
       align-items: center;
-      gap: 20px;
-      padding: 10px 0;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .topnav a {
-      font-size: 14px;
-      color: var(--text-2);
+    .topnav a,
+    .lang-button {
+      color: var(--muted);
+      background: transparent;
       transition: color 140ms ease;
     }
 
     .topnav a:hover,
-    .topnav a:focus-visible {
+    .topnav a:focus-visible,
+    .lang-button:hover,
+    .lang-button:focus-visible {
       outline: none;
-      color: var(--ink);
+      color: var(--text);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 4px;
+    }
+
+    .lang-button.is-active {
+      color: var(--text);
     }
 
     main {
       display: grid;
-      gap: 78px;
+      gap: 76px;
     }
 
     section {
-      scroll-margin-top: 40px;
+      scroll-margin-top: 36px;
     }
 
     .hero {
       border: 1px solid var(--border);
-      border-radius: calc(var(--radius-xl) + 4px);
-      background: rgba(255, 253, 248, 0.92);
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(77,163,255,0.08), transparent 38%),
+        var(--panel);
       padding: clamp(24px, 4vw, 40px);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
-      gap: 34px;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+      gap: 38px;
       align-items: center;
     }
 
     .hero-left {
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .hero-ident {
@@ -129,20 +144,19 @@
     }
 
     .avatar {
-      width: clamp(66px, 8vw, 88px);
-      height: clamp(66px, 8vw, 88px);
+      width: clamp(64px, 8vw, 84px);
+      height: clamp(64px, 8vw, 84px);
       object-fit: cover;
-      border-radius: 24px;
-      border: 1px solid rgba(231, 225, 216, 0.98);
-      background: #dbe7f5;
-      flex: 0 0 auto;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-alt);
     }
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(3.6rem, 10vw, 6.5rem);
+      font-size: clamp(56px, 10vw, 104px);
       line-height: 0.92;
-      letter-spacing: -0.08em;
+      letter-spacing: 0;
       font-weight: 800;
     }
 
@@ -156,76 +170,74 @@
     .identity-tag {
       display: inline-flex;
       align-items: center;
-      min-height: 36px;
-      padding: 0 14px;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
       border-radius: 999px;
-      border: 1px solid rgba(231, 225, 216, 0.98);
+      background: rgba(255,255,255,0.035);
+      color: var(--muted);
       font-size: 13px;
-      background: rgba(255, 255, 255, 0.8);
     }
 
-    .identity-tag.is-blue { background: var(--blue-soft); }
-    .identity-tag.is-yellow { background: var(--yellow-soft); }
-    .identity-tag.is-mint { background: var(--mint-soft); }
+    .identity-tag:first-child {
+      color: var(--text);
+      border-color: rgba(77,163,255,0.28);
+      background: rgba(77,163,255,0.1);
+    }
 
     .social-module {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
       margin-top: 24px;
       max-width: 460px;
     }
 
     .social-card {
-      min-height: 78px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.84);
+      min-height: 70px;
+      padding: 13px 14px;
       display: grid;
       align-content: center;
-      gap: 6px;
-      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+      gap: 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.035);
+      text-align: left;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
 
     .social-card:hover,
     .social-card:focus-visible {
       outline: none;
-      transform: translateY(-2px);
-      border-color: rgba(75, 158, 255, 0.3);
-      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(77,163,255,0.38);
+      background: rgba(77,163,255,0.08);
     }
 
     .social-label {
+      color: var(--muted);
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-2);
     }
 
     .social-value {
-      font-size: 17px;
+      color: var(--text);
+      font-size: 16px;
       line-height: 1.2;
-      letter-spacing: -0.04em;
-      font-weight: 700;
-    }
-
-    .social-card.is-simple {
-      display: grid;
-      place-items: center;
+      font-weight: 650;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
     }
 
     .construction-line {
       margin-top: 16px;
+      color: var(--muted);
       font-size: 14px;
-      color: var(--text-2);
     }
 
     .copy-feedback {
       min-height: 18px;
-      margin-top: 10px;
+      margin-top: 8px;
+      color: var(--mint);
       font-size: 12px;
-      color: var(--blue);
     }
 
     .hero-visual {
@@ -234,367 +246,424 @@
       place-items: center;
     }
 
-    .hero-graphic {
+    .system-visual {
       position: relative;
-      width: min(100%, 400px);
+      width: min(100%, 410px);
       aspect-ratio: 1 / 1;
       border: 1px solid var(--border);
-      border-radius: 32px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(240,246,255,0.7));
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.035), transparent),
+        var(--panel-alt);
       overflow: hidden;
     }
 
-    .hero-graphic::before {
-      content: "";
-      position: absolute;
-      inset: 18% 16% 18% 16%;
-      border-radius: 26px;
-      border: 1px solid rgba(75, 158, 255, 0.18);
-      background: rgba(255, 255, 255, 0.68);
-    }
-
-    .graphic-ring,
-    .graphic-node,
-    .graphic-flow,
-    .graphic-card,
-    .graphic-badge {
+    .system-core,
+    .system-node,
+    .system-line,
+    .system-panel,
+    .system-chip,
+    .system-orbit {
       position: absolute;
     }
 
-    .graphic-ring {
-      width: 188px;
-      height: 188px;
+    .system-orbit {
       left: 50%;
       top: 50%;
-      margin-left: -94px;
-      margin-top: -94px;
+      width: 210px;
+      height: 210px;
+      margin-left: -105px;
+      margin-top: -105px;
+      border: 1px solid rgba(77,163,255,0.24);
       border-radius: 50%;
-      border: 2px solid rgba(75, 158, 255, 0.28);
-      background:
-        radial-gradient(circle, rgba(75, 158, 255, 0.12) 0 42%, transparent 43%),
-        radial-gradient(circle, transparent 0 64%, rgba(75, 158, 255, 0.1) 65% 66%, transparent 67%);
     }
 
-    .graphic-node {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid rgba(31, 36, 48, 0.88);
-      background: #ffffff;
-    }
-
-    .graphic-node.one {
-      left: 21%;
-      top: 33%;
-      box-shadow: 0 0 0 7px rgba(75, 158, 255, 0.12);
-    }
-
-    .graphic-node.two {
-      right: 22%;
-      top: 28%;
-      background: var(--yellow);
-    }
-
-    .graphic-node.three {
-      right: 26%;
-      bottom: 24%;
-      background: var(--mint);
-    }
-
-    .graphic-flow {
-      border-top: 2px solid rgba(31, 36, 48, 0.22);
-      border-right: 2px solid rgba(31, 36, 48, 0.22);
-      border-radius: 0 26px 0 0;
-    }
-
-    .graphic-flow.one {
-      width: 86px;
-      height: 62px;
-      left: 24%;
-      top: 28%;
-      transform: rotate(8deg);
-    }
-
-    .graphic-flow.two {
-      width: 72px;
-      height: 56px;
-      right: 24%;
-      bottom: 24%;
-      transform: rotate(-12deg);
-    }
-
-    .graphic-card {
-      left: 50%;
-      top: 50%;
-      width: 140px;
-      height: 164px;
-      margin-left: -70px;
-      margin-top: -82px;
-      border-radius: 28px;
-      border: 2px solid rgba(31, 36, 48, 0.82);
-      background: #ffffff;
-      box-shadow: 0 12px 24px rgba(75, 158, 255, 0.08);
-    }
-
-    .graphic-card::before,
-    .graphic-card::after {
+    .system-orbit::after {
       content: "";
       position: absolute;
+      inset: 44px;
+      border: 1px solid rgba(124,92,255,0.22);
+      border-radius: 50%;
+    }
+
+    .system-core {
       left: 50%;
-      transform: translateX(-50%);
+      top: 50%;
+      width: 128px;
+      height: 154px;
+      margin-left: -64px;
+      margin-top: -77px;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.055);
+      box-shadow: 0 0 42px rgba(77,163,255,0.12);
+    }
+
+    .system-core::before,
+    .system-core::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
       border-radius: 999px;
+      background: rgba(255,255,255,0.14);
     }
 
-    .graphic-card::before {
-      top: 24px;
-      width: 46px;
-      height: 46px;
-      background: radial-gradient(circle at 50% 30%, var(--blue) 0 34%, transparent 35%),
-        radial-gradient(circle at 50% 68%, var(--mint) 0 22%, transparent 23%);
-      border: 2px solid rgba(31, 36, 48, 0.82);
-    }
-
-    .graphic-card::after {
-      top: 92px;
-      width: 74px;
+    .system-core::before {
+      top: 34px;
       height: 8px;
-      background: rgba(75, 158, 255, 0.2);
-      box-shadow: 0 18px 0 rgba(31, 36, 48, 0.12), 0 36px 0 rgba(31, 36, 48, 0.08);
+      box-shadow: 0 24px 0 rgba(77,163,255,0.42), 0 48px 0 rgba(0,215,167,0.36);
     }
 
-    .graphic-badge {
+    .system-core::after {
+      bottom: 22px;
+      height: 28px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(77,163,255,0.1);
+    }
+
+    .system-node {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 20px rgba(77,163,255,0.36);
+    }
+
+    .system-node.one { left: 20%; top: 30%; }
+    .system-node.two { right: 22%; top: 26%; background: var(--violet); }
+    .system-node.three { right: 26%; bottom: 24%; background: var(--mint); }
+    .system-node.four { left: 22%; bottom: 28%; background: rgba(245,248,255,0.9); }
+
+    .system-line {
+      height: 1px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, rgba(77,163,255,0), rgba(77,163,255,0.55), rgba(77,163,255,0));
+    }
+
+    .system-line.one {
+      left: 25%;
+      top: 34%;
+      width: 160px;
+      transform: rotate(12deg);
+    }
+
+    .system-line.two {
+      left: 32%;
+      bottom: 33%;
+      width: 150px;
+      transform: rotate(-18deg);
+    }
+
+    .system-panel {
+      min-width: 92px;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.045);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .system-panel.one { left: 8%; top: 12%; }
+    .system-panel.two { right: 8%; bottom: 12%; }
+
+    .system-chip {
       right: 10%;
-      bottom: 12%;
-      min-height: 34px;
-      padding: 0 12px;
+      top: 12%;
+      min-height: 30px;
+      padding: 0 10px;
       display: inline-flex;
       align-items: center;
+      border: 1px solid rgba(77,163,255,0.24);
       border-radius: 999px;
-      border: 1px solid rgba(31, 36, 48, 0.1);
-      background: rgba(255, 255, 255, 0.94);
-      font-size: 12px;
-      color: var(--text-2);
+      background: rgba(77,163,255,0.08);
+      color: var(--text);
+      font-size: 11px;
     }
 
     .section-head {
       display: grid;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 22px;
     }
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
-      line-height: 1;
-      letter-spacing: -0.05em;
-      font-weight: 800;
+      color: var(--text);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      font-weight: 760;
     }
 
     .section-subtitle {
       margin: 0;
+      color: var(--muted);
       font-size: 15px;
-      color: var(--text-2);
     }
 
     .focus-grid {
       display: grid;
-      gap: 18px;
-    }
-
-    .focus-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .focus-card {
+      padding: 22px;
+      display: grid;
+      align-content: start;
+      gap: 18px;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      background: rgba(255, 253, 248, 0.88);
-      transition: border-color 150ms ease, background-color 150ms ease;
-    }
-
-    .focus-card {
-      padding: 24px;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
-      gap: 0;
-      align-content: start;
+      background: var(--panel);
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
 
     .focus-card:hover,
     .focus-card:focus-within {
-      border-color: rgba(75, 158, 255, 0.28);
-      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(77,163,255,0.26);
+      background: #151F38;
     }
 
     .focus-card h3 {
       margin: 0;
-      font-size: 24px;
-      line-height: 1.1;
-      letter-spacing: -0.04em;
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1.18;
+      letter-spacing: 0;
     }
 
     .focus-desc {
-      margin: 12px 0 0;
-      font-size: 15px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
       line-height: 1.65;
-      color: var(--text-2);
     }
 
     .focus-body {
       display: grid;
-      align-content: start;
       gap: 12px;
-      margin-top: 18px;
+      align-content: start;
     }
 
     .module-grid {
       display: grid;
-      gap: 12px;
-    }
-
-    .module-grid.qr-row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .module-box,
-    .qr-module,
+    .entry-button,
     .status-row span,
     .friends-note-card {
-      border: 1px solid rgba(231, 225, 216, 0.98);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255,255,255,0.035);
     }
 
     .module-box {
-      padding: 16px;
+      padding: 14px;
       display: grid;
       gap: 10px;
       align-content: start;
     }
 
-    .module-box strong,
-    .qr-title {
-      font-size: 16px;
+    .module-box strong {
+      color: var(--text);
+      font-size: 15px;
       line-height: 1.25;
-      letter-spacing: -0.02em;
     }
 
     .module-copy {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-2);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
     }
 
-    .module-button {
+    .module-button,
+    .entry-button {
+      width: fit-content;
+      min-height: 34px;
+      padding: 0 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: fit-content;
-      min-height: 36px;
-      padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
       font-size: 13px;
-      color: var(--ink);
-      transition: border-color 140ms ease, transform 140ms ease;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
 
     .module-button:hover,
-    .module-button:focus-visible {
+    .module-button:focus-visible,
+    .entry-button:hover,
+    .entry-button:focus-visible {
       outline: none;
-      border-color: rgba(75, 158, 255, 0.32);
+      border-color: rgba(77,163,255,0.48);
+      background: rgba(77,163,255,0.08);
+      color: var(--text);
     }
 
-    .qr-module {
-      padding: 16px;
-      display: grid;
-      gap: 12px;
-      align-content: start;
-      background:
-        linear-gradient(135deg, rgba(75, 158, 255, 0.05), rgba(120, 216, 191, 0.04)),
-        rgba(255, 255, 255, 0.82);
+    .entry-button {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      color: var(--muted);
     }
 
-    .qr-preview {
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      border: 1px solid rgba(31, 36, 48, 0.08);
-      overflow: hidden;
-      background: #ffffff;
-      display: grid;
-      place-items: center;
-      padding: 14px;
-    }
-
-    .qr-preview img {
-      width: calc(100% - 8px);
-      height: calc(100% - 8px);
-      object-fit: contain;
-    }
-
-    .qr-status {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.9);
-      font-size: 13px;
-      color: var(--text-2);
-      width: fit-content;
-    }
-
-    .qr-note {
-      font-size: 13px;
-      color: var(--text-2);
-      line-height: 1.5;
+    .entry-button span:first-child {
+      color: var(--text);
+      font-weight: 650;
     }
 
     .status-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .status-row span {
-      min-height: 34px;
-      padding: 0 12px;
+      min-height: 32px;
+      padding: 0 10px;
       display: inline-flex;
       align-items: center;
-      font-size: 13px;
-      color: var(--text-2);
-    }
-
-    .status-live {
-      background: rgba(245, 200, 76, 0.2);
-    }
-
-    .status-open {
-      background: rgba(120, 216, 191, 0.18);
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .friends-note-card {
-      max-width: 280px;
-      padding: 16px 18px;
+      max-width: 320px;
+      padding: 15px 16px;
+      color: var(--muted);
       font-size: 14px;
-      color: var(--text-2);
-      background: rgba(255, 255, 255, 0.72);
     }
 
     footer {
-      margin-top: 34px;
-      padding-top: 20px;
+      margin-top: 32px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
+      color: var(--muted);
       font-size: 13px;
-      color: rgba(91, 100, 114, 0.9);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(4, 7, 15, 0.68);
+    }
+
+    .modal-backdrop.is-open {
+      display: grid;
+    }
+
+    .modal {
+      width: min(100%, 420px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      background: #111A31;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.36);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 18px 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      color: var(--text);
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.035);
+      color: var(--muted);
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      outline: none;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .modal-body {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .modal-qr-frame {
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    .modal-qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-empty {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.035);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .modal-action {
+      width: fit-content;
+      min-height: 36px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(77,163,255,0.4);
+      border-radius: 999px;
+      background: rgba(77,163,255,0.1);
+      color: var(--text);
+      font-size: 13px;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 460ms ease, transform 460ms ease;
+      transform: translateY(14px);
+      transition: opacity 420ms ease, transform 420ms ease;
     }
 
     .reveal.is-visible {
@@ -608,10 +677,7 @@
       }
 
       .reveal,
-      .reveal.is-visible,
-      .social-card,
-      .focus-card,
-      .module-button {
+      .reveal.is-visible {
         opacity: 1;
         transform: none;
         transition: none;
@@ -625,20 +691,24 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-visual { min-height: 280px; }
+      .hero-visual {
+        min-height: 280px;
+      }
     }
 
     @media (max-width: 760px) {
       .page {
-        padding-top: 16px;
+        padding-top: 18px;
       }
 
       main {
-        gap: 64px;
+        gap: 60px;
       }
 
-      .topbar {
-        justify-content: flex-start;
+      .topnav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .hero {
@@ -646,11 +716,11 @@
       }
 
       .hero-grid {
-        gap: 26px;
+        gap: 28px;
       }
 
-      .module-grid.qr-row {
-        grid-template-columns: 1fr;
+      .system-visual {
+        width: 100%;
       }
     }
   </style>
@@ -659,9 +729,14 @@
   <div class="shell page">
     <header class="topbar">
       <nav class="topnav" aria-label="Primary navigation">
-        <a href="#about">关于</a>
-        <a href="#focus">关注</a>
-        <a href="#friends">朋友</a>
+        <a href="#about" data-i18n="navAbout">关于</a>
+        <a href="#focus" data-i18n="navFocus">关注</a>
+        <a href="#friends" data-i18n="navFriends">朋友</a>
+        <span class="lang-toggle" aria-label="Language">
+          <button class="lang-button is-active" type="button" data-lang="zh">中文</button>
+          <span>/</span>
+          <button class="lang-button" type="button" data-lang="en">EN</button>
+        </span>
       </nav>
     </header>
 
@@ -674,28 +749,25 @@
               <h1 id="hero-title">Yuki</h1>
             </div>
 
-            <div class="identity-tags" aria-label="Identity tags">
-              <span class="identity-tag is-blue">CEO of Stable Hunter</span>
-              <span class="identity-tag">福布斯 30 Under 30</span>
-              <span class="identity-tag is-yellow">达沃斯杰出青年</span>
-              <span class="identity-tag is-mint">清华五道口区块链俱乐部导师</span>
-            </div>
-
+            <div class="identity-tags" id="identity-tags" aria-label="Identity tags"></div>
             <div class="social-module" id="social-module"></div>
-            <div class="construction-line">这个网站正在施工中，本人已上线。</div>
+            <div class="construction-line" data-i18n="construction">这个网站正在施工中，本人已上线。</div>
             <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
           </div>
 
           <div class="hero-visual" aria-hidden="true">
-            <div class="hero-graphic">
-              <div class="graphic-ring"></div>
-              <div class="graphic-node one"></div>
-              <div class="graphic-node two"></div>
-              <div class="graphic-node three"></div>
-              <div class="graphic-flow one"></div>
-              <div class="graphic-flow two"></div>
-              <div class="graphic-card"></div>
-              <div class="graphic-badge">AI / Payment / Content</div>
+            <div class="system-visual">
+              <div class="system-orbit"></div>
+              <div class="system-line one"></div>
+              <div class="system-line two"></div>
+              <div class="system-node one"></div>
+              <div class="system-node two"></div>
+              <div class="system-node three"></div>
+              <div class="system-node four"></div>
+              <div class="system-card"></div>
+              <div class="system-panel one">AI signal<br>routing</div>
+              <div class="system-panel two">global<br>context</div>
+              <div class="system-chip">payment layer</div>
             </div>
           </div>
         </div>
@@ -703,33 +775,79 @@
 
       <section id="focus" class="reveal" aria-labelledby="focus-title">
         <div class="section-head">
-          <h2 class="section-title" id="focus-title">我在关注什么</h2>
+          <h2 class="section-title" id="focus-title" data-i18n="focusTitle">我在关注什么</h2>
         </div>
         <div class="focus-grid" id="focus-grid"></div>
       </section>
 
       <section id="friends" class="reveal" aria-labelledby="friends-title">
         <div class="section-head">
-          <h2 class="section-title" id="friends-title">朋友</h2>
-          <p class="section-subtitle">我愿意实名推荐的一小群人</p>
+          <h2 class="section-title" id="friends-title" data-i18n="friendsTitle">朋友</h2>
+          <p class="section-subtitle" data-i18n="friendsSubtitle">和喜欢我，和我喜欢的人一起工作生活赚钱</p>
         </div>
-        <div class="friends-note-card">还没做，之后会补。</div>
+        <div class="friends-note-card" data-i18n="friendsNote">还没做，之后补。</div>
       </section>
     </main>
 
-    <footer>这个网站还在慢慢长出来。</footer>
+    <footer data-i18n="footer">这个网站还在慢慢长出来。</footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <button class="modal-close" type="button" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
   </div>
 
   <script>
+    const translations = {
+      zh: {
+        navAbout: "关于",
+        navFocus: "关注",
+        navFriends: "朋友",
+        construction: "这个网站正在施工中，本人已上线。",
+        focusTitle: "我在关注什么",
+        friendsTitle: "朋友",
+        friendsSubtitle: "和喜欢我，和我喜欢的人一起工作生活赚钱",
+        friendsNote: "还没做，之后补。",
+        footer: "这个网站还在慢慢长出来。",
+        copied: "微信号已复制",
+        copyFallback: "微信号：yq_0906_Yuki",
+        comingSoonQr: "二维码即将更新",
+      },
+      en: {
+        navAbout: "About",
+        navFocus: "Focus",
+        navFriends: "Friends",
+        construction: "This site is still under construction, but already live.",
+        focusTitle: "Focus",
+        friendsTitle: "Friends",
+        friendsSubtitle: "Working, living, and making money with people who like me, and people I like.",
+        friendsNote: "Not built yet. Coming later.",
+        footer: "This site is still taking shape.",
+        copied: "Copied",
+        copyFallback: "WeChat ID: yq_0906_Yuki",
+        comingSoonQr: "QR code coming soon",
+      },
+    };
+
+    const identityTags = [
+      "CEO, Stablehunter",
+      "Forbes 30 Under 30",
+      "Global Shaper",
+      "Tsinghua Wudaokou Blockchain Club Mentor",
+    ];
+
     const socialItems = [
       {
         label: "LinkedIn",
-        value: "",
         href: "https://www.linkedin.com/in/yuki-liu-5260889b",
       },
       {
         label: "Twitter",
-        value: "",
         href: "https://x.com/Yukiiiiiya",
       },
       {
@@ -741,155 +859,191 @@
 
     const focusItems = [
       {
-        title: "AI × Crypto × Payment",
-        description: "关注 AI、稳定币、支付和金融基础设施如何开始连成一件事。",
+        title: { zh: "AI × Crypto × Payment", en: "AI × Crypto × Payment" },
+        description: {
+          zh: "关注 AI、稳定币、支付和金融基础设施如何开始连成一件事。",
+          en: "Tracking how AI, stablecoins, payments, and financial infrastructure begin to converge.",
+        },
         modules: [
           {
-            type: "qr",
-            title: "StableHunter 公众号",
-            note: "扫码进入 StableHunter",
+            type: "modal",
+            title: { zh: "Stablehunter 公众号", en: "Stablehunter WeChat" },
+            action: { zh: "查看二维码", en: "View QR" },
+            modalCopy: {
+              zh: "扫码进入 Stablehunter。",
+              en: "Scan to follow Stablehunter.",
+            },
             image: "assets/stablehunter-wechat-qr.jpg",
-            alt: "StableHunter公众号二维码",
+            alt: "Stablehunter WeChat QR code",
           },
           {
             type: "link",
-            title: "StableHunter.ai",
-            copy: "StableHunter.ai 是我围绕 AI × Web3 × Payment 持续搭建的信号入口。",
+            title: { zh: "Stablehunter.ai", en: "Stablehunter.ai" },
+            copy: {
+              zh: "Stablehunter.ai 是我围绕 AI × Web3 × Payment 持续搭建的信号入口。",
+              en: "Stablehunter.ai is the signal entry I am building around AI × Web3 × Payment.",
+            },
             href: "https://stablehunter.ai",
-            button: "访问网站",
+            button: { zh: "访问网站", en: "Visit site" },
           },
           {
             type: "link",
-            title: "Money in Motion",
-            copy: "Money in Motion 记录钱如何流动，以及谁在推动它流动。",
+            title: { zh: "Money in Motion", en: "Money in Motion" },
+            copy: {
+              zh: "Money in Motion 记录钱如何流动，以及谁在推动它流动。",
+              en: "Money in Motion tracks how money moves, and who is moving it.",
+            },
             href: "https://moneymotion.xyz",
-            button: "访问网站",
+            button: { zh: "访问网站", en: "Visit site" },
           },
         ],
       },
       {
-        title: "AI 不焦虑",
-        description: "看别人怎么把 AI 真正用起来，也帮更多人把 AI 用起来。",
+        title: { zh: "AI 不焦虑", en: "AI Without Panic" },
+        description: {
+          zh: "看别人怎么把 AI 真正用起来，也帮更多人把 AI 用起来。",
+          en: "Watching how people really use AI, and helping more people use it with less anxiety.",
+        },
         modules: [
           {
-            type: "qr",
-            title: "围观别人用 AI",
-            note: "视频号二维码",
+            type: "modal",
+            title: { zh: "围观别人用 AI", en: "Watching People Use AI" },
+            action: { zh: "查看二维码", en: "View QR" },
+            modalCopy: {
+              zh: "扫码进入视频号入口。",
+              en: "Scan to open the video account.",
+            },
             image: "assets/wei-guan-bie-ren-yong-ai-video-qr.png",
-            alt: "围观别人用AI视频号二维码",
+            alt: "Watching People Use AI QR code",
           },
           {
-            type: "qr",
-            title: "AI 反焦虑联盟",
-            note: "申请二维码",
+            type: "modal",
+            title: { zh: "AI 反焦虑联盟", en: "Anti-FOMO Club" },
+            action: { zh: "申请加入", en: "Apply" },
+            modalCopy: {
+              zh: "扫码申请加入 AI 反焦虑联盟。",
+              en: "Scan to apply for Anti-FOMO Club.",
+            },
             image: "assets/anti-fomo-club-qr.png",
-            alt: "AI反焦虑联盟申请二维码",
+            alt: "Anti-FOMO Club QR code",
           },
           {
             type: "info",
-            title: "企业 AI 陪跑",
-            copy: "围绕业务场景、工作流和落地节奏开放沟通中。",
+            title: { zh: "企业 AI 陪跑", en: "Enterprise AI Enablement" },
+            copy: {
+              zh: "围绕业务场景、工作流和落地节奏开放沟通中。",
+              en: "Open to conversations around business scenarios, workflows, and adoption rhythm.",
+            },
           },
-        ],
-        statuses: [
-          { className: "status-live", text: "直播筹备中" },
-          { className: "status-open", text: "开放沟通中" },
         ],
       },
       {
-        title: "普通人的故事",
-        description: "记录那些没有标准答案的人生拐点，以及变化是如何发生的。",
+        title: { zh: "普通人的故事", en: "Ordinary Stories" },
+        description: {
+          zh: "记录那些没有标准答案的人生拐点，以及变化是如何发生的。",
+          en: "Documenting turning points in ordinary lives, and how change actually happens.",
+        },
         modules: [
           {
             type: "link",
-            title: "人生拐点",
-            copy: "人生拐点是一档记录普通人转向、停顿和重启的内容入口。",
+            title: { zh: "人生拐点", en: "Turning Points" },
+            copy: {
+              zh: "人生拐点是一档记录普通人转向、停顿和重启的内容入口。",
+              en: "Turning Points is a content entry for people changing direction, pausing, and restarting.",
+            },
             href: "https://namecard.xiaoyuzhoufm.com/lf64f",
-            button: "收听播客",
+            button: { zh: "收听播客", en: "Listen" },
           },
         ],
       },
       {
-        title: "全球市场 GTM",
-        description: "关注产品、内容和服务如何跨语言、跨市场、跨文化地被理解和传播。",
+        title: { zh: "全球市场 GTM", en: "Global GTM" },
+        description: {
+          zh: "关注产品、内容和服务如何跨语言、跨市场、跨文化地被理解和传播。",
+          en: "Exploring how products, content, and services travel across languages, markets, and cultures.",
+        },
         modules: [
           {
             type: "info",
-            title: "蒸馏版小Yuki",
-            copy: "蒸馏版小Yuki 是我关于全球市场与 GTM 的持续笔记。",
+            title: { zh: "蒸馏版小Yuki", en: "Distilled Yuki" },
+            copy: {
+              zh: "蒸馏版小Yuki 是我关于全球市场与 GTM 的持续笔记。",
+              en: "Distilled Yuki is my ongoing note system for global markets and GTM.",
+            },
           },
         ],
-        statuses: [
-          { className: "status-live", text: "正在路上" },
-        ],
+        statuses: [{ zh: "正在路上", en: "Coming soon" }],
       },
     ];
+
+    let currentLang = "zh";
+
+    function t(key) {
+      return translations[currentLang][key];
+    }
+
+    function text(value) {
+      return typeof value === "string" ? value : value[currentLang];
+    }
+
+    function renderStaticCopy() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = t(node.dataset.i18n);
+      });
+      document.querySelectorAll(".lang-button").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.lang === currentLang);
+      });
+    }
+
+    function renderIdentityTags() {
+      const target = document.getElementById("identity-tags");
+      target.innerHTML = identityTags.map((item) => `<span class="identity-tag">${item}</span>`).join("");
+    }
 
     function renderSocialCards() {
       const target = document.getElementById("social-module");
       target.innerHTML = socialItems.map((item) => {
         const inner = item.value
-          ? `
-            <div class="social-label">${item.label}</div>
-            <div class="social-value">${item.value}</div>
-          `
-          : `
-            <div class="social-value">${item.label}</div>
-          `;
+          ? `<div class="social-label">${item.label}</div><div class="social-value">${item.value}</div>`
+          : `<div class="social-value">${item.label}</div>`;
 
         if (item.href) {
-          return `<a class="social-card is-simple" href="${item.href}" target="_blank" rel="noreferrer">${inner}</a>`;
+          return `<a class="social-card" href="${item.href}" target="_blank" rel="noreferrer">${inner}</a>`;
         }
 
         return `<button class="social-card" type="button" data-copy="${item.copy}">${inner}</button>`;
       }).join("");
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => copyWeChat(button.dataset.copy));
+      });
     }
 
     function renderModule(module) {
       if (module.type === "link") {
         return `
           <div class="module-box">
-            <strong>${module.title}</strong>
-            <div class="module-copy">${module.copy}</div>
-            <a class="module-button" href="${module.href}" target="_blank" rel="noreferrer">${module.button || "查看入口"}</a>
+            <strong>${text(module.title)}</strong>
+            <div class="module-copy">${text(module.copy)}</div>
+            <a class="module-button" href="${module.href}" target="_blank" rel="noreferrer">${text(module.button)}</a>
           </div>
         `;
       }
 
-      if (module.type === "info") {
+      if (module.type === "modal") {
         return `
-          <div class="module-box">
-            <strong>${module.title}</strong>
-            <div class="module-copy">${module.copy}</div>
-          </div>
-        `;
-      }
-
-      if (module.type === "qr") {
-        return `
-          <div class="qr-module">
-            <div class="qr-title">${module.title}</div>
-            <div class="qr-preview">
-              <img src="${module.image}" alt="${module.alt}">
-            </div>
-            <div class="qr-note">${module.note}</div>
-          </div>
-        `;
-      }
-
-      if (module.type === "status") {
-        return `
-          <div class="module-box">
-            <strong>${module.title}</strong>
-            <div class="qr-status">${module.note}</div>
-          </div>
+          <button class="entry-button" type="button" data-modal='${JSON.stringify(module)}'>
+            <span>${text(module.title)}</span>
+            <span>${text(module.action)}</span>
+          </button>
         `;
       }
 
       return `
-        <div class="qr-module">
-          <div class="qr-title">${module.title}</div>
-          <div class="qr-status">${module.note}</div>
+        <div class="module-box">
+          <strong>${text(module.title)}</strong>
+          <div class="module-copy">${text(module.copy)}</div>
         </div>
       `;
     }
@@ -897,50 +1051,61 @@
     function renderFocusCards() {
       const target = document.getElementById("focus-grid");
       target.innerHTML = focusItems.map((item) => {
-        const qrModules = item.modules.filter((module) => module.type.startsWith("qr"));
-        const contentModules = item.modules.filter((module) => !module.type.startsWith("qr"));
-
-        const qrHtml = qrModules.length ? `
-          <div class="module-grid qr-row">
-            ${qrModules.map(renderModule).join("")}
-          </div>
-        ` : "";
-
-        const contentHtml = contentModules.length ? `
-          <div class="module-grid">
-            ${contentModules.map(renderModule).join("")}
-          </div>
-        ` : "";
-
         const statusHtml = item.statuses ? `
           <div class="status-row">
-            ${item.statuses.map((status) => `<span class="${status.className}">${status.text}</span>`).join("")}
+            ${item.statuses.map((status) => `<span>${text(status)}</span>`).join("")}
           </div>
         ` : "";
 
         return `
           <article class="focus-card">
             <div>
-              <h3>${item.title}</h3>
-              <p class="focus-desc">${item.description}</p>
+              <h3>${text(item.title)}</h3>
+              <p class="focus-desc">${text(item.description)}</p>
             </div>
             <div class="focus-body">
-              ${qrHtml}
-              ${contentHtml}
+              <div class="module-grid">
+                ${item.modules.map(renderModule).join("")}
+              </div>
               ${statusHtml}
             </div>
           </article>
         `;
       }).join("");
+
+      document.querySelectorAll("[data-modal]").forEach((button) => {
+        button.addEventListener("click", () => openModal(JSON.parse(button.dataset.modal)));
+      });
+    }
+
+    function openModal(module) {
+      const backdrop = document.getElementById("modal-backdrop");
+      const title = document.getElementById("modal-title");
+      const body = document.getElementById("modal-body");
+      title.textContent = text(module.title);
+
+      const mediaHtml = module.image
+        ? `<div class="modal-qr-frame"><img src="${module.image}" alt="${module.alt || ""}"></div>`
+        : `<div class="modal-empty">${t("comingSoonQr")}</div>`;
+
+      body.innerHTML = `
+        ${mediaHtml}
+        <p class="modal-copy">${text(module.modalCopy || { zh: t("comingSoonQr"), en: t("comingSoonQr") })}</p>
+      `;
+      backdrop.classList.add("is-open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("is-open");
     }
 
     async function copyWeChat(value) {
       const feedback = document.getElementById("copy-feedback");
       try {
         await navigator.clipboard.writeText(value);
-        feedback.textContent = "微信号已复制";
+        feedback.textContent = t("copied");
       } catch (error) {
-        feedback.textContent = `微信号：${value}`;
+        feedback.textContent = t("copyFallback");
       }
 
       window.setTimeout(() => {
@@ -948,12 +1113,29 @@
       }, 2200);
     }
 
-    renderSocialCards();
-    renderFocusCards();
+    function renderAll() {
+      renderStaticCopy();
+      renderIdentityTags();
+      renderSocialCards();
+      renderFocusCards();
+    }
 
-    document.querySelectorAll("[data-copy]").forEach((button) => {
-      button.addEventListener("click", () => copyWeChat(button.dataset.copy));
+    document.querySelectorAll(".lang-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        currentLang = button.dataset.lang;
+        renderAll();
+      });
     });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("modal-backdrop").addEventListener("click", (event) => {
+      if (event.target.id === "modal-backdrop") closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    renderAll();
 
     const revealItems = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
