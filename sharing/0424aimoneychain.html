@@ -6,17 +6,21 @@
   <title>当 AI 开始用钱：从跨境支付到链上金融基础设施</title>
   <style>
     :root {
-      --bg: #0C1017;
-      --ink: #F4F7FB;
-      --muted: #AEB8C6;
-      --line: rgba(255, 255, 255, 0.12);
-      --line-strong: rgba(255, 255, 255, 0.22);
-      --blue: #5B9BEB;
-      --blue-deep: #D9E8FB;
-      --orange: #F4A62A;
-      --orange-soft: #F8E3B0;
-      --green: #63C596;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      --bg: #0D1117;
+      --panel: #131A23;
+      --panel-soft: #17202B;
+      --ink: #F5F7FA;
+      --muted: #A7B0BE;
+      --line: #2A3441;
+      --line-strong: rgba(167, 176, 190, 0.30);
+      --blue: #4DA3FF;
+      --blue-deep: #D8EAFF;
+      --blue-dark: #1F5E9D;
+      --orange: #F5A623;
+      --orange-soft: #FFE0A6;
+      --orange-dark: #9A5A00;
+      --green: #52C98C;
+      --shadow: 0 28px 96px rgba(0, 0, 0, 0.46);
     }
 
     * { box-sizing: border-box; }
@@ -34,9 +38,9 @@
 
     body {
       background:
-        radial-gradient(circle at 12% 14%, rgba(91, 155, 235, 0.10), transparent 24%),
-        radial-gradient(circle at 88% 18%, rgba(244, 166, 42, 0.08), transparent 26%),
-        linear-gradient(180deg, #0C1017, #121823 58%, #0C1017);
+        radial-gradient(circle at 12% 14%, rgba(77, 163, 255, 0.11), transparent 24%),
+        radial-gradient(circle at 88% 18%, rgba(245, 166, 35, 0.08), transparent 26%),
+        linear-gradient(180deg, #0D1117, #111821 58%, #0D1117);
     }
 
     .deck {
@@ -65,8 +69,8 @@
       padding: 38px 52px 30px;
       background:
         linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
-        linear-gradient(180deg, rgba(91,155,235,0.05), transparent 24%),
-        linear-gradient(135deg, #171D27, #111721 72%);
+        linear-gradient(180deg, rgba(77,163,255,0.05), transparent 24%),
+        linear-gradient(135deg, #131A23, #0D1117 72%);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
       overflow: hidden;
@@ -138,9 +142,9 @@
     .slide.dark .canvas {
       border-color: rgba(255,255,255,0.18);
       background:
-        radial-gradient(circle at 18% 18%, rgba(91,155,235,0.18), transparent 30%),
-        radial-gradient(circle at 84% 78%, rgba(244,166,42,0.16), transparent 30%),
-        linear-gradient(135deg, #132033, #09111D 62%, #0A0D14);
+        radial-gradient(circle at 18% 18%, rgba(77,163,255,0.18), transparent 30%),
+        radial-gradient(circle at 84% 78%, rgba(245,166,35,0.16), transparent 30%),
+        linear-gradient(135deg, #132033, #0B111B 62%, #0D1117);
     }
 
     .slide.dark .canvas::before {
@@ -185,7 +189,7 @@
       height: 9px;
       background: var(--orange);
       transform: rotate(45deg);
-      box-shadow: 0 0 0 6px rgba(244,166,42,0.16);
+      box-shadow: 0 0 0 6px rgba(245,166,35,0.16);
     }
 
     .main {
@@ -332,7 +336,7 @@
       padding: 20px 24px;
       max-width: 760px;
       border-left: 5px solid var(--orange);
-      background: rgba(244,166,42,0.16);
+      background: rgba(245,166,35,0.16);
       color: var(--orange-soft);
       font-size: 24px;
       line-height: 1.45;
@@ -407,7 +411,7 @@
     .formula-core {
       border: 1px solid var(--line-strong);
       background:
-        linear-gradient(180deg, rgba(91,155,235,0.12), rgba(244,166,42,0.10)),
+        linear-gradient(180deg, rgba(77,163,255,0.12), rgba(245,166,35,0.10)),
         rgba(255,255,255,0.045);
       display: grid;
       place-items: center;
@@ -501,7 +505,7 @@
     .risk-card,
     .note-card {
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.045);
+      background: rgba(19,26,35,0.78);
       padding: 22px;
     }
 
@@ -514,12 +518,12 @@
 
     .compare-panel.ai {
       border-top: 5px solid var(--blue);
-      background: linear-gradient(180deg, rgba(91,155,235,0.16), rgba(255,255,255,0.04) 68%);
+      background: linear-gradient(180deg, rgba(77,163,255,0.18), rgba(19,26,35,0.78) 70%);
     }
 
     .compare-panel.crypto {
       border-top: 5px solid var(--orange);
-      background: linear-gradient(180deg, rgba(244,166,42,0.16), rgba(255,255,255,0.04) 68%);
+      background: linear-gradient(180deg, rgba(245,166,35,0.18), rgba(19,26,35,0.78) 70%);
     }
 
     .bullets {
@@ -596,7 +600,7 @@
       padding: 34px 38px;
       color: #1E293B;
       background: #F8F4EA;
-      border: 1px solid rgba(244,166,42,0.45);
+      border: 1px solid rgba(245,166,35,0.45);
       box-shadow: 0 18px 44px rgba(30, 58, 95, 0.12);
     }
 
@@ -621,7 +625,7 @@
       color: #5B3B05;
       font-size: 18px;
       line-height: 1.5;
-      background: rgba(244,166,42,0.14);
+      background: rgba(245,166,35,0.14);
       padding: 14px 16px;
     }
 
@@ -640,11 +644,12 @@
     .maturity-shell {
       margin-top: 32px;
       padding: 24px 26px 28px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(77,163,255,0.24);
       background:
-        radial-gradient(circle at 8% 20%, rgba(91,155,235,0.10), transparent 24%),
-        radial-gradient(circle at 92% 82%, rgba(244,166,42,0.10), transparent 22%),
-        rgba(255,255,255,0.04);
+        radial-gradient(circle at 38% 38%, rgba(245,166,35,0.12), transparent 20%),
+        linear-gradient(180deg, rgba(77,163,255,0.07), rgba(19,26,35,0.74)),
+        rgba(13,17,23,0.88);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 48px rgba(0,0,0,0.28);
     }
 
     .stage-rail {
@@ -663,7 +668,15 @@
       right: 4%;
       bottom: 46px;
       height: 2px;
-      background: linear-gradient(90deg, rgba(91,155,235,0.42), rgba(244,166,42,0.55));
+      background:
+        linear-gradient(90deg,
+          rgba(77,163,255,0.36) 0%,
+          rgba(77,163,255,0.44) 26%,
+          rgba(245,166,35,0.92) 36%,
+          rgba(245,166,35,0.92) 58%,
+          rgba(167,176,190,0.22) 64%,
+          rgba(167,176,190,0.18) 100%);
+      box-shadow: 0 0 22px rgba(245,166,35,0.16);
     }
 
     .stage {
@@ -675,8 +688,9 @@
       align-content: start;
       padding: 18px 16px 18px;
       border: 1px solid rgba(255,255,255,0.09);
-      background: rgba(14,18,25,0.78);
+      background: rgba(13,17,23,0.78);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      opacity: 0.62;
     }
 
     .stage::after {
@@ -707,17 +721,18 @@
     }
 
     .stage.now {
-      border-color: rgba(244,166,42,0.64);
+      opacity: 1;
+      border-color: rgba(245,166,35,0.72);
       background:
-        linear-gradient(180deg, rgba(244,166,42,0.18), rgba(255,255,255,0.06) 72%),
-        rgba(14,18,25,0.86);
-      box-shadow: 0 16px 34px rgba(0,0,0,0.24);
+        linear-gradient(180deg, rgba(245,166,35,0.20), rgba(77,163,255,0.08) 72%),
+        rgba(19,26,35,0.94);
+      box-shadow: 0 20px 46px rgba(0,0,0,0.34), 0 0 0 1px rgba(245,166,35,0.14);
     }
 
     .stage.now .num {
       background: var(--orange);
       color: #fff;
-      box-shadow: 0 0 0 6px rgba(244,166,42,0.16);
+      box-shadow: 0 0 0 6px rgba(245,166,35,0.16);
     }
 
     .stage p { color: var(--muted); line-height: 1.4; font-size: 15px; }
@@ -742,8 +757,8 @@
 
     .maturity-marker {
       padding: 10px 14px;
-      background: rgba(244,166,42,0.14);
-      border: 1px solid rgba(244,166,42,0.34);
+      background: rgba(245,166,35,0.16);
+      border: 1px solid rgba(245,166,35,0.46);
       color: var(--orange-soft);
       font-weight: 760;
     }
@@ -753,7 +768,7 @@
       padding: 15px 18px;
       background: rgba(99,197,150,0.12);
       border: 1px solid rgba(99,197,150,0.34);
-      color: #A6F0C2;
+      color: #B9F2D1;
       font-size: 19px;
       font-weight: 740;
     }
@@ -764,6 +779,8 @@
       font-size: 18px;
       line-height: 1.48;
       font-weight: 720;
+      border-left: 4px solid var(--orange);
+      padding-left: 16px;
     }
 
     .matrix {
@@ -784,6 +801,34 @@
     .matrix-cell strong { font-size: 22px; color: var(--blue-deep); }
     .matrix-cell p { color: var(--muted); line-height: 1.45; }
 
+    .stable-split .compare-panel {
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .judgment-visual {
+      width: 100%;
+      height: 96px;
+      margin-bottom: 2px;
+      opacity: 0.9;
+    }
+
+    .stable-split .compare-panel.crypto {
+      border-color: rgba(245,166,35,0.58);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(245,166,35,0.12), transparent 28%),
+        linear-gradient(180deg, rgba(245,166,35,0.16), rgba(19,26,35,0.78) 72%);
+    }
+
+    .stable-split .compare-panel.ai {
+      border-color: rgba(77,163,255,0.58);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(77,163,255,0.14), transparent 28%),
+        linear-gradient(180deg, rgba(77,163,255,0.16), rgba(19,26,35,0.78) 72%);
+    }
+
     .scene-table {
       margin-top: 28px;
       border: 1px solid var(--line);
@@ -802,17 +847,96 @@
     .scene-row:last-child { border-bottom: 0; }
     .scene-row > div { padding: 18px 20px; border-right: 1px solid var(--line); }
     .scene-row > div:last-child { border-right: 0; }
-    .scene-row.header { background: rgba(91,155,235,0.18); color: #fff; font-weight: 760; }
+    .scene-row.header { background: rgba(77,163,255,0.18); color: #fff; font-weight: 760; }
     .scene-row:not(.header) strong { color: var(--ink); }
     .scene-row p { color: var(--muted); line-height: 1.42; font-size: 15px; margin-top: 4px; }
 
     .relation-map {
       margin-top: 26px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 20px;
       align-items: stretch;
       position: relative;
+    }
+
+    .machine-domain,
+    .mechanism-domain {
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(77,163,255,0.08), rgba(19,26,35,0.78)),
+        rgba(13,17,23,0.78);
+      padding: 22px;
+      min-height: 330px;
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+    }
+
+    .machine-domain::before,
+    .mechanism-domain::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(167,176,190,0.12);
+      pointer-events: none;
+    }
+
+    .domain-label {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 10px;
+      border: 1px solid rgba(77,163,255,0.38);
+      color: var(--blue-deep);
+      background: rgba(77,163,255,0.10);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .agentic-subset {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      margin-left: 12%;
+      padding: 20px;
+      border: 1px solid rgba(245,166,35,0.58);
+      background:
+        linear-gradient(180deg, rgba(245,166,35,0.17), rgba(19,26,35,0.86)),
+        rgba(13,17,23,0.78);
+      display: grid;
+      gap: 10px;
+    }
+
+    .machine-domain .relation-note,
+    .mechanism-domain .relation-note {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      line-height: 1.42;
+      font-size: 15px;
+    }
+
+    .mechanism-domain {
+      background:
+        linear-gradient(180deg, rgba(82,201,140,0.10), rgba(19,26,35,0.78)),
+        rgba(13,17,23,0.78);
+    }
+
+    .mechanism-domain .domain-label {
+      border-color: rgba(82,201,140,0.42);
+      background: rgba(82,201,140,0.10);
+      color: #B9F2D1;
+    }
+
+    .mechanism-icon {
+      width: 100%;
+      height: 86px;
+      position: relative;
+      z-index: 1;
+      opacity: 0.9;
     }
 
     .concept-card {
@@ -825,15 +949,15 @@
     .concept-tag {
       width: fit-content;
       padding: 7px 10px;
-      background: rgba(91,155,235,0.16);
+      background: rgba(77,163,255,0.16);
       color: var(--blue-deep);
       font-size: 13px;
       font-weight: 760;
     }
 
     .concept-card.agentic {
-      border-color: rgba(244,166,42,0.55);
-      background: linear-gradient(180deg, rgba(244,166,42,0.16), rgba(255,255,255,0.04) 68%);
+      border-color: rgba(245,166,35,0.55);
+      background: linear-gradient(180deg, rgba(245,166,35,0.16), rgba(255,255,255,0.04) 68%);
     }
 
     .concept-card.contract .concept-tag { background: rgba(99,197,150,0.16); color: #B6F1CF; }
@@ -871,18 +995,73 @@
     .infra-stack {
       margin-top: 30px;
       display: grid;
-      gap: 16px;
+      gap: 0;
+      padding: 18px;
+      border: 1px solid rgba(167,176,190,0.18);
+      background:
+        linear-gradient(180deg, rgba(77,163,255,0.07), rgba(245,166,35,0.05)),
+        rgba(13,17,23,0.62);
+      position: relative;
+    }
+
+    .infra-stack::before {
+      content: "";
+      position: absolute;
+      left: 52px;
+      top: 54px;
+      bottom: 54px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue), var(--green), var(--orange));
+      opacity: 0.72;
     }
 
     .infra-row {
       display: grid;
-      grid-template-columns: 150px 1fr 280px;
+      grid-template-columns: 150px 1fr 300px;
       gap: 20px;
       align-items: center;
-      min-height: 106px;
-      padding: 18px 22px;
+      min-height: 112px;
+      padding: 18px 22px 18px 42px;
       border: 1px solid var(--line);
-      background: rgba(255,255,255,0.04);
+      background: rgba(19,26,35,0.86);
+      position: relative;
+    }
+
+    .infra-row + .infra-row {
+      margin-top: 14px;
+    }
+
+    .infra-row::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      transform: translateY(-50%);
+      background: var(--blue);
+      box-shadow: 0 0 0 7px rgba(77,163,255,0.12);
+    }
+
+    .infra-row:nth-child(2)::before {
+      background: var(--green);
+      box-shadow: 0 0 0 7px rgba(82,201,140,0.12);
+    }
+
+    .infra-row:nth-child(3)::before {
+      background: var(--orange);
+      box-shadow: 0 0 0 7px rgba(245,166,35,0.12);
+    }
+
+    .infra-row:nth-child(2) {
+      border-color: rgba(82,201,140,0.32);
+      transform: translateX(22px);
+    }
+
+    .infra-row:nth-child(3) {
+      border-color: rgba(245,166,35,0.34);
+      transform: translateX(44px);
     }
 
     .infra-row .layer {
@@ -894,10 +1073,20 @@
 
     .infra-row .question {
       padding: 12px 14px;
-      background: rgba(91,155,235,0.12);
+      background: rgba(77,163,255,0.12);
       color: var(--blue-deep);
       font-weight: 760;
       text-align: center;
+    }
+
+    .infra-row:nth-child(2) .question {
+      background: rgba(82,201,140,0.12);
+      color: #B9F2D1;
+    }
+
+    .infra-row:nth-child(3) .question {
+      background: rgba(245,166,35,0.13);
+      color: var(--orange-soft);
     }
 
     .layer-stack {
@@ -910,14 +1099,14 @@
 
     .layer-label {
       padding: 28px;
-      background: linear-gradient(180deg, rgba(91,155,235,0.22), rgba(17,23,33,0.88));
+      background: linear-gradient(180deg, rgba(77,163,255,0.22), rgba(17,23,33,0.88));
       color: #fff;
       display: grid;
       gap: 16px;
       align-content: center;
     }
 
-    .layer-label.orange { background: linear-gradient(180deg, rgba(244,166,42,0.28), rgba(17,23,33,0.9)); }
+    .layer-label.orange { background: linear-gradient(180deg, rgba(245,166,35,0.28), rgba(17,23,33,0.9)); }
     .layer-label.green { background: linear-gradient(180deg, rgba(99,197,150,0.22), rgba(17,23,33,0.9)); }
     .layer-label .layer-num { font-size: 54px; line-height: 1; font-weight: 800; opacity: 0.86; }
     .layer-label p { color: rgba(255,255,255,0.78); line-height: 1.45; }
@@ -959,7 +1148,18 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      opacity: 0.34;
+      opacity: 0.30;
+      pointer-events: none;
+    }
+
+    .closing .canvas::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(90deg, rgba(13,17,23,0.88) 0%, rgba(13,17,23,0.60) 47%, rgba(13,17,23,0.82) 100%),
+        radial-gradient(circle at 50% 58%, rgba(245,166,35,0.10), transparent 28%);
       pointer-events: none;
     }
 
@@ -1011,10 +1211,10 @@
 
     @keyframes pulseGlow {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(244,166,42,0.00);
+        box-shadow: 0 0 0 0 rgba(245,166,35,0.00);
       }
       50% {
-        box-shadow: 0 0 0 14px rgba(244,166,42,0.08);
+        box-shadow: 0 0 0 14px rgba(245,166,35,0.08);
       }
     }
 
@@ -1586,12 +1786,30 @@
         <div class="main">
           <h2>稳定币支付：旧体系的补充，<br>还是新金融范式的起点？</h2>
           <p class="lead">答案不是二选一，而是取决于它服务的是哪类场景、哪类交易主体、哪种结算需求。</p>
-          <div class="two-col">
+          <div class="two-col stable-split">
             <div class="compare-panel crypto">
+              <svg class="judgment-visual" viewBox="0 0 360 110" aria-hidden="true">
+                <path d="M42 80 h90 v-42 l-45 -24 l-45 24z" fill="rgba(245,166,35,0.10)" stroke="#F5A623" stroke-width="3"/>
+                <path d="M66 80 v-24 M87 80 v-34 M108 80 v-24" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <path d="M152 62 h80" stroke="#2A3441" stroke-width="4" stroke-linecap="round"/>
+                <path d="M228 62 l-14 -10 M228 62 l-14 10" stroke="#A7B0BE" stroke-width="3" stroke-linecap="round"/>
+                <rect x="246" y="36" width="72" height="52" rx="4" fill="rgba(167,176,190,0.08)" stroke="#A7B0BE" stroke-width="2"/>
+                <path d="M258 52 h48 M258 66 h34" stroke="#A7B0BE" stroke-width="3" stroke-linecap="round"/>
+              </svg>
               <h3>作为补充</h3>
               <ul class="bullets"><li>在部分新兴市场，银行账户覆盖不足、开户门槛高、跨境收付款不顺畅。</li><li>先补上银行没覆盖到的那段，更像一条更灵活的价值传输轨道。</li></ul>
             </div>
             <div class="compare-panel ai">
+              <svg class="judgment-visual" viewBox="0 0 360 110" aria-hidden="true">
+                <circle cx="62" cy="56" r="24" fill="rgba(77,163,255,0.10)" stroke="#4DA3FF" stroke-width="3"/>
+                <path d="M62 32 v-16 M62 96 v-16 M38 56 h-16 M102 56 h-16" stroke="#4DA3FF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M116 56 h48 M164 56 l-12 -9 M164 56 l-12 9" stroke="#4DA3FF" stroke-width="3" stroke-linecap="round"/>
+                <rect x="182" y="28" width="54" height="54" rx="7" fill="rgba(77,163,255,0.10)" stroke="#4DA3FF" stroke-width="3"/>
+                <path d="M196 47 h26 M196 61 h18" stroke="#4DA3FF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M248 55 h48 M296 55 l-12 -9 M296 55 l-12 9" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="322" cy="55" r="18" fill="rgba(245,166,35,0.12)" stroke="#F5A623" stroke-width="3"/>
+                <path d="M314 55 h16" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+              </svg>
               <h3>作为新范式</h3>
               <ul class="bullets"><li>在 AI Payment、API economy、machine-to-machine commerce 中，交易变成高频、小额、自动化、按调用结算。</li><li>当交易发起者是 agent，交易对象是服务、数据、API、算力时，金融接口本身就在变化。</li></ul>
             </div>
@@ -1643,23 +1861,29 @@
           <h2>Machine Payment、Agentic Payment、<br>Smart Contract Payment：分别是什么关系？</h2>
           <p class="lead">三者都和“自动支付”有关，但它们不是同一层的概念。</p>
           <div class="relation-map">
-            <div class="concept-card">
-              <span class="concept-tag">自动执行的大类</span>
-              <h3>Machine Payment</h3>
-              <ul><li>关注点：机器能不能自动完成支付</li><li>本质：系统 / 程序自动发起或完成付款</li><li>典型场景：自动续费、按调用计费、程序化结算</li></ul>
-              <div class="concept-line">它是“机器自动付款”的大类。</div>
+            <div class="machine-domain">
+              <span class="domain-label">Machine Payment / 自动执行的大类</span>
+              <h3>机器自动付款</h3>
+              <p class="relation-note">系统 / 程序自动发起或完成付款，例如自动续费、按调用计费、程序化结算。</p>
+              <div class="agentic-subset">
+                <span class="concept-tag">Agentic Payment / 更具体的子集</span>
+                <h3>Agent 被授权去动钱</h3>
+                <ul><li>在授权边界内代表人或企业做出支付动作</li><li>不仅自动执行，也带有一定任务判断与自主性</li><li>典型场景：AI 采购、agentic commerce、AI 服务订阅与调用</li></ul>
+              </div>
+              <p class="relation-note">不是所有 Machine Payment 都是 Agentic Payment。</p>
             </div>
-            <div class="concept-card agentic">
-              <span class="concept-tag">Machine Payment 的进阶形态</span>
-              <h3>Agentic Payment</h3>
-              <ul><li>关注点：agent 是否能在授权边界内代表人或企业做出支付动作</li><li>本质：不仅自动执行，而且带有一定任务判断与自主性</li><li>典型场景：AI 采购、agentic commerce、AI 服务订阅与调用</li></ul>
-              <div class="concept-line">它讨论的是“agent 被授权去动钱”。</div>
-            </div>
-            <div class="concept-card contract">
-              <span class="concept-tag">规则自动执行机制</span>
-              <h3>Smart Contract Payment</h3>
-              <ul><li>关注点：规则能不能预先写死并自动跑</li><li>本质：条件满足后自动清算、放款、分账</li><li>典型场景：托管、分账、条件释放资金、链上协议</li></ul>
-              <div class="concept-line">它讨论的是“规则能不能自己跑”。</div>
+            <div class="mechanism-domain">
+              <span class="domain-label">Smart Contract Payment / 机制层</span>
+              <svg class="mechanism-icon" viewBox="0 0 320 90" aria-hidden="true">
+                <rect x="24" y="24" width="74" height="42" rx="4" fill="rgba(82,201,140,0.10)" stroke="#52C98C" stroke-width="3"/>
+                <rect x="222" y="24" width="74" height="42" rx="4" fill="rgba(245,166,35,0.10)" stroke="#F5A623" stroke-width="3"/>
+                <path d="M104 45 h92" stroke="#A7B0BE" stroke-width="3" stroke-linecap="round"/>
+                <path d="M196 45 l-12 -9 M196 45 l-12 9" stroke="#A7B0BE" stroke-width="3" stroke-linecap="round"/>
+                <path d="M136 25 h30 v40 h-30z M144 38 h14 M144 51 h10" fill="none" stroke="#4DA3FF" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <h3>规则自动执行机制</h3>
+              <p class="relation-note">条件满足后自动清算、放款、分账。它讨论的是“规则能不能自己跑”，不是和前两者同维度的分类。</p>
+              <p class="relation-note">也不是所有自动支付都依赖 Smart Contract。</p>
             </div>
           </div>
           <p class="bottom-judgment">Machine Payment 是“机器自动付款”的大类；Agentic Payment 是其中更强调“agent 被授权去动钱”的子集；Smart Contract Payment 则是“规则自动执行”的机制。</p>
@@ -1690,7 +1914,7 @@
         <div class="label-row"><div class="kicker">INFRASTRUCTURE MAP</div></div>
         <div class="main">
           <h2>从“能不能付”到“该不该让它付”</h2>
-          <div class="infra-stack">
+          <div class="infra-stack" aria-label="三层基础设施架构图">
             <div class="infra-row"><div class="layer">Layer 1</div><h3>支付执行</h3><div class="question">能不能付</div></div>
             <div class="infra-row"><div class="layer">Layer 2</div><h3>身份 / 授权 / 风控</h3><div class="question">该不该让它付</div></div>
             <div class="infra-row"><div class="layer">Layer 3</div><h3>结算 / 可编程金融</h3><div class="question">如何让规则跟着钱走</div></div>
@@ -1776,15 +2000,15 @@
         <svg class="closing-visual" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="waterGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#5B9BEB" stop-opacity="0.55"/>
-              <stop offset="52%" stop-color="#F4F7FB" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#F4A62A" stop-opacity="0.52"/>
+              <stop offset="0%" stop-color="#4DA3FF" stop-opacity="0.55"/>
+              <stop offset="52%" stop-color="#F5F7FA" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#F5A623" stop-opacity="0.52"/>
             </linearGradient>
           </defs>
           <rect width="1600" height="900" fill="transparent"/>
           <g opacity="0.82">
-            <circle cx="245" cy="148" r="42" fill="none" stroke="#F4A62A" stroke-width="7"/>
-            <path d="M245 88 v-18 M245 226 v18 M185 148 h-18 M305 148 h18 M203 106 l-12 -12 M287 190 l12 12 M287 106 l12 -12 M203 190 l-12 12" fill="none" stroke="#F4A62A" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="245" cy="148" r="42" fill="none" stroke="#F5A623" stroke-width="7"/>
+            <path d="M245 88 v-18 M245 226 v18 M185 148 h-18 M305 148 h18 M203 106 l-12 -12 M287 190 l12 12 M287 106 l12 -12 M203 190 l-12 12" fill="none" stroke="#F5A623" stroke-width="6" stroke-linecap="round"/>
             <path d="M1320 104 q32 22 12 60 q-16 28 -50 30 q26 -12 30 -40 q4 -30 -18 -50 q12 -4 26 0z" fill="none" stroke="#DCE7F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="1392" cy="112" r="7" fill="none" stroke="#DCE7F8" stroke-width="4"/>
             <circle cx="1434" cy="156" r="8" fill="none" stroke="#DCE7F8" stroke-width="4"/>
@@ -1792,37 +2016,37 @@
           </g>
 
           <g opacity="0.88">
-            <path d="M72 712 C238 654, 364 650, 490 672 C596 690, 648 726, 724 728" fill="none" stroke="#5B9BEB" stroke-width="20" stroke-linecap="round"/>
-            <path d="M876 728 C1030 734, 1148 700, 1270 672 C1382 646, 1472 652, 1560 690" fill="none" stroke="#F4A62A" stroke-width="18" stroke-linecap="round"/>
+            <path d="M72 712 C238 654, 364 650, 490 672 C596 690, 648 726, 724 728" fill="none" stroke="#4DA3FF" stroke-width="20" stroke-linecap="round"/>
+            <path d="M876 728 C1030 734, 1148 700, 1270 672 C1382 646, 1472 652, 1560 690" fill="none" stroke="#F5A623" stroke-width="18" stroke-linecap="round"/>
             <path d="M520 652 C636 628, 720 624, 812 634 C916 646, 986 678, 1088 680" fill="none" stroke="url(#waterGlow)" stroke-width="28" stroke-linecap="round"/>
             <path d="M520 690 C636 666, 720 662, 812 672 C916 684, 986 716, 1088 718" fill="none" stroke="url(#waterGlow)" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
           </g>
 
           <g transform="translate(162 218)" opacity="0.9">
-            <path d="M0 258 h388 v126 h-388 z" fill="rgba(91,155,235,0.10)" stroke="#5B9BEB" stroke-width="8"/>
-            <path d="M26 258 v-86 h76 v86 M116 258 v-126 h96 v126 M244 258 v-96 h66 v96 M320 258 v-120 h48 v120" fill="none" stroke="#5B9BEB" stroke-width="8"/>
-            <path d="M26 172 l38 -38 l38 38 M278 162 l33 -44 l33 44 M344 138 l24 -28 l24 28" fill="none" stroke="#5B9BEB" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M0 216 h388 M38 216 v-26 h44 v26 M118 216 v-26 h54 v26 M242 216 v-26 h44 v26 M328 216 v-26 h34 v26" fill="none" stroke="#5B9BEB" stroke-width="8"/>
-            <path d="M154 384 q42 -126 116 -126 q78 0 118 126" fill="none" stroke="#5B9BEB" stroke-width="8"/>
-            <circle cx="250" cy="52" r="44" fill="none" stroke="#5B9BEB" stroke-width="8"/>
-            <path d="M250 26 v28 M236 52 h28 M238 38 q14 -10 24 0" fill="none" stroke="#5B9BEB" stroke-width="7" stroke-linecap="round"/>
-            <text x="158" y="210" fill="#D9E8FB" font-size="50" font-weight="700" font-family="Arial, sans-serif">AI</text>
+            <path d="M0 258 h388 v126 h-388 z" fill="rgba(77,163,255,0.10)" stroke="#4DA3FF" stroke-width="8"/>
+            <path d="M26 258 v-86 h76 v86 M116 258 v-126 h96 v126 M244 258 v-96 h66 v96 M320 258 v-120 h48 v120" fill="none" stroke="#4DA3FF" stroke-width="8"/>
+            <path d="M26 172 l38 -38 l38 38 M278 162 l33 -44 l33 44 M344 138 l24 -28 l24 28" fill="none" stroke="#4DA3FF" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M0 216 h388 M38 216 v-26 h44 v26 M118 216 v-26 h54 v26 M242 216 v-26 h44 v26 M328 216 v-26 h34 v26" fill="none" stroke="#4DA3FF" stroke-width="8"/>
+            <path d="M154 384 q42 -126 116 -126 q78 0 118 126" fill="none" stroke="#4DA3FF" stroke-width="8"/>
+            <circle cx="250" cy="52" r="44" fill="none" stroke="#4DA3FF" stroke-width="8"/>
+            <path d="M250 26 v28 M236 52 h28 M238 38 q14 -10 24 0" fill="none" stroke="#4DA3FF" stroke-width="7" stroke-linecap="round"/>
+            <path d="M150 196 h58 M150 210 h42 M228 196 h82 M228 210 h62" stroke="#D8EAFF" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
           </g>
 
           <g transform="translate(1014 224)" opacity="0.92">
-            <path d="M0 252 h372 v132 h-372 z" fill="rgba(244,166,42,0.10)" stroke="#F4A62A" stroke-width="8"/>
-            <path d="M24 252 v-88 h72 v88 M114 252 v-124 h106 v124 M258 252 v-102 h70 v102 M328 252 v-116 h44 v116" fill="none" stroke="#F4A62A" stroke-width="8"/>
-            <path d="M24 164 l36 -34 l36 34 M274 150 l35 -40 l35 40 M328 136 l22 -26 l22 26" fill="none" stroke="#F4A62A" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M0 212 h372 M30 212 v-24 h44 v24 M114 212 v-24 h52 v24 M258 212 v-24 h42 v24 M326 212 v-24 h30 v24" fill="none" stroke="#F4A62A" stroke-width="8"/>
-            <path d="M140 384 q34 -116 104 -116 q72 0 108 116" fill="none" stroke="#F4A62A" stroke-width="8"/>
-            <circle cx="204" cy="46" r="46" fill="none" stroke="#F4A62A" stroke-width="8"/>
-            <text x="178" y="62" fill="#F8E3B0" font-size="56" font-weight="700" font-family="Arial, sans-serif">B</text>
-            <text x="146" y="220" fill="#F8E3B0" font-size="40" font-weight="700" font-family="Arial, sans-serif">Crypto</text>
+            <path d="M0 252 h372 v132 h-372 z" fill="rgba(245,166,35,0.10)" stroke="#F5A623" stroke-width="8"/>
+            <path d="M24 252 v-88 h72 v88 M114 252 v-124 h106 v124 M258 252 v-102 h70 v102 M328 252 v-116 h44 v116" fill="none" stroke="#F5A623" stroke-width="8"/>
+            <path d="M24 164 l36 -34 l36 34 M274 150 l35 -40 l35 40 M328 136 l22 -26 l22 26" fill="none" stroke="#F5A623" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M0 212 h372 M30 212 v-24 h44 v24 M114 212 v-24 h52 v24 M258 212 v-24 h42 v24 M326 212 v-24 h30 v24" fill="none" stroke="#F5A623" stroke-width="8"/>
+            <path d="M140 384 q34 -116 104 -116 q72 0 108 116" fill="none" stroke="#F5A623" stroke-width="8"/>
+            <circle cx="204" cy="46" r="46" fill="none" stroke="#F5A623" stroke-width="8"/>
+            <path d="M184 42 h40 M184 56 h40 M194 26 v48 M214 26 v48" stroke="#FFE0A6" stroke-width="7" stroke-linecap="round" opacity="0.78"/>
+            <path d="M134 196 h78 M134 210 h56 M232 196 h78 M232 210 h50" stroke="#FFE0A6" stroke-width="8" stroke-linecap="round" opacity="0.72"/>
           </g>
 
           <g opacity="0.76">
             <path d="M616 600 h112 l46 56 h-194 z" fill="none" stroke="#E7EEF8" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M826 600 h118 l-44 56 h-198 z" fill="none" stroke="#F8E3B0" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M826 600 h118 l-44 56 h-198 z" fill="none" stroke="#FFE0A6" stroke-width="8" stroke-linejoin="round"/>
             <path d="M762 676 q20 -18 46 0 q-18 18 -46 0z" fill="none" stroke="#DCE7F8" stroke-width="7"/>
           </g>
         </svg>
