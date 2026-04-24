@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yuki Liu | yukiyuki.ai</title>
-  <meta name="description" content="Yuki Liu 的个人主页。关于 Generative Payment、AI access、future of money，以及一个还在持续施工中的互联网个人据点。">
-  <meta name="theme-color" content="#f5f1ea">
+  <title>Yuki | yukiyuki.ai</title>
+  <meta name="description" content="Yuki's personal internet home on AI x crypto x payment, AI access, ordinary stories, and global market GTM.">
+  <meta name="theme-color" content="#F7F5EF">
   <style>
     :root {
-      --bg: #f5f1ea;
-      --bg-elevated: rgba(255, 255, 255, 0.72);
-      --bg-soft: #eeeadf;
-      --paper: #fcfaf5;
-      --text: #171717;
-      --text-soft: #57534e;
-      --line: rgba(23, 23, 23, 0.12);
-      --line-strong: rgba(23, 23, 23, 0.2);
-      --accent: #b86432;
-      --accent-soft: rgba(184, 100, 50, 0.12);
-      --shadow: 0 18px 40px rgba(28, 25, 23, 0.06);
-      --radius: 24px;
-      --radius-sm: 16px;
-      --content: 1180px;
-      --sans: "Instrument Sans", "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Source Han Serif SC", serif;
-      --mono: "SFMono-Regular", "JetBrains Mono", "Cascadia Code", monospace;
+      --bg: #F7F5EF;
+      --panel: #FFFDF8;
+      --ink: #1F2430;
+      --text-2: #5B6472;
+      --blue: #4B9EFF;
+      --blue-soft: #EAF2FF;
+      --yellow: #F5C84C;
+      --yellow-soft: #FFF3D6;
+      --mint: #78D8BF;
+      --mint-soft: #EDF9F4;
+      --border: #E7E1D8;
+      --content: 1160px;
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
     * {
@@ -39,32 +39,25 @@
       margin: 0;
       min-height: 100vh;
       font-family: var(--sans);
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(184, 100, 50, 0.07), transparent 28%),
-        linear-gradient(180deg, #f8f4ee 0%, var(--bg) 35%, #f2eee6 100%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.45;
-      background-image:
-        linear-gradient(rgba(23, 23, 23, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 23, 23, 0.025) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 80%);
+      color: var(--ink);
+      background: var(--bg);
     }
 
     a {
       color: inherit;
+      text-decoration: none;
     }
 
     img {
-      max-width: 100%;
       display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      cursor: pointer;
     }
 
     .shell {
@@ -72,643 +65,536 @@
       margin: 0 auto;
     }
 
-    .announcement {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(245, 241, 234, 0.82);
-      border-bottom: 1px solid rgba(23, 23, 23, 0.08);
-    }
-
-    .announcement-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 50px;
-      font-size: 14px;
-      color: var(--text-soft);
-    }
-
-    .announcement-copy {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .announcement strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .tiny-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.65);
-      font-size: 12px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 0 6px rgba(184, 100, 50, 0.1);
-    }
-
     .page {
-      padding: 24px 0 72px;
+      padding: 22px 0 56px;
     }
 
-    .nav {
+    .topbar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 16px 0 28px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.66);
-      box-shadow: var(--shadow);
-      font-family: var(--serif);
-      font-size: 20px;
-    }
-
-    .brand-copy {
-      min-width: 0;
-    }
-
-    .brand-copy strong,
-    .brand-copy span {
-      display: block;
-      white-space: nowrap;
-    }
-
-    .brand-copy strong {
-      font-size: 15px;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-copy span {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      color: var(--text-soft);
-      transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      outline: none;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.75);
-      transform: translateY(-1px);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-      gap: 28px;
-      align-items: stretch;
       margin-bottom: 28px;
     }
 
-    .hero-main,
-    .hero-side,
-    .section-card,
-    .work-card,
-    .social-card,
-    .friend-card {
-      border: 1px solid var(--line);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-main {
-      position: relative;
-      overflow: hidden;
-      border-radius: calc(var(--radius) + 4px);
-      padding: 34px;
-    }
-
-    .hero-main::after {
-      content: "";
-      position: absolute;
-      right: -56px;
-      top: -56px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 1px dashed rgba(184, 100, 50, 0.25);
-      opacity: 0.8;
-    }
-
-    .eyebrow {
-      display: inline-flex;
+    .topnav {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .topnav a {
+      font-size: 14px;
+      color: var(--text-2);
+      transition: color 140ms ease;
+    }
+
+    .topnav a:hover,
+    .topnav a:focus-visible {
+      outline: none;
+      color: var(--ink);
+    }
+
+    main {
+      display: grid;
+      gap: 78px;
+    }
+
+    section {
+      scroll-margin-top: 40px;
+    }
+
+    .hero {
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius-xl) + 4px);
+      background: rgba(255, 253, 248, 0.92);
+      padding: clamp(24px, 4vw, 40px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-left {
+      max-width: 560px;
+    }
+
+    .hero-ident {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: clamp(66px, 8vw, 88px);
+      height: clamp(66px, 8vw, 88px);
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid rgba(231, 225, 216, 0.98);
+      background: #dbe7f5;
+      flex: 0 0 auto;
     }
 
     .hero h1 {
       margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 0.93;
-      letter-spacing: -0.04em;
+      font-size: clamp(3.6rem, 10vw, 6.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      font-weight: 800;
     }
 
-    .hero h1 span {
-      display: block;
-      font-family: var(--sans);
-      font-size: clamp(1rem, 1.7vw, 1.25rem);
-      line-height: 1.55;
-      letter-spacing: 0;
-      color: var(--text-soft);
-      margin-top: 18px;
-      max-width: 24ch;
-    }
-
-    .hero-dek {
-      margin: 26px 0 0;
-      max-width: 21ch;
-      font-size: clamp(1.35rem, 2vw, 2rem);
-      line-height: 1.28;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-intro {
-      margin: 22px 0 0;
-      max-width: 60ch;
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text-soft);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 32px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      outline: none;
-      transform: translateY(-1px);
-    }
-
-    .button-primary {
-      color: #fffaf4;
-      background: var(--text);
-    }
-
-    .button-secondary {
-      border-color: var(--line-strong);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--text);
-    }
-
-    .hero-note {
-      margin-top: 18px;
-      font-size: 14px;
-      color: var(--text-soft);
-    }
-
-    .hero-side {
-      border-radius: var(--radius);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(247, 242, 235, 0.88));
-    }
-
-    .side-block h2,
-    .section-header h2 {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .side-block p {
-      margin: 12px 0 0;
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--text-soft);
-    }
-
-    .mini-list {
-      display: grid;
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .mini-list li {
-      display: grid;
-      gap: 4px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(184, 100, 50, 0.06);
-      border: 1px solid rgba(184, 100, 50, 0.12);
-    }
-
-    .mini-list strong {
-      font-size: 14px;
-    }
-
-    .mini-list span {
-      font-size: 13px;
-      color: var(--text-soft);
-      line-height: 1.5;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    section {
-      scroll-margin-top: 100px;
-    }
-
-    .section-card {
-      border-radius: var(--radius);
-      padding: 30px;
-      grid-column: span 12;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      max-width: 760px;
-    }
-
-    .section-title p {
-      margin: 14px 0 0;
-      color: var(--text-soft);
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    .section-name {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .section-name strong {
-      font-size: clamp(1.7rem, 2.4vw, 2.2rem);
-      font-family: var(--serif);
-      letter-spacing: -0.03em;
-    }
-
-    .section-name span {
-      color: var(--text-soft);
-      font-size: 15px;
-    }
-
-    .about-copy {
-      max-width: 78ch;
-      font-size: 18px;
-      line-height: 1.9;
-      color: var(--text-soft);
-    }
-
-    .about-copy p {
-      margin: 0;
-    }
-
-    .about-copy p + p {
-      margin-top: 18px;
-    }
-
-    .now-grid,
-    .work-grid,
-    .friends-grid,
-    .social-grid {
-      display: grid;
-      gap: 18px;
-    }
-
-    .now-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 8px;
-    }
-
-    .now-item {
-      padding: 22px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid var(--line);
-    }
-
-    .now-item strong {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 16px;
-    }
-
-    .now-item p {
-      margin: 0;
-      color: var(--text-soft);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .now-closer {
-      margin: 22px 0 0;
-      font-size: 15px;
-      color: var(--text-soft);
-    }
-
-    .work-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .work-card {
-      position: relative;
-      display: grid;
-      gap: 18px;
-      padding: 24px;
-      border-radius: 22px;
-      text-decoration: none;
-      transition: transform 150ms ease, border-color 150ms ease;
-    }
-
-    .work-card:hover,
-    .work-card:focus-visible {
-      outline: none;
-      transform: translateY(-2px);
-      border-color: rgba(184, 100, 50, 0.35);
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .work-card h3,
-    .social-card h3,
-    .friend-card h3 {
-      margin: 0;
-      font-size: 22px;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-    }
-
-    .work-card p,
-    .social-card p,
-    .friend-card p {
-      margin: 0;
-      color: var(--text-soft);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .work-card small,
-    .social-card small {
-      color: var(--text-soft);
-      font-size: 13px;
-    }
-
-    .talks-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
-      gap: 22px;
-    }
-
-    .tag-cloud {
+    .identity-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-content: start;
+      margin-top: 18px;
     }
 
-    .tag {
+    .identity-tag {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
+      min-height: 36px;
       padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.72);
-      font-size: 14px;
+      border: 1px solid rgba(231, 225, 216, 0.98);
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.8);
     }
 
-    .construction-note {
-      padding: 18px 20px;
-      border-radius: 20px;
-      border: 1px dashed rgba(184, 100, 50, 0.36);
-      background: rgba(184, 100, 50, 0.06);
-      font-size: 14px;
-      color: var(--text-soft);
-      line-height: 1.7;
-    }
+    .identity-tag.is-blue { background: var(--blue-soft); }
+    .identity-tag.is-yellow { background: var(--yellow-soft); }
+    .identity-tag.is-mint { background: var(--mint-soft); }
 
-    .friends-grid {
+    .social-module {
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 10px;
-    }
-
-    .friend-card {
-      position: relative;
-      overflow: hidden;
-      padding: 24px;
-      border-radius: 22px;
-      min-height: 220px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(248, 243, 236, 0.84));
-    }
-
-    .friend-card::after {
-      content: "";
-      position: absolute;
-      right: 16px;
-      bottom: 16px;
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      border: 1px dashed rgba(23, 23, 23, 0.15);
-      transform: rotate(8deg);
-    }
-
-    .friend-card span {
-      display: inline-flex;
-      width: fit-content;
-      margin-bottom: 16px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: rgba(23, 23, 23, 0.05);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-soft);
-    }
-
-    .friends-note {
-      margin-top: 18px;
-      max-width: 58ch;
-      font-size: 15px;
-      color: var(--text-soft);
-      line-height: 1.7;
-    }
-
-    .social-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      max-width: 460px;
     }
 
     .social-card {
+      min-height: 78px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.84);
       display: grid;
-      gap: 14px;
-      padding: 22px;
-      border-radius: 22px;
-      text-decoration: none;
-      transition: transform 150ms ease, border-color 150ms ease;
+      align-content: center;
+      gap: 6px;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
     }
 
     .social-card:hover,
     .social-card:focus-visible {
       outline: none;
       transform: translateY(-2px);
-      border-color: rgba(184, 100, 50, 0.35);
+      border-color: rgba(75, 158, 255, 0.3);
+      background: rgba(255, 255, 255, 0.94);
     }
 
-    .social-card .platform {
+    .social-label {
       font-size: 12px;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      letter-spacing: 0.1em;
+      color: var(--text-2);
+    }
+
+    .social-value {
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
       font-weight: 700;
     }
 
-    footer {
-      padding: 28px 0 12px;
+    .social-card.is-simple {
+      display: grid;
+      place-items: center;
     }
 
-    .footer-card {
-      display: flex;
+    .construction-line {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .copy-feedback {
+      min-height: 18px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--blue);
+    }
+
+    .hero-visual {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-graphic {
+      position: relative;
+      width: min(100%, 400px);
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(240,246,255,0.7));
+      overflow: hidden;
+    }
+
+    .hero-graphic::before {
+      content: "";
+      position: absolute;
+      inset: 18% 16% 18% 16%;
+      border-radius: 26px;
+      border: 1px solid rgba(75, 158, 255, 0.18);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .graphic-ring,
+    .graphic-node,
+    .graphic-flow,
+    .graphic-card,
+    .graphic-badge {
+      position: absolute;
+    }
+
+    .graphic-ring {
+      width: 188px;
+      height: 188px;
+      left: 50%;
+      top: 50%;
+      margin-left: -94px;
+      margin-top: -94px;
+      border-radius: 50%;
+      border: 2px solid rgba(75, 158, 255, 0.28);
+      background:
+        radial-gradient(circle, rgba(75, 158, 255, 0.12) 0 42%, transparent 43%),
+        radial-gradient(circle, transparent 0 64%, rgba(75, 158, 255, 0.1) 65% 66%, transparent 67%);
+    }
+
+    .graphic-node {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(31, 36, 48, 0.88);
+      background: #ffffff;
+    }
+
+    .graphic-node.one {
+      left: 21%;
+      top: 33%;
+      box-shadow: 0 0 0 7px rgba(75, 158, 255, 0.12);
+    }
+
+    .graphic-node.two {
+      right: 22%;
+      top: 28%;
+      background: var(--yellow);
+    }
+
+    .graphic-node.three {
+      right: 26%;
+      bottom: 24%;
+      background: var(--mint);
+    }
+
+    .graphic-flow {
+      border-top: 2px solid rgba(31, 36, 48, 0.22);
+      border-right: 2px solid rgba(31, 36, 48, 0.22);
+      border-radius: 0 26px 0 0;
+    }
+
+    .graphic-flow.one {
+      width: 86px;
+      height: 62px;
+      left: 24%;
+      top: 28%;
+      transform: rotate(8deg);
+    }
+
+    .graphic-flow.two {
+      width: 72px;
+      height: 56px;
+      right: 24%;
+      bottom: 24%;
+      transform: rotate(-12deg);
+    }
+
+    .graphic-card {
+      left: 50%;
+      top: 50%;
+      width: 140px;
+      height: 164px;
+      margin-left: -70px;
+      margin-top: -82px;
+      border-radius: 28px;
+      border: 2px solid rgba(31, 36, 48, 0.82);
+      background: #ffffff;
+      box-shadow: 0 12px 24px rgba(75, 158, 255, 0.08);
+    }
+
+    .graphic-card::before,
+    .graphic-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 999px;
+    }
+
+    .graphic-card::before {
+      top: 24px;
+      width: 46px;
+      height: 46px;
+      background: radial-gradient(circle at 50% 30%, var(--blue) 0 34%, transparent 35%),
+        radial-gradient(circle at 50% 68%, var(--mint) 0 22%, transparent 23%);
+      border: 2px solid rgba(31, 36, 48, 0.82);
+    }
+
+    .graphic-card::after {
+      top: 92px;
+      width: 74px;
+      height: 8px;
+      background: rgba(75, 158, 255, 0.2);
+      box-shadow: 0 18px 0 rgba(31, 36, 48, 0.12), 0 36px 0 rgba(31, 36, 48, 0.08);
+    }
+
+    .graphic-badge {
+      right: 10%;
+      bottom: 12%;
+      min-height: 34px;
+      padding: 0 12px;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 24px 26px;
-      border-radius: 24px;
-      background: rgba(23, 23, 23, 0.95);
-      color: #f5f1ea;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 36, 48, 0.1);
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 12px;
+      color: var(--text-2);
     }
 
-    .footer-card p {
+    .section-head {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
       margin: 0;
-      max-width: 64ch;
-      font-size: 15px;
-      line-height: 1.7;
-      color: rgba(245, 241, 234, 0.78);
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-weight: 800;
     }
 
-    .footer-card strong {
-      display: block;
-      margin-bottom: 8px;
-      color: #fff;
-      font-size: 18px;
+    .section-subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-2);
+    }
+
+    .focus-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .focus-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .focus-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 253, 248, 0.88);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .focus-card {
+      padding: 24px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 0;
+      align-content: start;
+    }
+
+    .focus-card:hover,
+    .focus-card:focus-within {
+      border-color: rgba(75, 158, 255, 0.28);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .focus-card h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .focus-desc {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+
+    .focus-body {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .module-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .module-grid.qr-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .module-box,
+    .qr-module,
+    .status-row span,
+    .friends-note-card {
+      border: 1px solid rgba(231, 225, 216, 0.98);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .module-box {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .module-box strong,
+    .qr-title {
+      font-size: 16px;
+      line-height: 1.25;
       letter-spacing: -0.02em;
     }
 
-    .footer-stamp {
-      flex: 0 0 auto;
-      padding: 10px 14px;
+    .module-copy {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+
+    .module-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      min-height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid rgba(245, 241, 234, 0.2);
-      font-family: var(--mono);
-      font-size: 12px;
-      color: rgba(245, 241, 234, 0.78);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-size: 13px;
+      color: var(--ink);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .module-button:hover,
+    .module-button:focus-visible {
+      outline: none;
+      border-color: rgba(75, 158, 255, 0.32);
+    }
+
+    .qr-module {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      background:
+        linear-gradient(135deg, rgba(75, 158, 255, 0.05), rgba(120, 216, 191, 0.04)),
+        rgba(255, 255, 255, 0.82);
+    }
+
+    .qr-preview {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1px solid rgba(31, 36, 48, 0.08);
+      overflow: hidden;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+
+    .qr-preview img {
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      object-fit: contain;
+    }
+
+    .qr-status {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      font-size: 13px;
+      color: var(--text-2);
+      width: fit-content;
+    }
+
+    .qr-note {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-row span {
+      min-height: 34px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .status-live {
+      background: rgba(245, 200, 76, 0.2);
+    }
+
+    .status-open {
+      background: rgba(120, 216, 191, 0.18);
+    }
+
+    .friends-note-card {
+      max-width: 280px;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: rgba(91, 100, 114, 0.9);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 520ms ease, transform 520ms ease;
+      transform: translateY(18px);
+      transition: opacity 460ms ease, transform 460ms ease;
     }
 
     .reveal.is-visible {
@@ -723,346 +609,349 @@
 
       .reveal,
       .reveal.is-visible,
-      .button,
-      .nav-links a,
-      .work-card,
-      .social-card {
-        transition: none;
-        transform: none;
+      .social-card,
+      .focus-card,
+      .module-button {
         opacity: 1;
+        transform: none;
+        transition: none;
       }
     }
 
     @media (max-width: 980px) {
-      .hero,
-      .talks-layout {
+      .hero-grid,
+      .focus-grid,
+      .social-module {
         grid-template-columns: 1fr;
       }
 
-      .friends-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-visual { min-height: 280px; }
     }
 
     @media (max-width: 760px) {
       .page {
-        padding-top: 18px;
+        padding-top: 16px;
       }
 
-      .announcement-inner,
-      .nav,
-      .section-header,
-      .footer-card {
-        flex-direction: column;
-        align-items: flex-start;
+      main {
+        gap: 64px;
       }
 
-      .nav-links,
-      .section-header {
-        width: 100%;
+      .topbar {
+        justify-content: flex-start;
       }
 
-      .hero-main,
-      .hero-side,
-      .section-card {
-        padding: 24px;
+      .hero {
+        padding: 22px;
       }
 
-      .hero h1 span,
-      .hero-dek,
-      .hero-intro,
-      .about-copy {
-        max-width: none;
+      .hero-grid {
+        gap: 26px;
       }
 
-      .now-grid,
-      .work-grid,
-      .social-grid {
+      .module-grid.qr-row {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="announcement">
-    <div class="shell announcement-inner">
-      <div class="announcement-copy">
-        <span class="tiny-tag"><span class="dot" aria-hidden="true"></span>Under construction</span>
-        <span><strong>yukiyuki.ai 正在施工中。</strong> 脑子已经上线，像素和栏目正在陆续搬家。</span>
-      </div>
-      <span aria-hidden="true">bookmark if curious</span>
-    </div>
-  </div>
-
   <div class="shell page">
-    <header class="nav">
-      <a class="brand" href="#top" aria-label="返回页面顶部">
-        <div class="brand-mark" aria-hidden="true">Y</div>
-        <div class="brand-copy">
-          <strong>Yuki Liu</strong>
-          <span>yukiyuki.ai / personal home, still growing</span>
-        </div>
-      </a>
-      <nav class="nav-links" aria-label="页面导航">
-        <a href="#about">About</a>
-        <a href="#now">Now</a>
-        <a href="#work">Work</a>
-        <a href="#talks">Talks</a>
-        <a href="#friends">Friends with Skills</a>
-        <a href="#links">Links</a>
+    <header class="topbar">
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#about">关于</a>
+        <a href="#focus">关注</a>
+        <a href="#friends">朋友</a>
       </nav>
     </header>
 
-    <main id="top">
-      <section class="hero reveal" aria-labelledby="hero-title">
-        <div class="hero-main">
-          <div class="eyebrow">
-            <span class="tiny-tag">Living profile</span>
-            <span class="tiny-tag">Creative lab</span>
-          </div>
-          <h1 id="hero-title">
-            Yuki Liu
-            <span>Researching Generative Payment, AI access, and the future of money.</span>
-          </h1>
-          <p class="hero-dek">我在研究 Generative Payment、AI 平权，以及 AI 会怎么重写人与钱的关系。</p>
-          <p class="hero-intro">
-            平时写点东西，做点产品，出去分享，顺便把复杂问题讲成人话。
-            Writing, speaking, building, and occasionally making trouble.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">看看我最近在写什么</a>
-            <a class="button button-secondary" href="#links">去别的平台找到我</a>
-          </div>
-          <p class="hero-note">这个站还在慢慢长大，但已经不是纯占位页了。先把想法、方向和一些路标放上来。</p>
-        </div>
+    <main>
+      <section id="about" class="hero reveal" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-ident">
+              <img class="avatar" src="assets/yuki-avatar.png" alt="Yuki avatar">
+              <h1 id="hero-title">Yuki</h1>
+            </div>
 
-        <aside class="hero-side" aria-label="页面侧边摘要">
-          <div class="side-block">
-            <h2>Tiny status</h2>
-            <p>这不是一份简历，也不是一个假装完工的 corporate homepage。它更像一个正在持续更新的互联网住址。</p>
+            <div class="identity-tags" aria-label="Identity tags">
+              <span class="identity-tag is-blue">CEO of Stable Hunter</span>
+              <span class="identity-tag">福布斯 30 Under 30</span>
+              <span class="identity-tag is-yellow">达沃斯杰出青年</span>
+              <span class="identity-tag is-mint">清华五道口区块链俱乐部导师</span>
+            </div>
+
+            <div class="social-module" id="social-module"></div>
+            <div class="construction-line">这个网站正在施工中，本人已上线。</div>
+            <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
           </div>
-          <div class="side-block">
-            <h2>Currently loading</h2>
-            <ul class="mini-list">
-              <li>
-                <strong>观点与写作</strong>
-                <span>把 payment、AI、金融基础设施这些词，尽量翻译成人类语言。</span>
-              </li>
-              <li>
-                <strong>现实世界出现</strong>
-                <span>活动、聊天、播客、分享，听问题，也顺手制造一点新问题。</span>
-              </li>
-              <li>
-                <strong>站点本体</strong>
-                <span>从“先有域名”升级到“已经值得收藏”，这是当前版本要做到的事。</span>
-              </li>
-            </ul>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-graphic">
+              <div class="graphic-ring"></div>
+              <div class="graphic-node one"></div>
+              <div class="graphic-node two"></div>
+              <div class="graphic-node three"></div>
+              <div class="graphic-flow one"></div>
+              <div class="graphic-flow two"></div>
+              <div class="graphic-card"></div>
+              <div class="graphic-badge">AI / Payment / Content</div>
+            </div>
           </div>
-        </aside>
+        </div>
       </section>
 
-      <div class="grid">
-        <section id="about" class="section-card reveal" aria-labelledby="about-title">
-          <div class="section-header">
-            <div class="section-title">
-              <div class="section-name">
-                <strong id="about-title">About</strong>
-                <span>Who is Yuki / 我是谁</span>
-              </div>
-            </div>
-            <span class="tiny-tag">still becoming</span>
-          </div>
-          <div class="about-copy">
-            <p>你好，我是 Yuki。</p>
-            <p>我长期关注 Generative Payment、AI 平权、Crypto × AI，以及新技术到底会怎样改变普通人的能力边界。我特别在意几个问题：钱怎么流动，技术怎么被真正用起来，谁会被新系统赋能，谁又会被挡在门外。</p>
-            <p>我会写文章、做分享、录播客、参加活动，也会折腾一些暂时还不能用一句口号概括、但我觉得很重要的东西。比起喊趋势，我更喜欢把趋势拆开看看：它最后会落到谁的手上，又会改变谁的选择权。</p>
-            <p>我不是 guru，也不是赛博先知。我只是对“未来的钱”和“未来的人”这两个问题有点上头，而且打算继续研究下去。</p>
-          </div>
-        </section>
+      <section id="focus" class="reveal" aria-labelledby="focus-title">
+        <div class="section-head">
+          <h2 class="section-title" id="focus-title">我在关注什么</h2>
+        </div>
+        <div class="focus-grid" id="focus-grid"></div>
+      </section>
 
-        <section id="now" class="section-card reveal" aria-labelledby="now-title">
-          <div class="section-header">
-            <div class="section-title">
-              <div class="section-name">
-                <strong id="now-title">Now</strong>
-                <span>最近在忙什么</span>
-              </div>
-              <p>这个板块的作用很简单：让首页看起来像真的有人在这里活动，而不是一张永远静止的名片。</p>
-            </div>
-          </div>
-          <div class="now-grid">
-            <article class="now-item">
-              <strong>写 Generative Payment 相关的观察和解释</strong>
-              <p>把还很新的概念拆开写，尽量别让它只停留在热词层面。</p>
-            </article>
-            <article class="now-item">
-              <strong>研究 AI 平权到底该怎么落地</strong>
-              <p>不只是“让更多人用上 AI”，而是让更多人真的因此多一点能力。</p>
-            </article>
-            <article class="now-item">
-              <strong>记录活动、分享、聊天里冒出来的真问题</strong>
-              <p>现实世界给的反馈通常比幻灯片更诚实，我会把这些问题带回去继续啃。</p>
-            </article>
-            <article class="now-item">
-              <strong>把 yukiyuki.ai 从占位页慢慢升级成活人主页</strong>
-              <p>先上线能表达人的版本，再一点点把更多作品、记录和实验接进来。</p>
-            </article>
-          </div>
-          <p class="now-closer">简单说，就是一边施工，一边输出，一边在互联网和现实世界之间来回乱窜。</p>
-        </section>
-
-        <section id="work" class="section-card reveal" aria-labelledby="work-title">
-          <div class="section-header">
-            <div class="section-title">
-              <div class="section-name">
-                <strong id="work-title">Selected Work</strong>
-                <span>最近写的东西</span>
-              </div>
-              <p>这里先放一个可替换的精选区。现在更像 curated preview，不久后会长成真正的 writing archive。</p>
-            </div>
-          </div>
-          <div class="work-grid">
-            <a class="work-card" href="#links">
-              <span class="status">文章 / Ongoing</span>
-              <h3>什么是 Generative Payment？</h3>
-              <p>从支付不是“结尾动作”开始，重新理解 AI 时代里 money flow 的角色。</p>
-              <small>内容还在打磨中，先把标题钉在墙上。</small>
-            </a>
-            <a class="work-card" href="#links">
-              <span class="status">Notes / Drafting</span>
-              <h3>为什么我会持续关注 AI 平权</h3>
-              <p>我关心的不只是 access，而是谁能真正把新工具变成自己的能力。</p>
-              <small>这是一个会反复更新的长期主题。</small>
-            </a>
-            <a class="work-card" href="sharing/0424aimoneychain">
-              <span class="status">Talk / Available</span>
-              <h3>AI、支付和金融基础设施，为什么会越来越像一件事</h3>
-              <p>一份已经上线的分享，讲的是当 AI 开始用钱之后，系统会发生什么变化。</p>
-              <small>可点击查看当前公开版本。</small>
-            </a>
-            <a class="work-card" href="#talks">
-              <span class="status">Coming soon</span>
-              <h3>活动后的二次思考</h3>
-              <p>很多真正有意思的判断，不在台上，而是在活动结束后的复盘和对话里。</p>
-              <small>这一栏会慢慢补成系列。</small>
-            </a>
-          </div>
-        </section>
-
-        <section id="talks" class="section-card reveal" aria-labelledby="talks-title">
-          <div class="section-header">
-            <div class="section-title">
-              <div class="section-name">
-                <strong id="talks-title">Talks &amp; Events</strong>
-                <span>我最近出现过的地方</span>
-              </div>
-              <p>我会在公开场合说话，也会在公开场合认真听人说话。比起“刷存在感”，我更在意把现场的问题带回去继续思考。</p>
-            </div>
-          </div>
-          <div class="talks-layout">
-            <div class="construction-note">
-              这里之后会逐步整理分享记录、活动照片、主题线索和一些现场之后才长出来的补充判断。现在先说明一下：我不是只在网上发东西的人，我也会去现实世界里碰撞、观察、提问。
-            </div>
-            <div class="tag-cloud" aria-label="演讲与活动主题">
-              <span class="tag">AI × Payment</span>
-              <span class="tag">Crypto × Finance</span>
-              <span class="tag">Agentic Commerce</span>
-              <span class="tag">AI 平权</span>
-              <span class="tag">创业与一线观察</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="friends" class="section-card reveal" aria-labelledby="friends-title">
-          <div class="section-header">
-            <div class="section-title">
-              <div class="section-name">
-                <strong id="friends-title">Friends with Skills</strong>
-                <span>可信任的人，慢慢补上来</span>
-              </div>
-              <p>我身边有一群很能打的人。这个板块不是人脉展示墙，更像是：这些人，是我愿意实名说一句“他们真的有点东西”的人。</p>
-            </div>
-          </div>
-          <div class="friends-grid">
-            <article class="friend-card">
-              <span>Preview</span>
-              <h3>Product &amp; Growth</h3>
-              <p>懂产品，也懂怎么把东西真正带进用户世界里，不只会在白板上显得聪明。</p>
-            </article>
-            <article class="friend-card">
-              <span>Preview</span>
-              <h3>Strategy &amp; Ecosystem</h3>
-              <p>能把产业、合作、叙事和现实约束一起想清楚的人，通常都很珍贵。</p>
-            </article>
-            <article class="friend-card">
-              <span>Preview</span>
-              <h3>Design / Content / Tech</h3>
-              <p>审美、表达和工程能力同时在线的人不多，遇到这种朋友，应该认真记下来。</p>
-            </article>
-          </div>
-          <p class="friends-note">这一栏也在慢慢补。不是所有朋友都会上墙。能上来的，至少得有真本事。</p>
-        </section>
-
-        <section id="links" class="section-card reveal" aria-labelledby="links-title">
-          <div class="section-header">
-            <div class="section-title">
-              <div class="section-name">
-                <strong id="links-title">Find Me Elsewhere</strong>
-                <span>去别的平台找到我</span>
-              </div>
-              <p>如果你想看更具体的输出，下面这些地方会比首页更新得更勤快一点。</p>
-            </div>
-          </div>
-          <div class="social-grid">
-            <a class="social-card" href="https://stablehunter.substack.com" target="_blank" rel="noreferrer">
-              <span class="platform">Substack</span>
-              <h3>完整一点的英文思考与写作</h3>
-              <p>更适合放长文、完整推演，以及那些一条动态装不下的判断。</p>
-              <small>stablehunter.substack.com</small>
-            </a>
-            <a class="social-card" href="https://x.com/Yukiiiiiya" target="_blank" rel="noreferrer">
-              <span class="platform">X</span>
-              <h3>更即时的英文输出和观察</h3>
-              <p>适合看我对当下话题的即时反应、碎片化想法，以及一些还没长成文章的句子。</p>
-              <small>x.com/Yukiiiiiya</small>
-            </a>
-            <a class="social-card" href="https://www.linkedin.com/in/yuki-liu-5260889b" target="_blank" rel="noreferrer">
-              <span class="platform">LinkedIn</span>
-              <h3>相对正式一点的职业信息</h3>
-              <p>如果你想先快速了解我的职业背景，这是最不容易把人吓到的入口。</p>
-              <small>linkedin.com/in/yuki-liu-5260889b</small>
-            </a>
-            <a class="social-card" href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer">
-              <span class="platform">小宇宙</span>
-              <h3>听我聊天、访谈和一些不那么像文章的内容</h3>
-              <p>有些观点更适合被说出来，而不是写成很正经的段落。</p>
-              <small>namecard.xiaoyuzhoufm.com/lf64f</small>
-            </a>
-            <article class="social-card">
-              <span class="platform">公众号</span>
-              <h3>看长一点的中文文章</h3>
-              <p>公众号名叫 <strong>Stablehunter</strong>。如果你常在微信里读中文内容，这里会是很自然的入口。</p>
-              <small>在微信里搜索 “Stablehunter”</small>
-            </article>
-          </div>
-        </section>
-      </div>
+      <section id="friends" class="reveal" aria-labelledby="friends-title">
+        <div class="section-head">
+          <h2 class="section-title" id="friends-title">朋友</h2>
+          <p class="section-subtitle">我愿意实名推荐的一小群人</p>
+        </div>
+        <div class="friends-note-card">还没做，之后会补。</div>
+      </section>
     </main>
 
-    <footer class="reveal">
-      <div class="footer-card">
-        <div>
-          <strong>yukiyuki.ai 仍在持续施工中。</strong>
-          <p>如果你发现有些地方还是空的，不是留白哲学，是我还没填。但既然你已经来了，这里应该已经有一点值得你记住的东西。</p>
-        </div>
-        <div class="footer-stamp">version 1.0 / human-made, still evolving</div>
-      </div>
-    </footer>
+    <footer>这个网站还在慢慢长出来。</footer>
   </div>
 
   <script>
-    const revealItems = document.querySelectorAll(".reveal");
+    const socialItems = [
+      {
+        label: "LinkedIn",
+        value: "",
+        href: "https://www.linkedin.com/in/yuki-liu-5260889b",
+      },
+      {
+        label: "Twitter",
+        value: "",
+        href: "https://x.com/Yukiiiiiya",
+      },
+      {
+        label: "WeChat",
+        value: "yq_0906_Yuki",
+        copy: "yq_0906_Yuki",
+      },
+    ];
 
+    const focusItems = [
+      {
+        title: "AI × Crypto × Payment",
+        description: "关注 AI、稳定币、支付和金融基础设施如何开始连成一件事。",
+        modules: [
+          {
+            type: "qr",
+            title: "StableHunter 公众号",
+            note: "扫码进入 StableHunter",
+            image: "assets/stablehunter-wechat-qr.jpg",
+            alt: "StableHunter公众号二维码",
+          },
+          {
+            type: "link",
+            title: "StableHunter.ai",
+            copy: "StableHunter.ai 是我围绕 AI × Web3 × Payment 持续搭建的信号入口。",
+            href: "https://stablehunter.ai",
+            button: "访问网站",
+          },
+          {
+            type: "link",
+            title: "Money in Motion",
+            copy: "Money in Motion 记录钱如何流动，以及谁在推动它流动。",
+            href: "https://moneymotion.xyz",
+            button: "访问网站",
+          },
+        ],
+      },
+      {
+        title: "AI 不焦虑",
+        description: "看别人怎么把 AI 真正用起来，也帮更多人把 AI 用起来。",
+        modules: [
+          {
+            type: "status",
+            title: "围观别人用 AI",
+            note: "二维码即将更新",
+          },
+          {
+            type: "status",
+            title: "AI 反焦虑联盟",
+            note: "二维码即将更新",
+          },
+          {
+            type: "info",
+            title: "企业 AI 陪跑",
+            copy: "围绕业务场景、工作流和落地节奏开放沟通中。",
+          },
+        ],
+        statuses: [
+          { className: "status-live", text: "直播筹备中" },
+          { className: "status-open", text: "开放沟通中" },
+        ],
+      },
+      {
+        title: "普通人的故事",
+        description: "记录那些没有标准答案的人生拐点，以及变化是如何发生的。",
+        modules: [
+          {
+            type: "link",
+            title: "人生拐点",
+            copy: "人生拐点是一档记录普通人转向、停顿和重启的内容入口。",
+            href: "https://namecard.xiaoyuzhoufm.com/lf64f",
+            button: "收听播客",
+          },
+        ],
+      },
+      {
+        title: "全球市场 GTM",
+        description: "关注产品、内容和服务如何跨语言、跨市场、跨文化地被理解和传播。",
+        modules: [
+          {
+            type: "info",
+            title: "蒸馏版小Yuki",
+            copy: "蒸馏版小Yuki 是我关于全球市场与 GTM 的持续笔记。",
+          },
+        ],
+        statuses: [
+          { className: "status-live", text: "正在路上" },
+        ],
+      },
+    ];
+
+    function renderSocialCards() {
+      const target = document.getElementById("social-module");
+      target.innerHTML = socialItems.map((item) => {
+        const inner = item.value
+          ? `
+            <div class="social-label">${item.label}</div>
+            <div class="social-value">${item.value}</div>
+          `
+          : `
+            <div class="social-value">${item.label}</div>
+          `;
+
+        if (item.href) {
+          return `<a class="social-card is-simple" href="${item.href}" target="_blank" rel="noreferrer">${inner}</a>`;
+        }
+
+        return `<button class="social-card" type="button" data-copy="${item.copy}">${inner}</button>`;
+      }).join("");
+    }
+
+    function renderModule(module) {
+      if (module.type === "link") {
+        return `
+          <div class="module-box">
+            <strong>${module.title}</strong>
+            <div class="module-copy">${module.copy}</div>
+            <a class="module-button" href="${module.href}" target="_blank" rel="noreferrer">${module.button || "查看入口"}</a>
+          </div>
+        `;
+      }
+
+      if (module.type === "info") {
+        return `
+          <div class="module-box">
+            <strong>${module.title}</strong>
+            <div class="module-copy">${module.copy}</div>
+          </div>
+        `;
+      }
+
+      if (module.type === "qr") {
+        return `
+          <div class="qr-module">
+            <div class="qr-title">${module.title}</div>
+            <div class="qr-preview">
+              <img src="${module.image}" alt="${module.alt}">
+            </div>
+            <div class="qr-note">${module.note}</div>
+          </div>
+        `;
+      }
+
+      if (module.type === "status") {
+        return `
+          <div class="module-box">
+            <strong>${module.title}</strong>
+            <div class="qr-status">${module.note}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="qr-module">
+          <div class="qr-title">${module.title}</div>
+          <div class="qr-status">${module.note}</div>
+        </div>
+      `;
+    }
+
+    function renderFocusCards() {
+      const target = document.getElementById("focus-grid");
+      target.innerHTML = focusItems.map((item) => {
+        const qrModules = item.modules.filter((module) => module.type.startsWith("qr"));
+        const contentModules = item.modules.filter((module) => !module.type.startsWith("qr"));
+
+        const qrHtml = qrModules.length ? `
+          <div class="module-grid qr-row">
+            ${qrModules.map(renderModule).join("")}
+          </div>
+        ` : "";
+
+        const contentHtml = contentModules.length ? `
+          <div class="module-grid">
+            ${contentModules.map(renderModule).join("")}
+          </div>
+        ` : "";
+
+        const statusHtml = item.statuses ? `
+          <div class="status-row">
+            ${item.statuses.map((status) => `<span class="${status.className}">${status.text}</span>`).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <article class="focus-card">
+            <div>
+              <h3>${item.title}</h3>
+              <p class="focus-desc">${item.description}</p>
+            </div>
+            <div class="focus-body">
+              ${qrHtml}
+              ${contentHtml}
+              ${statusHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function copyWeChat(value) {
+      const feedback = document.getElementById("copy-feedback");
+      try {
+        await navigator.clipboard.writeText(value);
+        feedback.textContent = "微信号已复制";
+      } catch (error) {
+        feedback.textContent = `微信号：${value}`;
+      }
+
+      window.setTimeout(() => {
+        feedback.textContent = "";
+      }, 2200);
+    }
+
+    renderSocialCards();
+    renderFocusCards();
+
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", () => copyWeChat(button.dataset.copy));
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
