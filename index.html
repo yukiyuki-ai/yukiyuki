@@ -543,12 +543,51 @@
       font-size: 14px;
     }
 
-    footer {
+    .site-footer {
       margin-top: 32px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .footer-copy {
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    .footer-menu {
+      display: flex;
+      justify-content: flex-end;
+      gap: 28px;
+      text-align: right;
+    }
+
+    .footer-menu-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-menu-title {
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .footer-menu a {
+      color: var(--muted);
+      transition: color 140ms ease;
+    }
+
+    .footer-menu a:hover,
+    .footer-menu a:focus-visible {
+      outline: none;
+      color: var(--text);
     }
 
     .modal-backdrop {
@@ -711,6 +750,16 @@
         justify-content: flex-end;
       }
 
+      .site-footer {
+        display: grid;
+        gap: 18px;
+      }
+
+      .footer-menu {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
       .hero {
         padding: 22px;
       }
@@ -789,7 +838,15 @@
       </section>
     </main>
 
-    <footer data-i18n="footer">这个网站还在慢慢长出来。</footer>
+    <footer class="site-footer">
+      <div class="footer-copy" data-i18n="footer">这个网站还在慢慢长出来。</div>
+      <nav class="footer-menu" aria-label="Footer navigation">
+        <div class="footer-menu-group">
+          <div class="footer-menu-title" data-i18n="footerSharing">Sharing</div>
+          <a href="/sharing/0424aimoneychain">0424aimoneychain</a>
+        </div>
+      </nav>
+    </footer>
   </div>
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -814,6 +871,7 @@
         friendsSubtitle: "和喜欢我，和我喜欢的人一起工作生活赚钱",
         friendsNote: "还没做，之后补。",
         footer: "这个网站还在慢慢长出来。",
+        footerSharing: "Sharing",
         copied: "微信号已复制",
         copyFallback: "微信号：yq_0906_Yuki",
         comingSoonQr: "二维码即将更新",
@@ -828,6 +886,7 @@
         friendsSubtitle: "Working, living, and making money with people who like me, and people I like.",
         friendsNote: "Not built yet. Coming later.",
         footer: "This site is still taking shape.",
+        footerSharing: "Sharing",
         copied: "Copied",
         copyFallback: "WeChat ID: yq_0906_Yuki",
         comingSoonQr: "QR code coming soon",

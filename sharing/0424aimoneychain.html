@@ -1516,6 +1516,23 @@
       transition: width 160ms ease;
     }
 
+    .home-link {
+      position: fixed;
+      left: 22px;
+      bottom: 18px;
+      z-index: 30;
+      color: rgba(245,247,250,0.58);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+
+    .home-link:hover,
+    .home-link:focus-visible {
+      outline: none;
+      color: var(--ink);
+    }
+
     @media (max-width: 900px) {
       .slide { padding: 14px; }
       .canvas {
@@ -1746,7 +1763,7 @@
             <div class="paper">
               <div class="paper-title">Bitcoin: A Peer-to-Peer Electronic Cash System</div>
               <p class="paper-quote">“A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution.”</p>
-              <p class="paper-cn">中文解释：在线支付是否必须依赖中介？信任是否只能由中心化机构提供？</p>
+              <p class="paper-cn">大白话：能不能在网上把钱直接转给另一个人，像递现金一样，不必每次都经过银行或支付机构？</p>
             </div>
             <div class="note-card"><h3>今天的连接</h3><p>问题换了执行主体：人授权后的机器，如何安全地动钱。</p></div>
           </div>
@@ -2062,6 +2079,7 @@
     </section>
   </main>
 
+  <a class="home-link" href="/">yukiyuki.ai</a>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
   <script>
