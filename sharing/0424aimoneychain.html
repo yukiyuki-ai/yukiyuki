@@ -351,6 +351,146 @@
     .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cards-3, .layer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+    .agentic-frame {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .framework-column {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.045);
+      display: grid;
+      gap: 15px;
+      align-content: start;
+      min-height: 360px;
+    }
+
+    .framework-column h3 {
+      color: var(--blue-deep);
+      font-size: 22px;
+    }
+
+    .framework-column.crypto h3 { color: var(--orange-soft); }
+
+    .framework-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      counter-reset: framework;
+    }
+
+    .framework-list li {
+      counter-increment: framework;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.42;
+    }
+
+    .framework-list li::before {
+      content: counter(framework, decimal-leading-zero);
+      color: var(--orange);
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 800;
+    }
+
+    .formula-core {
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(180deg, rgba(91,155,235,0.12), rgba(244,166,42,0.10)),
+        rgba(255,255,255,0.045);
+      display: grid;
+      place-items: center;
+      padding: 26px 24px;
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .formula-core::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      pointer-events: none;
+    }
+
+    .formula-line {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 13px;
+      text-align: center;
+      color: rgba(244,247,251,0.88);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 760;
+    }
+
+    .formula-line span {
+      display: block;
+    }
+
+    .formula-line .equals {
+      color: var(--orange-soft);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .formula-line .result {
+      color: #fff;
+      font-size: 30px;
+    }
+
+    .org-logic {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .logic-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.045);
+      min-height: 340px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .logic-panel h3 {
+      color: var(--blue-deep);
+      font-size: 23px;
+    }
+
+    .logic-panel.new h3 { color: var(--orange-soft); }
+
+    .logic-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+      display: grid;
+      gap: 12px;
+    }
+
+    .logic-list li::marker {
+      color: var(--orange);
+    }
+
     .panel,
     .compare-panel,
     .stage,
@@ -908,6 +1048,8 @@
     .slide .main > .bridge-line,
     .slide .main > .thesis-grid,
     .slide .main > .quote-layout,
+    .slide .main > .agentic-frame,
+    .slide .main > .org-logic,
     .slide .main > .maturity-shell,
     .slide .main > .callout,
     .slide .main > .matrix,
@@ -938,6 +1080,8 @@
     .slide.is-active .main > .two-col,
     .slide.is-active .main > .thesis-grid,
     .slide.is-active .main > .quote-layout,
+    .slide.is-active .main > .agentic-frame,
+    .slide.is-active .main > .org-logic,
     .slide.is-active .main > .maturity-shell,
     .slide.is-active .main > .matrix,
     .slide.is-active .main > .scene-table,
@@ -963,6 +1107,9 @@
     .matrix-cell,
     .scene-row:not(.header),
     .concept-card,
+    .framework-column,
+    .formula-core,
+    .logic-panel,
     .agent-step,
     .infra-row,
     .layer-label,
@@ -977,6 +1124,9 @@
     .slide.is-active .matrix-cell,
     .slide.is-active .scene-row:not(.header),
     .slide.is-active .concept-card,
+    .slide.is-active .framework-column,
+    .slide.is-active .formula-core,
+    .slide.is-active .logic-panel,
     .slide.is-active .agent-step,
     .slide.is-active .infra-row,
     .slide.is-active .layer-label,
@@ -989,6 +1139,8 @@
     .slide.is-active .identity-item:nth-child(1),
     .slide.is-active .matrix-cell:nth-child(1),
     .slide.is-active .concept-card:nth-child(1),
+    .slide.is-active .agentic-frame > :nth-child(1),
+    .slide.is-active .org-logic > :nth-child(1),
     .slide.is-active .agent-step:nth-child(1),
     .slide.is-active .infra-row:nth-child(1),
     .slide.is-active .risk-card:nth-child(1),
@@ -997,6 +1149,8 @@
     .slide.is-active .identity-item:nth-child(2),
     .slide.is-active .matrix-cell:nth-child(2),
     .slide.is-active .concept-card:nth-child(2),
+    .slide.is-active .agentic-frame > :nth-child(2),
+    .slide.is-active .org-logic > :nth-child(2),
     .slide.is-active .agent-step:nth-child(2),
     .slide.is-active .infra-row:nth-child(2),
     .slide.is-active .risk-card:nth-child(2),
@@ -1005,6 +1159,7 @@
     .slide.is-active .identity-item:nth-child(3),
     .slide.is-active .matrix-cell:nth-child(3),
     .slide.is-active .concept-card:nth-child(3),
+    .slide.is-active .agentic-frame > :nth-child(3),
     .slide.is-active .agent-step:nth-child(3),
     .slide.is-active .infra-row:nth-child(3),
     .slide.is-active .risk-card:nth-child(3),
@@ -1100,6 +1255,8 @@
       .slide .main > .bridge-line,
       .slide .main > .thesis-grid,
       .slide .main > .quote-layout,
+      .slide .main > .agentic-frame,
+      .slide .main > .org-logic,
       .slide .main > .maturity-shell,
       .slide .main > .callout,
       .slide .main > .matrix,
@@ -1120,6 +1277,9 @@
       .matrix-cell,
       .scene-row:not(.header),
       .concept-card,
+      .framework-column,
+      .formula-core,
+      .logic-panel,
       .agent-step,
       .infra-row,
       .layer-label,
@@ -1172,6 +1332,8 @@
       .two-col,
       .cards-3,
       .quote-layout,
+      .agentic-frame,
+      .org-logic,
       .stage-rail,
       .scene-row,
       .relation-map,
@@ -1197,7 +1359,7 @@
           <p class="lead">当交易执行者从“人”变成“机器”，金融体系会先改哪一层？</p>
           <div class="tag-row"><span class="tag">AI Agent</span><span class="tag">支付 / 授权 / 责任</span><span class="tag">链上结算接口</span></div>
         </div>
-        <div class="footer"><span>01 / 19</span></div>
+        <div class="footer"><span>01 / 21</span></div>
       </div>
     </section>
 
@@ -1223,7 +1385,7 @@
             </div>
           </div>
         </div>
-        <div class="footer"><span>02 / 19</span></div>
+        <div class="footer"><span>02 / 21</span></div>
       </div>
     </section>
 
@@ -1235,7 +1397,7 @@
           <p class="lead">过去是人做决策、人点付款；未来更可能是人给规则，AI 去执行。</p>
           <p class="punch">以前是人点支付，未来可能是人点授权，AI 去支付。</p>
         </div>
-        <div class="footer"><span>03 / 19</span></div>
+        <div class="footer"><span>03 / 21</span></div>
       </div>
     </section>
 
@@ -1256,7 +1418,7 @@
           </div>
           <div class="bridge-line">问题不在两个赛道热不热，而在机器开始执行交易。</div>
         </div>
-        <div class="footer"><span>04 / 19</span></div>
+        <div class="footer"><span>04 / 21</span></div>
       </div>
     </section>
 
@@ -1277,7 +1439,84 @@
           </div>
           <div class="bridge-line">当生产力被代理化，生产关系也必须机器可执行。</div>
         </div>
-        <div class="footer"><span>05 / 19</span></div>
+        <div class="footer"><span>05 / 21</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Agentic Payment">
+      <div class="canvas">
+        <div class="label-row"><div class="kicker">FRAMEWORK</div></div>
+        <div class="main">
+          <h2>什么是 Agentic Payment</h2>
+          <p class="lead">一种新交易结构的五个特征</p>
+          <div class="agentic-frame">
+            <div class="framework-column">
+              <h3>特征</h3>
+              <ol class="framework-list">
+                <li>Agent 发起，不只是人点击</li>
+                <li>支付嵌入任务流，而不是独立动作</li>
+                <li>授权是前置条件，不是事后补充</li>
+                <li>支付、结算、对账更自动化</li>
+                <li>规则开始跟着机器执行走</li>
+              </ol>
+            </div>
+            <div class="formula-core">
+              <div class="formula-line">
+                <span>Agent 执行能力</span>
+                <span>×</span>
+                <span>授权与风控</span>
+                <span>×</span>
+                <span>新支付轨道</span>
+                <span class="equals">=</span>
+                <span class="result">Agentic Payment</span>
+              </div>
+            </div>
+            <div class="framework-column crypto">
+              <h3>它为什么重要</h3>
+              <ol class="framework-list">
+                <li>把“建议”推进到“执行”</li>
+                <li>减少人工确认带来的断点</li>
+                <li>让支付真正进入 Agent workflow</li>
+                <li>更适配高频、小额、自动化场景</li>
+                <li>把责任、风控、结算问题提前暴露出来</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>06 / 21</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="组织变化">
+      <div class="canvas">
+        <div class="label-row"><div class="kicker">ORGANIZATION</div></div>
+        <div class="main">
+          <h2>当 Agent 开始干活，<br>组织本身也会变</h2>
+          <p class="lead">未来组织要管理的，不只是人，而是人、Agent 与规则的协作。</p>
+          <div class="bridge-line">不是管理学失效了，而是很多经典管理假设开始不稳定了。</div>
+          <div class="org-logic">
+            <div class="logic-panel">
+              <h3>旧组织逻辑</h3>
+              <ul class="logic-list">
+                <li>执行主体主要是人</li>
+                <li>决策靠层层传达</li>
+                <li>管理重点是岗位、流程和汇报</li>
+                <li>协作成本主要发生在人与人之间</li>
+              </ul>
+            </div>
+            <div class="logic-panel new">
+              <h3>新组织逻辑</h3>
+              <ul class="logic-list">
+                <li>Agent 开始成为执行单元</li>
+                <li>人更像目标设定者与例外处理者</li>
+                <li>管理从“管人”转向“管权限、规则与审计”</li>
+                <li>协作开始发生在人、Agent 与系统之间</li>
+              </ul>
+            </div>
+          </div>
+          <p class="bottom-judgment">过去的组织设计，解决的是“人和人如何协作”；接下来的组织设计，要解决的是“人和 Agent 如何共同工作并共同负责”。</p>
+        </div>
+        <div class="footer"><span>07 / 21</span></div>
       </div>
     </section>
 
@@ -1294,7 +1533,7 @@
             <div class="thesis-box"><strong>新问题</strong><h3>谁可以在规则内动钱？</h3></div>
           </div>
         </div>
-        <div class="footer"><span>06 / 19</span></div>
+        <div class="footer"><span>08 / 21</span></div>
       </div>
     </section>
 
@@ -1312,7 +1551,7 @@
             <div class="note-card"><h3>今天的连接</h3><p>问题换了执行主体：人授权后的机器，如何安全地动钱。</p></div>
           </div>
         </div>
-        <div class="footer"><span>07 / 19</span></div>
+        <div class="footer"><span>09 / 21</span></div>
       </div>
     </section>
 
@@ -1337,7 +1576,7 @@
           </div>
           <div class="callout">今天市场更像是从 2 走向 3，而不是已经到了 4 或 5。</div>
         </div>
-        <div class="footer"><span>08 / 19</span></div>
+        <div class="footer"><span>10 / 21</span></div>
       </div>
     </section>
 
@@ -1359,7 +1598,7 @@
           </div>
           <p class="bottom-judgment">在“人给人付款”的世界里，稳定币常常先是补充；在“机器按规则自动结算”的世界里，它开始更像一种新金融范式。</p>
         </div>
-        <div class="footer"><span>09 / 19</span></div>
+        <div class="footer"><span>11 / 21</span></div>
       </div>
     </section>
 
@@ -1377,7 +1616,7 @@
           </div>
           <p class="bottom-judgment">所以稳定币先从跨境支付切入，不是因为它解决了一切，而是因为这里的旧问题最痛、最贵、最容易被感知。</p>
         </div>
-        <div class="footer"><span>10 / 19</span></div>
+        <div class="footer"><span>12 / 21</span></div>
       </div>
     </section>
 
@@ -1393,7 +1632,7 @@
             <div class="scene-row"><div><strong>全球供应商付款</strong></div><div><p>自由职业者、外包团队、服务节点付款更碎片化。</p></div><div><p>KYC / AML、税务处理、证据留痕。</p></div></div>
           </div>
         </div>
-        <div class="footer"><span>11 / 19</span></div>
+        <div class="footer"><span>13 / 21</span></div>
       </div>
     </section>
 
@@ -1426,7 +1665,7 @@
           <p class="bottom-judgment">Machine Payment 是“机器自动付款”的大类；Agentic Payment 是其中更强调“agent 被授权去动钱”的子集；Smart Contract Payment 则是“规则自动执行”的机制。</p>
           <p class="small-note">不是所有 Machine Payment 都是 Agentic Payment，也不是所有自动支付都依赖 Smart Contract。</p>
         </div>
-        <div class="footer"><span>12 / 19</span></div>
+        <div class="footer"><span>14 / 21</span></div>
       </div>
     </section>
 
@@ -1442,7 +1681,7 @@
           </div>
           <p class="small-note">退款、误付、争议不会因为 AI 执行就消失。</p>
         </div>
-        <div class="footer"><span>13 / 19</span></div>
+        <div class="footer"><span>15 / 21</span></div>
       </div>
     </section>
 
@@ -1457,7 +1696,7 @@
             <div class="infra-row"><div class="layer">Layer 3</div><h3>结算 / 可编程金融</h3><div class="question">如何让规则跟着钱走</div></div>
           </div>
         </div>
-        <div class="footer"><span>14 / 19</span></div>
+        <div class="footer"><span>16 / 21</span></div>
       </div>
     </section>
 
@@ -1475,7 +1714,7 @@
             </div>
           </div>
         </div>
-        <div class="footer"><span>15 / 19</span></div>
+        <div class="footer"><span>17 / 21</span></div>
       </div>
     </section>
 
@@ -1493,7 +1732,7 @@
             </div>
           </div>
         </div>
-        <div class="footer"><span>16 / 19</span></div>
+        <div class="footer"><span>18 / 21</span></div>
       </div>
     </section>
 
@@ -1511,7 +1750,7 @@
             </div>
           </div>
         </div>
-        <div class="footer"><span>17 / 19</span></div>
+        <div class="footer"><span>19 / 21</span></div>
       </div>
     </section>
 
@@ -1528,7 +1767,7 @@
           </div>
           <p class="bottom-judgment">技术在问“能不能做”，法律要回答“谁来负责”。</p>
         </div>
-        <div class="footer"><span>18 / 19</span></div>
+        <div class="footer"><span>20 / 21</span></div>
       </div>
     </section>
 
@@ -1594,7 +1833,7 @@
           <p class="closing-statement">真正的结合点，不在概念叠加，而在机器开始成为交易执行者之后，支付、授权、责任与结算接口都要被重写。</p>
           <p class="final-question">当 AI 真正开始花钱时，我们准备好让什么样的金融系统接住它？</p>
         </div>
-        <div class="footer"><span>19 / 19</span></div>
+        <div class="footer"><span>21 / 21</span></div>
       </div>
     </section>
   </main>
