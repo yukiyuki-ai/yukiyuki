@@ -74,7 +74,7 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
               --name competitiveresearch \
-              --file upload_staging/competitiveresearch \
+              --file upload_staging/competitiveresearch.html \
               --content-type text/html \
               --overwrite \
               --no-progress

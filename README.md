@@ -8,7 +8,7 @@ Yuki Liu 的个人静态网站仓库。
 
 - `index.html`：站点首页，也就是 `yukiyuki.ai` 的首页本体。
 - `GTM`：GTM 咨询项目模板页，对应 `yukiyuki.ai/GTM`。
-- `competitiveresearch`：Competitive Research 方法架构页，对应 `yukiyuki.ai/competitiveresearch`。
+- `competitiveresearch.html`：Competitive Research 方法架构页，部署为 `yukiyuki.ai/competitiveresearch`。
 - `sharing/`：独立分享页与素材，适合演讲、notes、活动后内容等单文件页面。
   - `sharing/0424aimoneychain.html`：公开分享页《当 AI 开始用钱》。
   - `sharing/0424aimoneychain.md`：该分享页的结构说明。
