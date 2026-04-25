@@ -99,6 +99,20 @@ jobs:
               --overwrite \
               --no-progress
 
+            az storage blob delete-batch \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --source \$web \
+              --pattern "vibeknow/reddit/*" \
+              --no-progress
+
+            az storage blob delete-batch \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --source \$web \
+              --pattern "anytoken/reddit/*" \
+              --no-progress
+
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
