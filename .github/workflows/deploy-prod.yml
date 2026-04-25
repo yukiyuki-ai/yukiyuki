@@ -5,6 +5,12 @@ on:
     branches:
       - main
 
+# 维护说明：
+# - 本 workflow 已固定，不要修改。
+# - 无扩展名 URL 由 Cloudflare rewrite 处理，这里只负责把静态资源同步到 Azure。
+# - 新增资源类型 → 在下面 rsync 的 --include 列表里加一行。
+# - 删除已下线 blob → 编辑 .deploy-stale.txt，每行一个 blob 路径。
+
 jobs:
   build_and_deploy_job:
     runs-on: ubuntu-latest
@@ -21,27 +27,14 @@ jobs:
             --exclude='.*' \
             --exclude='upload_staging' \
             --include='*/' \
-            --include='competitiveresearch' \
-            --include='founderip/a16zguide.html' \
-            --include='sharing/0424aimoneychain' \
-            --include='vibeknow/reddit' \
-            --include='anytoken/reddit' \
             --include='*.html' \
             --include='*.css' \
             --include='*.js' \
             --include='*.mjs' \
-            --include='*.jpg' \
-            --include='*.jpeg' \
-            --include='*.png' \
-            --include='*.gif' \
-            --include='*.webp' \
-            --include='*.svg' \
-            --include='*.ico' \
-            --include='*.pdf' \
-            --include='*.xlsx' \
-            --include='*.xls' \
-            --include='*.woff' \
-            --include='*.woff2' \
+            --include='*.jpg' --include='*.jpeg' --include='*.png' \
+            --include='*.gif' --include='*.webp' --include='*.svg' --include='*.ico' \
+            --include='*.pdf' --include='*.xlsx' --include='*.xls' \
+            --include='*.woff' --include='*.woff2' \
             --exclude='*' \
             . upload_staging/
 
@@ -50,93 +43,24 @@ jobs:
         with:
           azcliversion: latest
           inlineScript: |
-            echo "Uploading..."
+            set -euo pipefail
+            ACCOUNT="${{ vars.AZURE_STORAGE_ACCOUNT_NAME }}"
+            KEY="${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }}"
+
+            echo "==> Batch upload"
             az storage blob upload-batch \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --destination \$web \
-              --source upload_staging \
-              --overwrite
+              --account-name "$ACCOUNT" --account-key "$KEY" \
+              --destination '$web' --source upload_staging --overwrite
 
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name GTM \
-              --file upload_staging/GTM.html \
-              --content-type text/html \
-              --overwrite
-
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name competitiveresearch \
-              --file upload_staging/competitiveresearch.html \
-              --content-type text/html \
-              --overwrite
-
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name founderip/a16zguide \
-              --file upload_staging/founderip/a16zguide.html \
-              --content-type text/html \
-              --overwrite
-
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name sharing/0424aimoneychain \
-              --file upload_staging/sharing/0424aimoneychain \
-              --content-type text/html \
-              --overwrite
-
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name vibeknow/calculator \
-              --file upload_staging/vibeknow/calculator.html \
-              --content-type text/html \
-              --overwrite
-
-            for stale_blob in \
-              "vibeknow/reddit/index.html" \
-              "vibeknow/reddit/vibeknow_reddit_master_tabs.xlsx" \
-              "anytoken/reddit/index.html" \
-              "anytoken/reddit/enterprise_ai_management_cluster_map.xlsx" \
-              "anytoken/reddit/enterprise_ai_management_reddit_master_tabs.xlsx" \
-              "anytoken/reddit/reddit_enterprise_ai_management_curated_high_signal.xlsx" \
-              "anytoken/reddit/reddit_enterprise_ai_management_readable_subset_final.xlsx"
-            do
-              az storage blob delete \
-                --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-                --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-                --container-name \$web \
-                --name "$stale_blob" \
-                --delete-snapshots include \
-                --only-show-errors || true
-            done
-
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name vibeknow/reddit \
-              --file upload_staging/vibeknow/reddit \
-              --content-type text/html \
-              --overwrite
-
-            az storage blob upload \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --container-name \$web \
-              --name anytoken/reddit \
-              --file upload_staging/anytoken/reddit \
-              --content-type text/html \
-              --overwrite
+            echo "==> Delete stale blobs"
+            if [[ -f .deploy-stale.txt ]]; then
+              while IFS= read -r blob || [[ -n "$blob" ]]; do
+                [[ -z "$blob" || "$blob" =~ ^# ]] && continue
+                az storage blob delete \
+                  --account-name "$ACCOUNT" --account-key "$KEY" \
+                  --container-name '$web' --name "$blob" \
+                  --delete-snapshots include --only-show-errors || true
+              done < .deploy-stale.txt
+            fi
 
             echo "Deployment complete!"
