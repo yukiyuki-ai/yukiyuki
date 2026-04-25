@@ -196,10 +196,10 @@
 <body>
   <div class="wrap">
     <div class="toolbar">
-      <a class="download-link" href="/anytoken/reddit/enterprise_ai_management_reddit_master_tabs.xlsx" download>Master Excel</a>
-      <a class="download-link" href="/anytoken/reddit/reddit_enterprise_ai_management_readable_subset_final.xlsx" download>Readable Subset</a>
-      <a class="download-link" href="/anytoken/reddit/reddit_enterprise_ai_management_curated_high_signal.xlsx" download>High Signal</a>
-      <a class="download-link" href="/anytoken/reddit/enterprise_ai_management_cluster_map.xlsx" download>Cluster Map</a>
+      <a class="download-link" href="/anytoken/reddit-assets/enterprise_ai_management_reddit_master_tabs.xlsx" download>Master Excel</a>
+      <a class="download-link" href="/anytoken/reddit-assets/reddit_enterprise_ai_management_readable_subset_final.xlsx" download>Readable Subset</a>
+      <a class="download-link" href="/anytoken/reddit-assets/reddit_enterprise_ai_management_curated_high_signal.xlsx" download>High Signal</a>
+      <a class="download-link" href="/anytoken/reddit-assets/enterprise_ai_management_cluster_map.xlsx" download>Cluster Map</a>
       <button class="lang-btn active" data-target="en">English</button>
       <button class="lang-btn" data-target="zh">中文</button>
     </div>

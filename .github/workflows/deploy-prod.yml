@@ -22,7 +22,10 @@ jobs:
             --exclude='upload_staging' \
             --include='*/' \
             --include='GTM' \
+            --include='competitiveresearch' \
             --include='sharing/0424aimoneychain' \
+            --include='vibeknow/reddit' \
+            --include='anytoken/reddit' \
             --include='*.html' \
             --include='*.css' \
             --include='*.js' \
@@ -70,6 +73,16 @@ jobs:
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
+              --name competitiveresearch \
+              --file upload_staging/competitiveresearch \
+              --content-type text/html \
+              --overwrite \
+              --no-progress
+
+            az storage blob upload \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --container-name \$web \
               --name sharing/0424aimoneychain \
               --file upload_staging/sharing/0424aimoneychain \
               --content-type text/html \
@@ -91,7 +104,7 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
               --name vibeknow/reddit \
-              --file upload_staging/vibeknow/reddit/index.html \
+              --file upload_staging/vibeknow/reddit \
               --content-type text/html \
               --overwrite \
               --no-progress
@@ -101,7 +114,7 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
               --name anytoken/reddit \
-              --file upload_staging/anytoken/reddit/index.html \
+              --file upload_staging/anytoken/reddit \
               --content-type text/html \
               --overwrite \
               --no-progress
