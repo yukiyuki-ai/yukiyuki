@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnyToken GTM 看板 | yukiyuki.ai</title>
+  <meta name="description" content="Editable AnyToken GTM kanban board.">
+  <meta name="theme-color" content="#FFFFFF">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --board: #f7f8fa;
+      --card: #ffffff;
+      --soft: #f5f6f8;
+      --text: #1f2329;
+      --muted: #646a73;
+      --faint: #8f959e;
+      --line: #dee0e3;
+      --line-strong: #c9cdd4;
+      --blue: #3370ff;
+      --blue-soft: #e8f0ff;
+      --green: #1f8f5f;
+      --green-soft: #e5f5ed;
+      --gold: #b87900;
+      --gold-soft: #fff3d6;
+      --red: #d83931;
+      --red-soft: #fde8e6;
+      --shadow: 0 1px 2px rgba(31, 35, 41, 0.06);
+      --radius: 8px;
+      --content: 1440px;
+      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    body.modal-open { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(calc(100% - 28px), var(--content));
+      margin: 0 auto;
+      padding: 12px 0 32px;
+    }
+
+    .topbar {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .actions, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .button {
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .button.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .button.danger {
+      border-color: rgba(216, 57, 49, 0.28);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .button:hover, .button:focus-visible {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 14px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      margin-top: 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.08;
+    }
+
+    .intro {
+      max-width: 740px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .metrics {
+      width: min(100%, 560px);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      min-height: 74px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .metric span {
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .metric small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .field {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .field span {
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    input, select, textarea {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .field input { width: min(34vw, 260px); }
+
+    .save-note {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(280px, 1fr));
+      gap: 12px;
+      padding-top: 12px;
+      align-items: start;
+    }
+
+    .column {
+      min-height: 640px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--board);
+      overflow: hidden;
+    }
+
+    .column.is-over {
+      outline: 2px solid rgba(51, 112, 255, 0.35);
+      outline-offset: 2px;
+    }
+
+    .column-head {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .column-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--faint);
+    }
+
+    .dot.not-started { background: var(--gold); }
+    .dot.in-progress { background: var(--blue); }
+    .dot.done { background: var(--green); }
+
+    .count {
+      min-width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(31, 35, 41, 0.08);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cards {
+      min-height: 580px;
+      display: grid;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .card {
+      display: grid;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      cursor: grab;
+    }
+
+    .card:active { cursor: grabbing; }
+    .card.dragging { opacity: 0.55; }
+
+    .card-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      line-height: 1.36;
+    }
+
+    .icon-button {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(31, 35, 41, 0.08);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .pill.high { background: var(--red-soft); color: var(--red); }
+    .pill.medium { background: var(--gold-soft); color: #785a16; }
+    .pill.progress { background: var(--blue-soft); color: var(--blue); }
+    .pill.done { background: var(--green-soft); color: var(--green); }
+
+    .card-summary {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .mini-progress {
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(31, 35, 41, 0.1);
+    }
+
+    .mini-progress span {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .empty {
+      padding: 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--faint);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(31, 35, 41, 0.34);
+    }
+
+    .modal.is-open { display: grid; }
+    body.modal-open { overflow: hidden; }
+
+    .dialog {
+      width: min(100%, 780px);
+      max-height: min(92vh, 860px);
+      overflow: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--card);
+      box-shadow: 0 30px 90px rgba(31, 35, 41, 0.26);
+    }
+
+    .dialog-head, .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-foot {
+      border-top: 1px solid var(--line);
+      border-bottom: 0;
+    }
+
+    .dialog-head h2 { font-size: 22px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1050px) {
+      .hero {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .board {
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+
+      .column { min-width: 300px; }
+    }
+
+    @media (max-width: 720px) {
+      .page { width: min(calc(100% - 20px), var(--content)); }
+
+      .topbar, .toolbar, .dialog-head, .dialog-foot {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 { font-size: 30px; }
+
+      .metrics, .form-grid { grid-template-columns: 1fr; }
+
+      .field, .field input, .field select, .actions, .button {
+        width: 100%;
+      }
+
+      .board {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .column {
+        min-width: 0;
+        min-height: auto;
+      }
+
+      .cards { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="mark">AT</span>
+        <span>AnyToken / GTM</span>
+      </a>
+      <div class="actions">
+        <button class="button" type="button" id="exportButton">Export JSON</button>
+        <button class="button danger" type="button" id="resetButton">Reset template</button>
+        <button class="button primary" type="button" id="newTaskButton">New project</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="AnyToken GTM overview">
+        <div>
+          <div class="eyebrow">Editable kanban</div>
+          <h1>AnyToken GTM 看板</h1>
+          <p class="intro">白底可编辑看板。拖拽卡片改变状态，点击卡片编辑项目、标签、负责人、日期、进度和文档链接。</p>
+        </div>
+
+        <aside class="metrics" aria-label="Board metrics">
+          <div class="metric">
+            <span>Total</span>
+            <strong id="metricTotal">0</strong>
+            <small>Projects</small>
+          </div>
+          <div class="metric">
+            <span>Doing</span>
+            <strong id="metricProgress">0</strong>
+            <small>Active</small>
+          </div>
+          <div class="metric">
+            <span>High</span>
+            <strong id="metricHigh">0</strong>
+            <small>Priority</small>
+          </div>
+          <div class="metric">
+            <span>Docs</span>
+            <strong id="metricDocs">0</strong>
+            <small>Linked</small>
+          </div>
+        </aside>
+      </section>
+
+      <section class="toolbar" aria-label="Board controls">
+        <div class="filters">
+          <label class="field">
+            <span>Tag</span>
+            <select id="tagFilter">
+              <option value="All">All</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select id="priorityFilter">
+              <option value="All">All</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+              <option value="">No priority</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Project / doc / owner">
+          </label>
+        </div>
+        <span class="save-note" id="saveNote">Local edits are saved automatically.</span>
+      </section>
+
+      <section class="board" id="board" aria-label="Editable kanban board"></section>
+    </main>
+
+    <footer class="footer">
+      <span>Editable AnyToken GTM board. Data is stored in this browser.</span>
+      <span>yukiyuki.ai/anytoken/gtm</span>
+    </footer>
+  </div>
+
+  <div class="modal" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="dialog" id="taskForm">
+      <div class="dialog-head">
+        <h2 id="modalTitle">Edit project</h2>
+        <button class="icon-button" type="button" id="closeModalButton" aria-label="Close editor">x</button>
+      </div>
+
+      <div class="form-grid">
+        <input type="hidden" id="taskId">
+
+        <div class="form-field full">
+          <label for="taskName">Project name</label>
+          <input id="taskName" required>
+        </div>
+
+        <div class="form-field">
+          <label for="taskStatus">Status</label>
+          <select id="taskStatus">
+            <option>Not started</option>
+            <option>In progress</option>
+            <option>Done</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="">No priority</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="taskTag">Tag</label>
+          <select id="taskTag">
+            <option>Positioning</option>
+            <option>Product</option>
+            <option>Content</option>
+            <option>Distribution</option>
+            <option>Partnership</option>
+            <option>Analytics</option>
+            <option>Legal</option>
+            <option>Ops</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="taskOwner">Assignee</label>
+          <input id="taskOwner" placeholder="owner">
+        </div>
+
+        <div class="form-field">
+          <label for="taskStart">Start date</label>
+          <input id="taskStart" type="date">
+        </div>
+
+        <div class="form-field">
+          <label for="taskDue">End date</label>
+          <input id="taskDue" type="date">
+        </div>
+
+        <div class="form-field">
+          <label for="taskProgress">Progress</label>
+          <input id="taskProgress" type="number" min="0" max="100" step="5">
+        </div>
+
+        <div class="form-field">
+          <label for="taskDoc">Doc Link</label>
+          <input id="taskDoc" type="url" placeholder="https://...">
+        </div>
+
+        <div class="form-field full">
+          <label for="taskSummary">Summary / notes</label>
+          <textarea id="taskSummary" rows="5" placeholder="Write the useful context for this GTM item."></textarea>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button class="button danger" type="button" id="deleteTaskButton">Delete</button>
+        <div class="actions">
+          <button class="button" type="button" id="duplicateTaskButton">Duplicate</button>
+          <button class="button primary" type="submit">Save project</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "anytoken-gtm-kanban-v1";
+    const statuses = ["Not started", "In progress", "Done"];
+    const seededProjects = [
+      { id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "", summary: "明确 AnyToken 的核心叙事、目标用户、使用场景和一句话价值主张。" },
+      { id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户/团队，以及他们现在的替代方案。" },
+      { id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "整理直接竞品、间接竞品和用户当前手动解决方案，提炼差异化。" },
+      { id: "landing-page", name: "官网 Landing Page", priority: "High", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "完成首屏、核心功能、使用场景、CTA 和 waitlist/联系入口。" },
+      { id: "demo-flow", name: "Demo 流程与录屏", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "设计 60-90 秒 demo，能清楚展示 AnyToken 的关键 aha moment。" },
+      { id: "pricing", name: "Pricing 与套餐假设", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "先做对外可解释的定价假设，后续根据用户访谈和转化数据调整。" },
+      { id: "content-map", name: "内容选题库", priority: "Medium", status: "In progress", tag: "Content", owner: "", start: "", due: "", progress: 20, doc: "", summary: "围绕 use case、痛点、对比、教程和创始人叙事建立内容列表。" },
+      { id: "launch-post", name: "Launch post / Founder story", priority: "High", status: "Not started", tag: "Content", owner: "Yuki", start: "", due: "", progress: 0, doc: "", summary: "写清楚为什么做 AnyToken、解决什么真实问题、和现有方案有什么不同。" },
+      { id: "social-setup", name: "社媒账号与基础物料", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备 X/LinkedIn/社群资料、头像、简介、置顶帖和基础视觉。" },
+      { id: "channel-plan", name: "分发渠道计划", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "列出 Product Hunt、Hacker News、Reddit、社群、newsletter、KOL 等渠道动作。" },
+      { id: "partners", name: "合作伙伴清单", priority: "", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "记录潜在合作方、集成方、顾问和可互换流量的社区。" },
+      { id: "analytics", name: "数据埋点与转化指标", priority: "High", status: "Not started", tag: "Analytics", owner: "", start: "", due: "", progress: 0, doc: "", summary: "定义访问、注册、激活、留存和转化指标，保证上线后能看懂信号。" },
+      { id: "legal", name: "隐私政策与合规说明", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备最小可用的 privacy policy、terms 和数据使用说明。" }
+    ];
+
+    let projects = loadProjects();
+    let activeId = null;
+
+    const board = document.querySelector("#board");
+    const tagFilter = document.querySelector("#tagFilter");
+    const priorityFilter = document.querySelector("#priorityFilter");
+    const searchInput = document.querySelector("#searchInput");
+    const saveNote = document.querySelector("#saveNote");
+    const modal = document.querySelector("#editorModal");
+    const form = document.querySelector("#taskForm");
+
+    function cloneProjects(items) {
+      return JSON.parse(JSON.stringify(items));
+    }
+
+    function loadProjects() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : cloneProjects(seededProjects);
+      } catch {
+        return cloneProjects(seededProjects);
+      }
+    }
+
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      saveNote.textContent = `Saved locally at ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}.`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function slugStatus(status) {
+      return status.toLowerCase().replaceAll(" ", "-");
+    }
+
+    function pill(value, variant = "") {
+      if (!value) return "";
+      return `<span class="pill ${variant}">${escapeHtml(value)}</span>`;
+    }
+
+    function priorityClass(priority) {
+      if (priority === "High") return "high";
+      if (priority === "Medium") return "medium";
+      return "";
+    }
+
+    function statusClass(status) {
+      if (status === "Done") return "done";
+      if (status === "In progress") return "progress";
+      return "";
+    }
+
+    function visibleProjects() {
+      const tag = tagFilter.value;
+      const priority = priorityFilter.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      return projects.filter((project) => {
+        const tagMatch = tag === "All" || project.tag === tag;
+        const priorityMatch = priority === "All" || project.priority === priority;
+        const text = `${project.name} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
+        return tagMatch && priorityMatch && (!query || text.includes(query));
+      });
+    }
+
+    function renderFilters() {
+      const current = tagFilter.value || "All";
+      const tags = [...new Set(projects.map((project) => project.tag).filter(Boolean))].sort();
+      tagFilter.innerHTML = '<option value="All">All</option>' + tags.map((tag) => `<option>${escapeHtml(tag)}</option>`).join("");
+      tagFilter.value = tags.includes(current) ? current : "All";
+    }
+
+    function renderMetrics() {
+      document.querySelector("#metricTotal").textContent = projects.length;
+      document.querySelector("#metricProgress").textContent = projects.filter((project) => project.status === "In progress").length;
+      document.querySelector("#metricHigh").textContent = projects.filter((project) => project.priority === "High").length;
+      document.querySelector("#metricDocs").textContent = projects.filter((project) => project.doc).length;
+    }
+
+    function renderCard(project) {
+      return `
+        <article class="card" draggable="true" data-id="${project.id}">
+          <div class="card-title">
+            <h3>${escapeHtml(project.name)}</h3>
+            <button class="icon-button" type="button" aria-label="Edit ${escapeHtml(project.name)}">...</button>
+          </div>
+          <div class="pills">
+            ${pill(project.tag)}
+            ${pill(project.priority, priorityClass(project.priority))}
+            ${pill(project.status, statusClass(project.status))}
+            ${project.doc ? pill("Doc", "done") : ""}
+          </div>
+          ${project.summary ? `<p class="card-summary">${escapeHtml(project.summary)}</p>` : ""}
+          <div class="mini-progress" aria-label="Progress ${project.progress}%">
+            <span style="--value: ${Number(project.progress) || 0}%"></span>
+          </div>
+          <div class="card-footer">
+            <span>${project.owner ? `@${escapeHtml(project.owner)}` : "Unassigned"}</span>
+            <span>${project.due ? `Due ${escapeHtml(project.due)}` : "No due date"}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBoard() {
+      const filtered = visibleProjects();
+      board.innerHTML = statuses.map((status) => {
+        const cards = filtered.filter((project) => project.status === status);
+        return `
+          <section class="column" data-status="${status}">
+            <header class="column-head">
+              <div class="column-title">
+                <span class="dot ${slugStatus(status)}"></span>
+                <span>${status}</span>
+              </div>
+              <span class="count">${cards.length}</span>
+            </header>
+            <div class="cards" data-dropzone="${status}">
+              ${cards.length ? cards.map(renderCard).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      board.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("dragstart", handleDragStart);
+        card.addEventListener("dragend", handleDragEnd);
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("a")) return;
+          openEditor(card.dataset.id);
+        });
+      });
+
+      board.querySelectorAll(".column").forEach((column) => {
+        column.addEventListener("dragover", handleDragOver);
+        column.addEventListener("dragleave", handleDragLeave);
+        column.addEventListener("drop", handleDrop);
+      });
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderMetrics();
+      renderBoard();
+    }
+
+    function handleDragStart(event) {
+      event.dataTransfer.setData("text/plain", event.currentTarget.dataset.id);
+      event.currentTarget.classList.add("dragging");
+    }
+
+    function handleDragEnd(event) {
+      event.currentTarget.classList.remove("dragging");
+      board.querySelectorAll(".column").forEach((column) => column.classList.remove("is-over"));
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add("is-over");
+    }
+
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove("is-over");
+    }
+
+    function handleDrop(event) {
+      event.preventDefault();
+      const id = event.dataTransfer.getData("text/plain");
+      const status = event.currentTarget.dataset.status;
+      const project = projects.find((item) => item.id === id);
+      if (!project || project.status === status) return;
+      project.status = status;
+      if (status === "Done") project.progress = 100;
+      saveProjects();
+      renderAll();
+    }
+
+    function openEditor(id) {
+      const project = projects.find((item) => item.id === id);
+      if (!project) return;
+      activeId = id;
+      document.querySelector("#modalTitle").textContent = "Edit project";
+      document.querySelector("#taskId").value = project.id;
+      document.querySelector("#taskName").value = project.name;
+      document.querySelector("#taskStatus").value = project.status;
+      document.querySelector("#taskPriority").value = project.priority;
+      document.querySelector("#taskTag").value = project.tag;
+      document.querySelector("#taskOwner").value = project.owner;
+      document.querySelector("#taskStart").value = project.start;
+      document.querySelector("#taskDue").value = project.due;
+      document.querySelector("#taskProgress").value = project.progress;
+      document.querySelector("#taskDoc").value = project.doc;
+      document.querySelector("#taskSummary").value = project.summary;
+      document.querySelector("#deleteTaskButton").style.visibility = "visible";
+      modal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      document.querySelector("#taskName").focus();
+    }
+
+    function openNewProject() {
+      activeId = null;
+      form.reset();
+      document.querySelector("#modalTitle").textContent = "New project";
+      document.querySelector("#taskStatus").value = "Not started";
+      document.querySelector("#taskTag").value = tagFilter.value !== "All" ? tagFilter.value : "Distribution";
+      document.querySelector("#taskProgress").value = 0;
+      document.querySelector("#deleteTaskButton").style.visibility = "hidden";
+      modal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      document.querySelector("#taskName").focus();
+    }
+
+    function closeEditor() {
+      modal.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+      activeId = null;
+    }
+
+    function readForm() {
+      return {
+        id: document.querySelector("#taskId").value || `project-${Date.now()}`,
+        name: document.querySelector("#taskName").value.trim(),
+        status: document.querySelector("#taskStatus").value,
+        priority: document.querySelector("#taskPriority").value,
+        tag: document.querySelector("#taskTag").value,
+        owner: document.querySelector("#taskOwner").value.trim(),
+        start: document.querySelector("#taskStart").value,
+        due: document.querySelector("#taskDue").value,
+        progress: Math.max(0, Math.min(100, Number(document.querySelector("#taskProgress").value) || 0)),
+        doc: document.querySelector("#taskDoc").value.trim(),
+        summary: document.querySelector("#taskSummary").value.trim()
+      };
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const next = readForm();
+      if (!next.name) return;
+      if (activeId) {
+        projects = projects.map((project) => project.id === activeId ? next : project);
+      } else {
+        projects.unshift(next);
+      }
+      saveProjects();
+      closeEditor();
+      renderAll();
+    });
+
+    document.querySelector("#deleteTaskButton").addEventListener("click", () => {
+      if (!activeId) return;
+      const project = projects.find((item) => item.id === activeId);
+      if (!project || !confirm(`Delete "${project.name}"?`)) return;
+      projects = projects.filter((item) => item.id !== activeId);
+      saveProjects();
+      closeEditor();
+      renderAll();
+    });
+
+    document.querySelector("#duplicateTaskButton").addEventListener("click", () => {
+      const next = readForm();
+      next.id = `project-${Date.now()}`;
+      next.name = `${next.name} copy`;
+      projects.unshift(next);
+      saveProjects();
+      closeEditor();
+      renderAll();
+    });
+
+    document.querySelector("#newTaskButton").addEventListener("click", openNewProject);
+    document.querySelector("#closeModalButton").addEventListener("click", closeEditor);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeEditor();
+    });
+
+    [tagFilter, priorityFilter, searchInput].forEach((control) => {
+      control.addEventListener("input", renderAll);
+    });
+
+    document.querySelector("#resetButton").addEventListener("click", () => {
+      if (!confirm("Reset this browser board back to the AnyToken GTM template?")) return;
+      projects = cloneProjects(seededProjects);
+      saveProjects();
+      renderAll();
+    });
+
+    document.querySelector("#exportButton").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(projects, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "anytoken-gtm-kanban.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) closeEditor();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

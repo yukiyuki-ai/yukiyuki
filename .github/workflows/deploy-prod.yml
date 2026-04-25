@@ -27,6 +27,7 @@ jobs:
             --exclude='.*' \
             --exclude='upload_staging' \
             --include='*/' \
+            --include='anytoken/gtm.html' \
             --include='*.html' \
             --include='*.css' \
             --include='*.js' \
@@ -62,5 +63,14 @@ jobs:
                   --delete-snapshots include --only-show-errors || true
               done < .deploy-stale.txt
             fi
+
+            echo "==> Upload route aliases"
+            az storage blob upload \
+              --account-name "$ACCOUNT" --account-key "$KEY" \
+              --container-name '$web' \
+              --name anytoken/gtm \
+              --file upload_staging/anytoken/gtm.html \
+              --content-type text/html \
+              --overwrite
 
             echo "Deployment complete!"
