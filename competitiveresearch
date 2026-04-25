@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competitive Research Architecture | yukiyuki.ai</title>
+  <meta name="description" content="A structured architecture for Yuki's competitive research method.">
+  <meta name="theme-color" content="#F7F8F4">
+  <style>
+    :root {
+      --paper: #f7f8f4;
+      --surface: #ffffff;
+      --surface-soft: #eef3ed;
+      --ink: #1c2227;
+      --ink-soft: #58636b;
+      --ink-faint: #7c868d;
+      --line: rgba(28, 34, 39, 0.12);
+      --line-strong: rgba(28, 34, 39, 0.24);
+      --red: #b6533d;
+      --green: #24715e;
+      --blue: #255f9b;
+      --gold: #b68a1e;
+      --slate: #222b31;
+      --content: 1180px;
+      --radius: 8px;
+      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+      background:
+        linear-gradient(90deg, rgba(28, 34, 39, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(28, 34, 39, 0.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 44px 44px, 44px 44px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--content));
+      margin: 0 auto;
+      padding: 18px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 54px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--slate);
+      color: var(--surface);
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .nav a {
+      padding: 7px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      outline: none;
+      color: var(--ink);
+      border-color: var(--red);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: end;
+      padding: 70px 0 42px;
+      min-height: 520px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 800px;
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin-top: 22px;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.65;
+    }
+
+    .quick-map {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 18px 44px rgba(28, 34, 39, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      min-height: 68px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .quick-row span {
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .quick-row strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .quick-row small {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    section {
+      padding: 50px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      max-width: 780px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 430px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .architecture {
+      display: grid;
+      gap: 12px;
+    }
+
+    .layer {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 280px;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+    }
+
+    .layer-index {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+      background: #e8eee8;
+    }
+
+    .layer-index span {
+      display: block;
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .layer-index strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .layer-main {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .layer-main h3 {
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .layer-main p {
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .layer-side {
+      padding: 20px;
+      background: rgba(238, 243, 237, 0.72);
+    }
+
+    .label {
+      color: var(--ink-faint);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    ul {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.46;
+    }
+
+    li {
+      display: flex;
+      gap: 8px;
+    }
+
+    li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .matrix-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #e8eee8;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      width: 210px;
+      color: var(--ink);
+      font-weight: 850;
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .artifact {
+      min-height: 230px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .artifact span {
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .artifact h3 {
+      margin-top: 14px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-faint);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .layer {
+        grid-template-columns: 1fr;
+      }
+
+      .layer-index,
+      .layer-main {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .artifact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(calc(100% - 24px), var(--content));
+        padding-top: 10px;
+      }
+
+      .topbar,
+      .section-head,
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 44px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .quick-row {
+        grid-template-columns: 1fr;
+      }
+
+      .artifact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="mark">YK</span>
+        <span>yukiyuki.ai</span>
+      </a>
+      <nav class="nav" aria-label="Page">
+        <a href="#architecture">Architecture</a>
+        <a href="#questions">Question Bank</a>
+        <a href="#artifacts">Artifacts</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Competitive research architecture</div>
+          <h1>竞品调研方法架构</h1>
+          <p class="hero-copy">这不是一篇调研总结，而是一套做竞品研究时可以反复使用的结构。每次调研都从决策问题开始，经过市场地图、PMF、产品机制、GTM、早期用户获取和证据分级，最后沉淀成可复用的页面、表格和模板。</p>
+        </div>
+
+        <aside class="quick-map" aria-label="Method overview">
+          <div class="quick-row">
+            <span>Input</span>
+            <div>
+              <strong>一个具体决策问题</strong>
+              <small>例如选型、进入市场、定位、内容策略、合作判断。</small>
+            </div>
+          </div>
+          <div class="quick-row">
+            <span>Process</span>
+            <div>
+              <strong>八层研究架构</strong>
+              <small>从事实底座到增长机制，再到证据判断和模板迭代。</small>
+            </div>
+          </div>
+          <div class="quick-row">
+            <span>Output</span>
+            <div>
+              <strong>单页、总表、决策摘要</strong>
+              <small>最后要能回答：为什么成立、怎么增长、哪里可学。</small>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="architecture">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Architecture</div>
+            <h2>Competitive Research 的八层结构。</h2>
+          </div>
+          <p class="section-note">每一层都有自己的输入、关键问题和输出。顺序可以按项目调整，但不要跳过证据分级和最终判断。</p>
+        </div>
+
+        <div class="architecture">
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 00</span>
+              <strong>调研任务定义</strong>
+            </div>
+            <div class="layer-main">
+              <h3>先明确这次研究要支持什么决定。</h3>
+              <p>竞品调研不是为了“了解一下”，而是为了帮助一个明确场景做判断。比如选择工具、设计产品定位、拆增长路径、判断一个赛道是否值得进入。</p>
+              <ul>
+                <li>目标读者是谁</li>
+                <li>研究对象有哪些</li>
+                <li>要输出深度页、横向表，还是决策建议</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>Research brief</li>
+                <li>Company list</li>
+                <li>Decision question</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 01</span>
+              <strong>市场地图</strong>
+            </div>
+            <div class="layer-main">
+              <h3>先判断它们是不是同一种产品。</h3>
+              <p>不要一上来就做功能表。先拆类别、用户、替代方案和生态位置。很多竞品表面相似，实际分别承担入口、网关、观测、治理、工作流等不同角色。</p>
+              <ul>
+                <li>产品类别和替代关系</li>
+                <li>目标用户和使用场景</li>
+                <li>上游、下游和生态伙伴</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>Category map</li>
+                <li>Substitute map</li>
+                <li>Positioning summary</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 02</span>
+              <strong>事实底座</strong>
+            </div>
+            <div class="layer-main">
+              <h3>把基本事实整理成可以引用的底层数据。</h3>
+              <p>包括产品名称、成立时间、创始人、融资、定价、客户、功能、公开规模信号和数据截止日期。事实层要和判断层分开。</p>
+              <ul>
+                <li>官方资料优先</li>
+                <li>动态数据标注日期</li>
+                <li>不确定信息标为待补</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>Company profile</li>
+                <li>Source list</li>
+                <li>Data snapshot</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 03</span>
+              <strong>PMF 阶段</strong>
+            </div>
+            <div class="layer-main">
+              <h3>按时间拆出它为什么能成立。</h3>
+              <p>每家公司都要拆阶段：最早解决谁的什么痛点，为什么有人愿意切换，后来如何从单点价值变成更大的平台价值。</p>
+              <ul>
+                <li>阶段标签和时间范围</li>
+                <li>目标用户、核心场景、替代方案</li>
+                <li>为什么选它、为什么不用它</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>PMF timeline</li>
+                <li>Stage thesis</li>
+                <li>Expansion logic</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 04</span>
+              <strong>产品机制</strong>
+            </div>
+            <div class="layer-main">
+              <h3>拆 Aha Moment、激活、留存和切换成本。</h3>
+              <p>功能清单只回答“它有什么”，产品机制回答“为什么用户会用、会留下、会扩张”。这一层是连接 PMF 和 GTM 的中间层。</p>
+              <ul>
+                <li>Aha Moment 是什么</li>
+                <li>首次激活需要几步</li>
+                <li>留存来自数据、流程、协作，还是基础设施依赖</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>Mechanism map</li>
+                <li>Activation path</li>
+                <li>Retention drivers</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 05</span>
+              <strong>GTM 增长系统</strong>
+            </div>
+            <div class="layer-main">
+              <h3>把增长拆成渠道、动作和循环。</h3>
+              <p>用 AARRR、PLG、开源、内容、社区、销售、生态集成和创始人 IP 来拆。重点不是列渠道，而是说明用户如何被获取、激活、留存、付费和转介绍。</p>
+              <ul>
+                <li>Acquisition / Activation / Retention / Revenue / Referral</li>
+                <li>核心分发机制和增长飞轮</li>
+                <li>个人到团队、团队到企业的扩张路径</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>GTM map</li>
+                <li>Growth loop</li>
+                <li>Channel thesis</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 06</span>
+              <strong>前 1000 用户</strong>
+            </div>
+            <div class="layer-main">
+              <h3>早期用户获取要拆到具体动作。</h3>
+              <p>把 `0->100`、`100->500`、`500->1000` 分开看。每个阶段都记录渠道、动作、证据类型、转化条件和可复制性。</p>
+              <ul>
+                <li>直接证据：发布记录、访谈、官方复盘</li>
+                <li>辅助信号：Product Hunt、HN、GitHub、Discord、内容传播</li>
+                <li>高可信推断：基于时间线和产品机制的判断</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>0 to 1000 map</li>
+                <li>Cold start actions</li>
+                <li>Copyability notes</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 07</span>
+              <strong>证据分级</strong>
+            </div>
+            <div class="layer-main">
+              <h3>事实、估算和推断必须分开。</h3>
+              <p>这是整套方法的底线。公开资料不完整时可以推断，但必须清楚标注证据等级，避免把研究者判断写成事实。</p>
+              <ul>
+                <li>Level 1：官方和一手材料</li>
+                <li>Level 2：第三方估算和平台信号</li>
+                <li>Level 3：基于公开痕迹的高可信推断</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>Evidence tags</li>
+                <li>Source notes</li>
+                <li>Risk caveats</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer">
+            <div class="layer-index">
+              <span>Layer 08</span>
+              <strong>结论和复用</strong>
+            </div>
+            <div class="layer-main">
+              <h3>最后沉淀判断，也沉淀方法。</h3>
+              <p>每次调研结束都要回答：PMF 本质是什么，GTM 本质是什么，最不可替代的机制是什么，哪些动作可复制，哪些条件不可复制。</p>
+              <ul>
+                <li>最终结论和风险张力</li>
+                <li>可复制 vs 不可复制因素</li>
+                <li>新增维度写回调研框架</li>
+              </ul>
+            </div>
+            <div class="layer-side">
+              <div class="label">Output</div>
+              <ul>
+                <li>Decision memo</li>
+                <li>Reusable framework</li>
+                <li>Next research checklist</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="questions">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Question bank</div>
+            <h2>每次调研默认要问的问题。</h2>
+          </div>
+          <p class="section-note">这些问题可以直接变成 Notion / Lark Base 里的字段，也可以作为单家公司深度页的章节。</p>
+        </div>
+
+        <div class="matrix-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Core questions</th>
+                <th>Field examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>调研任务</td>
+                <td>这次研究服务什么决策？读者是谁？最后要输出给谁看？</td>
+                <td>Research goal, audience, decision type, output format</td>
+              </tr>
+              <tr>
+                <td>市场地图</td>
+                <td>这些公司到底在同一个类目吗？谁是替代品，谁是互补品？</td>
+                <td>Category, target user, substitute, ecosystem role</td>
+              </tr>
+              <tr>
+                <td>PMF</td>
+                <td>最早的痛点是什么？用户为什么从替代方案切过来？哪个阶段开始扩张？</td>
+                <td>Stage, user, pain, alternative, PMF signal</td>
+              </tr>
+              <tr>
+                <td>产品机制</td>
+                <td>Aha Moment 是什么？激活路径短不短？留存靠什么？</td>
+                <td>Aha Moment, activation, retention, switching cost</td>
+              </tr>
+              <tr>
+                <td>GTM</td>
+                <td>用户从哪里来？什么内容或渠道带来转化？增长飞轮是什么？</td>
+                <td>Acquisition, activation, retention, revenue, referral</td>
+              </tr>
+              <tr>
+                <td>前 1000 用户</td>
+                <td>0 到 100 是谁带来的？100 到 500 如何扩散？500 到 1000 是否进入团队工作流？</td>
+                <td>0-100, 100-500, 500-1000, evidence type</td>
+              </tr>
+              <tr>
+                <td>证据</td>
+                <td>哪些是事实？哪些是估算？哪些是推断？证据够不够支撑结论？</td>
+                <td>Source, evidence level, date, confidence</td>
+              </tr>
+              <tr>
+                <td>最终判断</td>
+                <td>它为什么成立？我们能学什么？什么不能照搬？下一步要验证什么？</td>
+                <td>Thesis, risk, copyable, not copyable, next step</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="artifacts">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Artifacts</div>
+            <h2>这套架构最后产出四类资产。</h2>
+          </div>
+          <p class="section-note">以后每次调研都尽量留下结构化资产，而不是只留一段临时回答。</p>
+        </div>
+
+        <div class="artifact-grid">
+          <article class="artifact">
+            <span>Artifact 01</span>
+            <h3>单家公司深度页</h3>
+            <ul>
+              <li>按八层结构写完整</li>
+              <li>适合放 Notion / 文档库</li>
+              <li>保留来源和待补数据</li>
+            </ul>
+          </article>
+          <article class="artifact">
+            <span>Artifact 02</span>
+            <h3>横向对比表</h3>
+            <ul>
+              <li>定位、PMF、GTM 对比</li>
+              <li>早期用户路径对比</li>
+              <li>可复制动作对比</li>
+            </ul>
+          </article>
+          <article class="artifact">
+            <span>Artifact 03</span>
+            <h3>决策摘要</h3>
+            <ul>
+              <li>结论先行</li>
+              <li>适用场景和风险</li>
+              <li>下一步验证动作</li>
+            </ul>
+          </article>
+          <article class="artifact">
+            <span>Artifact 04</span>
+            <h3>方法迭代记录</h3>
+            <ul>
+              <li>新增研究维度</li>
+              <li>字段和模板调整</li>
+              <li>下一次默认复用</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Competitive Research architecture for Yuki's GTM research system.</span>
+      <a href="/">Back to yukiyuki.ai</a>
+    </footer>
+  </div>
+</body>
+</html>
