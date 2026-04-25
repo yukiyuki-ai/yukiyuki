@@ -1,26 +1,113 @@
 # Agent Instructions
 
-本仓库是一个静态站点，通过 GitHub Actions 部署到 Azure Blob Storage，前面挂 Cloudflare。
+本仓库是一个静态站点（yukiyuki.ai），通过 GitHub Actions 部署到 Azure Blob Storage 的 `$web` 容器，前面挂 Cloudflare 处理 CDN 与 URL rewrite。无构建步骤，仓库根目录即部署目录。
+
+---
+
+## 站点路径地图
+
+下表是当前站点的目录结构与对应访问 URL。新增页面时按此约定放置；**新增/修改/删除页面后必须同步更新本表**。
+
+| 仓库路径 | 访问 URL | 说明 |
+|---|---|---|
+| `index.html` | `https://yukiyuki.ai/` | 首页 |
+| `GTM.html` | `https://yukiyuki.ai/GTM` | GTM 落地页 |
+| `competitiveresearch.html` | `https://yukiyuki.ai/competitiveresearch` | 竞品研究 |
+| `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
+| `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
+| `vibeknow/calculator.html` | `https://yukiyuki.ai/vibeknow/calculator` | Vibeknow 计算器 |
+| `vibeknow/reddit.html` | `https://yukiyuki.ai/vibeknow/reddit` | Vibeknow Reddit 分析 |
+| `anytoken/reddit.html` | `https://yukiyuki.ai/anytoken/reddit` | Anytoken Reddit 分析 |
+
+### 命名约定
+
+- URL 与文件路径**严格一一对应**，去掉 `.html` 后缀即为 URL（由 Cloudflare rewrite 处理）。
+- 一级目录 = 主题 / 产品线（如 `vibeknow/`、`anytoken/`、`founderip/`、`sharing/`）。
+- 二级文件 = 具体内容（如 `vibeknow/reddit.html`）。
+- 日期类内容用 `MMDD` 前缀（如 `sharing/0424aimoneychain.html`）。
+- 文件名使用全小写，无空格、无下划线、无连字符（直接拼接，与现有风格保持一致）。
+
+### 新增页面流程
+
+1. 确定主题归属，放到对应一级目录下（不存在则新建）。
+2. 文件名按现有风格命名，用 `.html` 后缀。
+3. 在上面的路径地图表里追加一行记录路径与 URL。
+4. 推送到 `main`，GitHub Actions 自动部署。
+5. 如需在 Cloudflare 上做特殊 rewrite（默认规则覆盖不到的情况），**告知用户**，不要自行尝试处理。
+
+---
 
 ## 部署机制（重要）
 
 - 部署 workflow 文件 `.github/workflows/azure-static-web-apps-*.yml` **已经固定，不要修改**。
-- 部署逻辑只有两步：rsync 按扩展名白名单暂存文件 → `az storage blob upload-batch` 一次性上传。
-- 无扩展名的友好 URL（如 `/competitiveresearch` 对应 `competitiveresearch.html`）由 **Cloudflare rewrite 规则**处理，**不要**在 workflow 里添加任何"上传无扩展名版本"的逻辑。
+- 部署逻辑只有两步：rsync 按扩展名白名单暂存文件 → `az storage blob upload-batch` 一次性上传到 `$web` 容器。
+- 无扩展名的友好 URL（如 `/competitiveresearch` 对应 `competitiveresearch.html`）由 **Cloudflare rewrite 规则**处理。**不要**在 workflow 里添加任何"上传无扩展名版本"的逻辑。
 - 不要在 workflow 里为单个文件添加 `az storage blob upload` 步骤。所有文件都由 `upload-batch` 统一处理。
 - 不要往 workflow 里加 stale blob 清理逻辑。已下线文件的清理是一次性手动操作，不应进入 CI。
 
-## 新增内容时
-
-- **新增页面或资源**：直接放到对应路径，扩展名在白名单内（html/css/js/mjs/图片/字体/pdf/xlsx 等）即可，无需改 workflow。
-- **需要新的资源类型**（白名单里没有的扩展名）：在 workflow 的 rsync `--include` 列表里加一行，仅此而已。
-- **新增友好 URL**：在 Cloudflare 配置 rewrite 规则，不要动 workflow。
-
-## 修改 workflow 的红线
+### 修改 workflow 的红线
 
 如果你（agent）认为 `.github/workflows/` 下的部署脚本需要修改，**先停下来询问用户**，说明你想改什么、为什么。不要自行修改。
 
-## 其他
+### 新增资源类型
+
+- 当前 rsync 白名单覆盖：`html`、`css`、`js`、`mjs`、`jpg/jpeg/png/gif/webp/svg/ico`、`pdf`、`xlsx/xls`、`woff/woff2`。
+- 如果要加入白名单之外的扩展名，**告知用户**由用户决定是否在 workflow 中加入，不要自行修改 workflow。
+
+---
+
+## 仓库结构与文件放置规则
+
+### 文件放置红线
+
+**不要**在仓库里随意创建以下东西：
+
+- `src/`、`dist/`、`build/`、`public/`、`assets/` 等"现代前端项目"目录。本仓库是**纯静态站点，没有构建步骤，根目录就是部署目录**。
+- `docs/`、`notes/`、`scratch/`、`tmp/`、`archive/` 等堆放杂物的目录。
+- `README.md`、`CONTRIBUTING.md`、`CHANGELOG.md` 等元文档，除非用户明确要求。
+- 任何配置文件（`package.json`、`tsconfig.json`、`.prettierrc`、`vite.config.*` 等），除非用户明确要求引入对应工具链。
+
+**不要**重命名或移动现有目录与文件。如果认为某个文件的位置或命名不合理，**先询问用户**。
+
+**不要**在页面 HTML 旁边丢辅助文件：
+
+- 不要为单个页面建 `xxx/` 子目录把 HTML 改名成 `index.html` 再塞 CSS/JS 进去，除非用户明确要求。
+- 单页所需的 CSS/JS 优先内联在 HTML 里，与现有页面风格保持一致。
+- 共享资源放对应类型的子目录（如 `images/`、`fonts/`），但**只在确实需要复用时才创建**。
+
+### 静态资源
+
+- 图片、字体、PDF、xlsx 等可与 HTML 同目录共存，或放在专门的 `images/`、`fonts/` 子目录下。
+- 资源命名保持全小写无空格，与 HTML 命名风格一致。
+- 大文件（>10MB）走 LFS 前先询问用户，本仓库 workflow 当前 `lfs: false`。
+
+### 临时文件与产物
+
+- 任何中间产物、调试文件、`.bak`、`.old`、`*.tmp` 一律**不提交**。
+- 草稿文件用 `*.scratch`、`*.draft.*` 等模式命名（这类模式应在 `.gitignore` 里忽略）。
+- 不要把数据处理脚本（Python / Node 等）的中间输出留在仓库里。
+
+### 删除文件
+
+不要主动删除任何已存在的文件或目录。如果认为某文件应该删除，**先询问用户**。如果用户确认删除，记得同步更新上面的路径地图表。
+
+---
+
+## 不确定时的默认行为
+
+如果你（agent）不确定一件事该怎么做，**优先停下来询问用户**，描述你的理解、你想做什么、为什么。具体包括但不限于：
+
+- 不确定一个文件该放哪
+- 想新建一个不在现有约定里的目录
+- 想修改 workflow 或 Cloudflare 相关配置
+- 想引入新的工具链、依赖、构建步骤
+- 想删除或移动任何已存在的文件
+
+不要凭直觉操作。多问一次的成本远低于改坏一次的成本。
+
+---
+
+## 提交风格
 
 - 提交信息用简短的中文或英文均可，单行即可，不需要 conventional commits 前缀。
-- 不要主动创建 README、CHANGELOG 等文档文件，除非用户明确要求。
+- 一次提交聚焦一件事，不要把"加新页面"和"调整 workflow"塞在同一个 commit。
