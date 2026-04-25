@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibeknow 经营计算器</title>
+    <style>
+      :root {
+        --bg: #f5f7fc;
+        --bg-soft: #edf2fb;
+        --panel: rgba(255, 255, 255, 0.96);
+        --panel-strong: rgba(255, 255, 255, 1);
+        --stroke: rgba(110, 130, 190, 0.18);
+        --stroke-strong: rgba(83, 107, 197, 0.34);
+        --text: #14213d;
+        --muted: #67748f;
+        --muted-strong: #33415c;
+        --blue: #5670ff;
+        --violet: #8268ff;
+        --cyan: #54c8e8;
+        --teal: #25b78a;
+        --gold: #efb23b;
+        --danger: #e16f6f;
+        --shadow: 0 24px 60px rgba(19, 33, 61, 0.08);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 12px;
+        --container: 1320px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 10% 12%, rgba(84, 200, 232, 0.12), transparent 24%),
+          radial-gradient(circle at 92% 8%, rgba(130, 104, 255, 0.1), transparent 18%),
+          linear-gradient(180deg, #f8faff 0%, #f5f7fc 52%, #edf2fb 100%);
+      }
+
+      body.is-locked .page {
+        display: none;
+      }
+
+      input,
+      button {
+        font: inherit;
+      }
+
+      .login-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background:
+          linear-gradient(180deg, rgba(248, 250, 255, 0.92), rgba(237, 242, 251, 0.96)),
+          var(--bg);
+      }
+
+      body.is-locked .login-gate {
+        display: grid;
+      }
+
+      .login-card {
+        width: min(100%, 420px);
+        padding: 28px;
+        border: 1px solid var(--stroke);
+        border-radius: 16px;
+        background: var(--panel-strong);
+        box-shadow: var(--shadow);
+      }
+
+      .login-card h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 0;
+      }
+
+      .login-card p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .login-form {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .login-error {
+        min-height: 20px;
+        color: var(--danger);
+        font-size: 0.88rem;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        width: min(calc(100% - 32px), var(--container));
+        margin: 0 auto;
+        padding: 20px 0 80px;
+      }
+
+      .shell {
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        padding: 28px;
+        border: 1px solid var(--stroke);
+        border-radius: 32px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 255, 0.92));
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--cyan);
+        font-size: 0.84rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .hero h1 {
+        max-width: 12ch;
+        font-size: clamp(2.4rem, 5vw, 4.6rem);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 16px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        color: var(--text);
+        background: transparent;
+        cursor: pointer;
+        transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        color: #ffffff;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
+        box-shadow: 0 18px 32px rgba(86, 112, 255, 0.22);
+      }
+
+      .button-secondary {
+        border-color: var(--stroke);
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .hero-board {
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-card {
+        padding: 18px 18px 16px;
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .hero-card strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.9rem;
+        letter-spacing: 0;
+      }
+
+      .hero-card span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .metric {
+        padding: 14px;
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius-md);
+        background: rgba(247, 250, 255, 0.92);
+      }
+
+      .metric .label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .metric .value {
+        display: block;
+        margin-top: 10px;
+        font-size: 1.18rem;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .panel {
+        padding: 20px;
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius-xl);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 250, 255, 0.96));
+        box-shadow: 0 16px 36px rgba(20, 33, 61, 0.08);
+      }
+
+      .panel h2 {
+        font-size: 1.25rem;
+        letter-spacing: 0;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .panel-head p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid var(--stroke);
+        border-radius: 999px;
+        color: var(--muted-strong);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid rgba(86, 112, 255, 0.08);
+        border-radius: 18px;
+      }
+
+      table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      th {
+        color: var(--muted-strong);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        background: rgba(242, 246, 255, 0.9);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .inline-inputs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .field input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid rgba(86, 112, 255, 0.12);
+        border-radius: 14px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.96);
+        outline: none;
+      }
+
+      .field input:focus {
+        border-color: var(--stroke-strong);
+        box-shadow: 0 0 0 4px rgba(111, 140, 255, 0.12);
+      }
+
+      .mini-note {
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.5;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .summary-card {
+        padding: 16px;
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        background: rgba(246, 249, 255, 0.96);
+      }
+
+      .summary-card strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 1.6rem;
+        letter-spacing: 0;
+      }
+
+      .summary-card span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .summary-card.good {
+        border-color: rgba(116, 255, 209, 0.32);
+        background: linear-gradient(180deg, rgba(37, 183, 138, 0.08), rgba(255, 255, 255, 0.96));
+      }
+
+      .summary-card.warn {
+        border-color: rgba(255, 198, 109, 0.3);
+        background: linear-gradient(180deg, rgba(239, 178, 59, 0.08), rgba(255, 255, 255, 0.96));
+      }
+
+      .summary-card.danger {
+        border-color: rgba(255, 139, 139, 0.28);
+        background: linear-gradient(180deg, rgba(225, 111, 111, 0.08), rgba(255, 255, 255, 0.96));
+      }
+
+      .formula-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .formula-item {
+        padding: 14px 16px;
+        border: 1px solid rgba(86, 112, 255, 0.08);
+        border-radius: 16px;
+        background: rgba(248, 250, 255, 0.98);
+      }
+
+      .formula-item code {
+        display: inline-block;
+        margin-top: 6px;
+        color: var(--cyan);
+        white-space: pre-wrap;
+      }
+
+      .footer-note {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .pill {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(242, 246, 255, 0.95);
+        color: var(--muted-strong);
+        font-size: 0.78rem;
+      }
+
+      .subsection {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed rgba(86, 112, 255, 0.16);
+      }
+
+      .subsection h3 {
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+
+      .subsection p {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 1120px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .inline-inputs,
+        .field-grid,
+        .summary-grid,
+        .metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(calc(100% - 20px), var(--container));
+          padding-top: 12px;
+        }
+
+        .hero,
+        .panel {
+          padding: 16px;
+          border-radius: 24px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .inline-inputs,
+        .field-grid,
+        .summary-grid,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="is-locked">
+    <section class="login-gate" aria-label="访问验证">
+      <form class="login-card" id="loginForm">
+        <h1>Vibeknow 经营计算器</h1>
+        <p>请输入访问密码后继续。</p>
+        <div class="login-form">
+          <div class="field">
+            <label for="accessPassword">访问密码</label>
+            <input id="accessPassword" type="password" autocomplete="current-password" />
+          </div>
+          <button class="button button-primary" type="submit">进入计算器</button>
+          <div class="login-error" id="loginError" role="alert"></div>
+        </div>
+      </form>
+    </section>
+
+    <div class="page">
+      <div class="shell">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Vibeknow Calculator</p>
+            <h1>经营计算器</h1>
+            <p>
+              你可以直接修改团队、社保公积金口径、国内订阅、海外订阅、加油包、Token 成本和其他固定成本，页面会实时给出总收入、总成本、利润、保本缺口和反推所需用户数。
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="resetDefaults">恢复默认参数</button>
+              <button class="button button-secondary" id="downloadJson">导出当前参数</button>
+              <button class="button button-secondary" id="importJson">导入配置</button>
+            </div>
+            <div class="pill-group">
+              <span class="pill">北京五险一金已内置</span>
+              <span class="pill">国内与海外共用同一套团队成本</span>
+              <span class="pill">支持月付、年付折月、加油包</span>
+            </div>
+          </div>
+
+          <div class="hero-board">
+            <div class="hero-card">
+              <span>当前团队口径</span>
+              <strong id="heroHeadcount">10 人</strong>
+              <span id="heroPayroll">月直接人力成本</span>
+            </div>
+            <div class="metrics">
+              <div class="metric">
+                <span class="label">总月收入</span>
+                <span class="value" id="metricMonthlyRevenue">¥0</span>
+              </div>
+              <div class="metric">
+                <span class="label">总月成本</span>
+                <span class="value" id="metricMonthlyCost">¥0</span>
+              </div>
+              <div class="metric">
+                <span class="label">月度利润</span>
+                <span class="value" id="metricMonthlyProfit">¥0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid">
+          <div class="stack">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>团队成本</h2>
+                  <p>按北京团队口径计算。单位承担额 = `min(月薪, 缴费基数上限) × 单位五险一金费率`。</p>
+                </div>
+                <span class="chip">共用团队成本</span>
+              </div>
+              <div class="inline-inputs" style="margin-bottom: 16px">
+                <div class="field">
+                  <label for="contribBaseCap">北京缴费基数上限</label>
+                  <input id="contribBaseCap" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="employerRate">单位五险一金费率</label>
+                  <input id="employerRate" type="number" min="0" step="0.0001" />
+                </div>
+                <div class="field">
+                  <label for="workDays">每月标准工作日</label>
+                  <input id="workDays" type="number" min="1" step="0.01" />
+                </div>
+                <div class="field">
+                  <label for="usdCny">美元兑人民币</label>
+                  <input id="usdCny" type="number" min="0" step="0.01" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="teamTable">
+                  <thead>
+                    <tr>
+                      <th>岗位</th>
+                      <th>人数</th>
+                      <th>税前月薪</th>
+                      <th>单人月承担</th>
+                      <th>月成本合计</th>
+                      <th>备注</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>国内收入模型</h2>
+                  <p>国内版使用人民币价格，支持月付、年付 85 折折月收入，以及四档加油包。</p>
+                </div>
+                <span class="chip">人民币</span>
+              </div>
+              <div class="table-wrap">
+                <table id="chinaMembershipTable">
+                  <thead>
+                    <tr>
+                      <th>套餐</th>
+                      <th>月付价</th>
+                      <th>年付折月价</th>
+                      <th>月付用户数</th>
+                      <th>年付用户数</th>
+                      <th>月收入</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div style="height: 12px"></div>
+              <div class="table-wrap">
+                <table id="chinaBoosterTable">
+                  <thead>
+                    <tr>
+                      <th>加油包</th>
+                      <th>单价</th>
+                      <th>积分</th>
+                      <th>月购买次数</th>
+                      <th>月收入</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>海外收入模型</h2>
+                  <p>海外版使用美元价格。截图口径中年付已选中，所以这里重点看年付折月收入，同时保留月付对比。</p>
+                </div>
+                <span class="chip">USD → RMB</span>
+              </div>
+              <div class="table-wrap">
+                <table id="globalMembershipTable">
+                  <thead>
+                    <tr>
+                      <th>套餐</th>
+                      <th>月付价</th>
+                      <th>年付折月价</th>
+                      <th>月付用户数</th>
+                      <th>年付用户数</th>
+                      <th>MRR 等价</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div style="height: 12px"></div>
+              <div class="table-wrap">
+                <table id="globalBoosterTable">
+                  <thead>
+                    <tr>
+                      <th>加油包</th>
+                      <th>单价</th>
+                      <th>积分</th>
+                      <th>月购买次数</th>
+                      <th>月收入</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="stack">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>额外成本</h2>
+                  <p>除了人力外，把模型调用、云资源、共享后台、投放等一并放进来。</p>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="tokenCostMonthly">Token 成本 / 月</label>
+                  <input id="tokenCostMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="officeCostMonthly">办公室成本 / 月</label>
+                  <input id="officeCostMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="cloudCostMonthly">云资源成本 / 月</label>
+                  <input id="cloudCostMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="sharedOpsMonthly">共享后台分摊 / 月</label>
+                  <input id="sharedOpsMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="operationsOverheadMonthly">运营成本摊销池 / 月</label>
+                  <input id="operationsOverheadMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="marketingSpendMonthly">市场投放 / 月</label>
+                  <input id="marketingSpendMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="softwareToolsMonthly">软件工具 / SaaS / 月</label>
+                  <input id="softwareToolsMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="travelMonthly">差旅招待 / 月</label>
+                  <input id="travelMonthly" type="number" min="0" step="1" />
+                </div>
+                <div class="field">
+                  <label for="outsourcingMonthly">外包采购 / 月</label>
+                  <input id="outsourcingMonthly" type="number" min="0" step="1" />
+                </div>
+              </div>
+              <p class="footer-note">这里填的是每月固定或平均成本。办公室、运营摊销、市场摊销、共享后台和工具成本都会进入“单人完全成本”分摊。</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>单人完全成本</h2>
+                  <p>这里把每个人的直接薪酬成本，加上办公室、运营、市场、共享后台、工具等公共成本分摊，得到更接近经营视角的真实成本。</p>
+                </div>
+                <span class="chip">按总人数均摊</span>
+              </div>
+              <div class="table-wrap">
+                <table id="fullyLoadedTable">
+                  <thead>
+                    <tr>
+                      <th>岗位</th>
+                      <th>单人直接成本</th>
+                      <th>办公室摊销/人</th>
+                      <th>运营摊销/人</th>
+                      <th>市场摊销/人</th>
+                      <th>其他摊销/人</th>
+                      <th>单人完全成本</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="subsection">
+                <h3>建议一起看的其他成本</h3>
+                <p>下面把每一项的定义写清楚，方便你在经营讨论时统一口径。</p>
+                <div class="formula-list" style="margin-top: 12px">
+                  <div class="formula-item">
+                    <strong>办公室成本</strong>
+                    <code>房租、物业、水电、网络、工位、日常行政办公支出。</code>
+                  </div>
+                  <div class="formula-item">
+                    <strong>运营成本摊销</strong>
+                    <code>运营团队自身的支持与管理成本，或需要均摊到整体业务的人力与协作成本。</code>
+                  </div>
+                  <div class="formula-item">
+                    <strong>市场营销成本摊销</strong>
+                    <code>广告投放、渠道合作、品牌内容、活动和获客相关支出。</code>
+                  </div>
+                  <div class="formula-item">
+                    <strong>共享后台分摊</strong>
+                    <code>HR、财务、法务、行政和管理支持等后台成本。</code>
+                  </div>
+                  <div class="formula-item">
+                    <strong>软件工具 / SaaS</strong>
+                    <code>协作软件、设计工具、开发工具、知识库、CRM 和自动化订阅工具。</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>收入目标</h2>
+                  <p>把同一个团队的总成本转成清晰的收入目标、当前进度和缺口，更适合直接拿来讨论经营计划。</p>
+                </div>
+              </div>
+              <div class="summary-grid" id="summaryCards"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>快速反推</h2>
+                  <p>如果只靠某一个主力套餐，大概需要多少用户才能打平。</p>
+                </div>
+              </div>
+              <div class="formula-list" id="breakevenList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>测算说明</h2>
+                  <p>适合先跟客户讨论业务结构，再逐步精细化到真实 Token 单位成本和转化漏斗。</p>
+                </div>
+              </div>
+              <div class="formula-list">
+                <div class="formula-item">
+                  <strong>月总成本</strong>
+                  <code>团队月成本 + Token + 云资源 + 共享后台 + 投放 + 差旅 + 外包</code>
+                </div>
+                <div class="formula-item">
+                  <strong>月总收入</strong>
+                  <code>国内会员收入 + 国内加油包 + 海外会员 MRR 等价 + 海外加油包 × 汇率</code>
+                </div>
+                <div class="formula-item">
+                  <strong>保本缺口</strong>
+                  <code>max(0, 月总成本 - 月总收入)</code>
+                </div>
+                <div class="formula-item">
+                  <strong>财务报表口径</strong>
+                  <code>当前页面是经营测算基础版。后续权责发生制报表建议由财务补充收入确认、递延收入、合同负债、预付成本和应计费用。</code>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "vibeknow-business-calculator-state-v1";
+      const AUTH_STORAGE_KEY = "vibeknow-business-calculator-auth-v1";
+      const ACCESS_PASSWORD_HASH = "18a0c17c437e47";
+
+      function hashAccessCode(value, seed = 0) {
+        let h1 = 0xdeadbeef ^ seed;
+        let h2 = 0x41c6ce57 ^ seed;
+        for (let i = 0, ch; i < value.length; i++) {
+          ch = value.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      }
+
+      function unlockCalculator() {
+        document.body.classList.remove("is-locked");
+      }
+
+      function setupAuth() {
+        if (sessionStorage.getItem(AUTH_STORAGE_KEY) === "1") {
+          unlockCalculator();
+          return;
+        }
+
+        const form = document.getElementById("loginForm");
+        const input = document.getElementById("accessPassword");
+        const error = document.getElementById("loginError");
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (hashAccessCode(input.value.trim()) === ACCESS_PASSWORD_HASH) {
+            sessionStorage.setItem(AUTH_STORAGE_KEY, "1");
+            error.textContent = "";
+            unlockCalculator();
+          } else {
+            error.textContent = "密码不正确，请再试一次。";
+            input.select();
+          }
+        });
+      }
+
+      const defaults = {
+        contribBaseCap: 35811,
+        employerRate: 0.315,
+        workDays: 21.75,
+        usdCny: 7.2,
+        tokenCostMonthly: 0,
+        officeCostMonthly: 0,
+        cloudCostMonthly: 0,
+        sharedOpsMonthly: 0,
+        operationsOverheadMonthly: 0,
+        marketingSpendMonthly: 0,
+        softwareToolsMonthly: 0,
+        travelMonthly: 0,
+        outsourcingMonthly: 0,
+        team: [
+          { name: "工程师", headcount: 6, salary: 50000, note: "北京，税前 5 万" },
+          { name: "产品", headcount: 1, salary: 30000, note: "北京，税前 3 万" },
+          { name: "运营", headcount: 2, salary: 30000, note: "北京，税前 3 万" },
+          { name: "市场", headcount: 1, salary: 30000, note: "北京，税前 3 万" }
+        ],
+        chinaMemberships: [
+          { name: "基础会员", monthlyPrice: 79, yearlyMonthlyPrice: 79 * 0.85, monthlyUsers: 0, yearlyUsers: 0 },
+          { name: "专业会员", monthlyPrice: 279, yearlyMonthlyPrice: 279 * 0.85, monthlyUsers: 0, yearlyUsers: 0 },
+          { name: "大师会员", monthlyPrice: 679, yearlyMonthlyPrice: 679 * 0.85, monthlyUsers: 0, yearlyUsers: 0 }
+        ],
+        chinaBoosters: [
+          { name: "1,000 点", price: 99, credits: 1000, purchases: 0 },
+          { name: "2,100 点", price: 199, credits: 2100, purchases: 0 },
+          { name: "3,200 点", price: 299, credits: 3200, purchases: 0 },
+          { name: "10,750 点", price: 999, credits: 10750, purchases: 0 }
+        ],
+        globalMemberships: [
+          { name: "Plus", monthlyPrice: 29, yearlyMonthlyPrice: 25, monthlyUsers: 0, yearlyUsers: 0 },
+          { name: "Pro", monthlyPrice: 79, yearlyMonthlyPrice: 67, monthlyUsers: 0, yearlyUsers: 0 },
+          { name: "Max", monthlyPrice: 199, yearlyMonthlyPrice: 169, monthlyUsers: 0, yearlyUsers: 0 }
+        ],
+        globalBoosters: [
+          { name: "100 credits", price: 1, credits: 100, purchases: 0 },
+          { name: "500 credits", price: 5, credits: 500, purchases: 0 },
+          { name: "1,000 credits", price: 9, credits: 1000, purchases: 0 },
+          { name: "5,000 credits", price: 40, credits: 5000, purchases: 0 }
+        ]
+      };
+
+      const state = structuredClone(defaults);
+
+      const money = (value, currency = "CNY") => {
+        const options = {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0
+        };
+        return new Intl.NumberFormat(currency === "CNY" ? "zh-CN" : "en-US", options).format(value || 0);
+      };
+
+      const decimal = (value, digits = 2) =>
+        new Intl.NumberFormat("zh-CN", {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits
+        }).format(value || 0);
+
+      function attachScalarInputs() {
+        [
+          "contribBaseCap",
+          "employerRate",
+          "workDays",
+          "usdCny",
+          "tokenCostMonthly",
+          "officeCostMonthly",
+          "cloudCostMonthly",
+          "sharedOpsMonthly",
+          "operationsOverheadMonthly",
+          "marketingSpendMonthly",
+          "softwareToolsMonthly",
+          "travelMonthly",
+          "outsourcingMonthly"
+        ].forEach((key) => {
+          const input = document.getElementById(key);
+          input.value = state[key];
+          input.oninput = () => {
+            state[key] = Number(input.value || 0);
+            saveState();
+            renderAll();
+          };
+        });
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.warn("save failed", error);
+        }
+      }
+
+      function hydrateState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          Object.assign(state, structuredClone(defaults), saved);
+        } catch (error) {
+          console.warn("load failed", error);
+        }
+      }
+
+      function renderTeamTable() {
+        const tbody = document.querySelector("#teamTable tbody");
+        tbody.innerHTML = "";
+
+        state.team.forEach((row, index) => {
+          const contributionPerPerson = Math.min(row.salary, state.contribBaseCap) * state.employerRate;
+          const fullPerPerson = row.salary + contributionPerPerson;
+          const total = fullPerPerson * row.headcount;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.name}</td>
+            <td><input data-type="team-headcount" data-index="${index}" type="number" min="0" step="1" value="${row.headcount}" /></td>
+            <td><input data-type="team-salary" data-index="${index}" type="number" min="0" step="1000" value="${row.salary}" /></td>
+            <td>${money(fullPerPerson)}</td>
+            <td>${money(total)}</td>
+            <td>${row.note}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderMembershipTable(selector, collection, type) {
+        const tbody = document.querySelector(selector);
+        tbody.innerHTML = "";
+
+        collection.forEach((row, index) => {
+          const revenue = row.monthlyPrice * row.monthlyUsers + row.yearlyMonthlyPrice * row.yearlyUsers;
+          const currency = type === "global" ? "USD" : "CNY";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.name}</td>
+            <td>${money(row.monthlyPrice, currency)}</td>
+            <td>${money(row.yearlyMonthlyPrice, currency)}</td>
+            <td><input data-type="${type}-monthlyUsers" data-index="${index}" type="number" min="0" step="1" value="${row.monthlyUsers}" /></td>
+            <td><input data-type="${type}-yearlyUsers" data-index="${index}" type="number" min="0" step="1" value="${row.yearlyUsers}" /></td>
+            <td>${money(revenue, currency)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderFullyLoadedTable(metrics) {
+        const tbody = document.querySelector("#fullyLoadedTable tbody");
+        tbody.innerHTML = "";
+        const officePerPerson = metrics.teamHeadcount ? state.officeCostMonthly / metrics.teamHeadcount : 0;
+        const opsPerPerson = metrics.teamHeadcount ? state.operationsOverheadMonthly / metrics.teamHeadcount : 0;
+        const marketingPerPerson = metrics.teamHeadcount ? state.marketingSpendMonthly / metrics.teamHeadcount : 0;
+        const otherPerPerson = metrics.teamHeadcount
+          ? (state.sharedOpsMonthly + state.softwareToolsMonthly + state.cloudCostMonthly) / metrics.teamHeadcount
+          : 0;
+
+        state.team.forEach((row) => {
+          const directCost = row.salary + Math.min(row.salary, state.contribBaseCap) * state.employerRate;
+          const loadedCost = directCost + officePerPerson + opsPerPerson + marketingPerPerson + otherPerPerson;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.name}</td>
+            <td>${money(directCost)}</td>
+            <td>${money(officePerPerson)}</td>
+            <td>${money(opsPerPerson)}</td>
+            <td>${money(marketingPerPerson)}</td>
+            <td>${money(otherPerPerson)}</td>
+            <td>${money(loadedCost)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderBoosterTable(selector, collection, type) {
+        const tbody = document.querySelector(selector);
+        tbody.innerHTML = "";
+
+        collection.forEach((row, index) => {
+          const revenue = row.price * row.purchases;
+          const currency = type === "globalBooster" ? "USD" : "CNY";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.name}</td>
+            <td>${money(row.price, currency)}</td>
+            <td>${decimal(row.credits, 0)}</td>
+            <td><input data-type="${type}-purchases" data-index="${index}" type="number" min="0" step="1" value="${row.purchases}" /></td>
+            <td>${money(revenue, currency)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function computeMetrics() {
+        const teamHeadcount = state.team.reduce((sum, row) => sum + row.headcount, 0);
+        const teamMonthlyCost = state.team.reduce((sum, row) => {
+          const contribution = Math.min(row.salary, state.contribBaseCap) * state.employerRate;
+          return sum + (row.salary + contribution) * row.headcount;
+        }, 0);
+
+        const extraMonthlyCost =
+          state.tokenCostMonthly +
+          state.officeCostMonthly +
+          state.cloudCostMonthly +
+          state.sharedOpsMonthly +
+          state.operationsOverheadMonthly +
+          state.marketingSpendMonthly +
+          state.softwareToolsMonthly +
+          state.travelMonthly +
+          state.outsourcingMonthly;
+
+        const chinaMembershipRevenue = state.chinaMemberships.reduce(
+          (sum, row) => sum + row.monthlyPrice * row.monthlyUsers + row.yearlyMonthlyPrice * row.yearlyUsers,
+          0
+        );
+
+        const chinaBoosterRevenue = state.chinaBoosters.reduce((sum, row) => sum + row.price * row.purchases, 0);
+
+        const globalMembershipRevenueUsd = state.globalMemberships.reduce(
+          (sum, row) => sum + row.monthlyPrice * row.monthlyUsers + row.yearlyMonthlyPrice * row.yearlyUsers,
+          0
+        );
+
+        const globalBoosterRevenueUsd = state.globalBoosters.reduce((sum, row) => sum + row.price * row.purchases, 0);
+
+        const globalRevenueRmb = (globalMembershipRevenueUsd + globalBoosterRevenueUsd) * state.usdCny;
+        const totalMonthlyRevenue = chinaMembershipRevenue + chinaBoosterRevenue + globalRevenueRmb;
+        const totalMonthlyCost = teamMonthlyCost + extraMonthlyCost;
+        const monthlyProfit = totalMonthlyRevenue - totalMonthlyCost;
+        const totalAnnualRevenue = totalMonthlyRevenue * 12;
+        const totalAnnualCost = totalMonthlyCost * 12;
+        const annualProfit = totalAnnualRevenue - totalAnnualCost;
+        const coverage = totalAnnualCost === 0 ? 0 : totalAnnualRevenue / totalAnnualCost;
+
+        return {
+          teamHeadcount,
+          teamMonthlyCost,
+          extraMonthlyCost,
+          chinaMembershipRevenue,
+          chinaBoosterRevenue,
+          globalMembershipRevenueUsd,
+          globalBoosterRevenueUsd,
+          globalRevenueRmb,
+          totalMonthlyRevenue,
+          totalMonthlyCost,
+          monthlyProfit,
+          totalAnnualRevenue,
+          totalAnnualCost,
+          annualProfit,
+          coverage
+        };
+      }
+
+      function renderSummary(metrics) {
+        document.getElementById("heroHeadcount").textContent = `${metrics.teamHeadcount} 人`;
+        document.getElementById("heroPayroll").textContent = `月直接人力成本 ${money(metrics.teamMonthlyCost)}`;
+        document.getElementById("metricMonthlyRevenue").textContent = money(metrics.totalMonthlyRevenue);
+        document.getElementById("metricMonthlyCost").textContent = money(metrics.totalMonthlyCost);
+        document.getElementById("metricMonthlyProfit").textContent = money(metrics.monthlyProfit);
+
+        const cards = [
+          { label: "当前国内月收入", value: money(metrics.chinaMembershipRevenue + metrics.chinaBoosterRevenue), kind: "good" },
+          { label: "当前海外月收入", value: money(metrics.globalRevenueRmb), kind: "good" },
+          { label: "团队月成本", value: money(metrics.teamMonthlyCost), kind: "warn" },
+          { label: "额外月成本", value: money(metrics.extraMonthlyCost), kind: "warn" },
+          { label: "月收入目标", value: money(metrics.totalMonthlyCost), kind: "warn" },
+          { label: "年收入目标", value: money(metrics.totalAnnualCost), kind: "warn" },
+          { label: "当前月利润", value: money(metrics.monthlyProfit), kind: metrics.monthlyProfit >= 0 ? "good" : "danger" },
+          { label: "当前年利润", value: money(metrics.annualProfit), kind: metrics.annualProfit >= 0 ? "good" : "danger" },
+          { label: "月收入目标缺口", value: money(Math.max(0, metrics.totalMonthlyCost - metrics.totalMonthlyRevenue)), kind: metrics.monthlyProfit >= 0 ? "good" : "danger" },
+          { label: "收入成本覆盖倍数", value: `${decimal(metrics.coverage)}x`, kind: metrics.coverage >= 1 ? "good" : "danger" }
+        ];
+
+        const container = document.getElementById("summaryCards");
+        container.innerHTML = cards
+          .map(
+            (card) => `
+              <div class="summary-card ${card.kind}">
+                <span>${card.label}</span>
+                <strong>${card.value}</strong>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function renderBreakeven(metrics) {
+        const monthlyCost = metrics.totalMonthlyCost;
+        const chinaPro = state.chinaMemberships.find((item) => item.name === "专业会员")?.monthlyPrice || 0;
+        const chinaMax = state.chinaMemberships.find((item) => item.name === "大师会员")?.monthlyPrice || 0;
+        const globalPro = (state.globalMemberships.find((item) => item.name === "Pro")?.yearlyMonthlyPrice || 0) * state.usdCny;
+        const globalMax = (state.globalMemberships.find((item) => item.name === "Max")?.yearlyMonthlyPrice || 0) * state.usdCny;
+
+        const rows = [
+          {
+            label: "如果只靠国内专业会员保本",
+            value: chinaPro ? `${Math.ceil(monthlyCost / chinaPro)} 个用户` : "无法计算",
+            formula: `月总成本 / 279`
+          },
+          {
+            label: "如果只靠国内大师会员保本",
+            value: chinaMax ? `${Math.ceil(monthlyCost / chinaMax)} 个用户` : "无法计算",
+            formula: `月总成本 / 679`
+          },
+          {
+            label: "如果只靠海外 Pro 年付保本",
+            value: globalPro ? `${Math.ceil(monthlyCost / globalPro)} 个用户` : "无法计算",
+            formula: `月总成本 / (${decimal(state.globalMemberships.find((item) => item.name === "Pro")?.yearlyMonthlyPrice || 0)} × 汇率)`
+          },
+          {
+            label: "如果只靠海外 Max 年付保本",
+            value: globalMax ? `${Math.ceil(monthlyCost / globalMax)} 个用户` : "无法计算",
+            formula: `月总成本 / (${decimal(state.globalMemberships.find((item) => item.name === "Max")?.yearlyMonthlyPrice || 0)} × 汇率)`
+          }
+        ];
+
+        const container = document.getElementById("breakevenList");
+        container.innerHTML = rows
+          .map(
+            (row) => `
+              <div class="formula-item">
+                <strong>${row.label}</strong>
+                <code>${row.formula}</code>
+                <div style="margin-top: 10px; font-size: 1.1rem; font-weight: 800">${row.value}</div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function bindDynamicInputs() {
+        document.querySelectorAll("input[data-type]").forEach((input) => {
+          input.addEventListener("input", () => {
+            const { type, index } = input.dataset;
+            const numeric = Number(input.value || 0);
+            const i = Number(index);
+
+            if (type === "team-headcount") state.team[i].headcount = numeric;
+            if (type === "team-salary") state.team[i].salary = numeric;
+            if (type === "china-monthlyUsers") state.chinaMemberships[i].monthlyUsers = numeric;
+            if (type === "china-yearlyUsers") state.chinaMemberships[i].yearlyUsers = numeric;
+            if (type === "global-monthlyUsers") state.globalMemberships[i].monthlyUsers = numeric;
+            if (type === "global-yearlyUsers") state.globalMemberships[i].yearlyUsers = numeric;
+            if (type === "chinaBooster-purchases") state.chinaBoosters[i].purchases = numeric;
+            if (type === "globalBooster-purchases") state.globalBoosters[i].purchases = numeric;
+
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function exportState() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "vibeknow-business-calculator-config.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function restoreDefaults() {
+        Object.assign(state, structuredClone(defaults));
+        attachScalarInputs();
+        saveState();
+        renderAll();
+      }
+
+      function importState() {
+        const picker = document.createElement("input");
+        picker.type = "file";
+        picker.accept = "application/json";
+        picker.addEventListener("change", async () => {
+          const file = picker.files?.[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            Object.assign(state, structuredClone(defaults), parsed);
+            attachScalarInputs();
+            saveState();
+            renderAll();
+          } catch (error) {
+            alert("导入失败，请确认 JSON 文件格式正确。");
+          }
+        });
+        picker.click();
+      }
+
+      function renderAll() {
+        renderTeamTable();
+        renderMembershipTable("#chinaMembershipTable tbody", state.chinaMemberships, "china");
+        renderBoosterTable("#chinaBoosterTable tbody", state.chinaBoosters, "chinaBooster");
+        renderMembershipTable("#globalMembershipTable tbody", state.globalMemberships, "global");
+        renderBoosterTable("#globalBoosterTable tbody", state.globalBoosters, "globalBooster");
+        bindDynamicInputs();
+        const metrics = computeMetrics();
+        renderSummary(metrics);
+        renderBreakeven(metrics);
+        renderFullyLoadedTable(metrics);
+      }
+
+      hydrateState();
+      setupAuth();
+      attachScalarInputs();
+      document.getElementById("downloadJson").addEventListener("click", exportState);
+      document.getElementById("resetDefaults").addEventListener("click", restoreDefaults);
+      document.getElementById("importJson").addEventListener("click", importState);
+      renderAll();
+    </script>
+  </body>
+</html>
