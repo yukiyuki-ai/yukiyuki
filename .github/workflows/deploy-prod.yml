@@ -56,8 +56,7 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --destination \$web \
               --source upload_staging \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
@@ -66,8 +65,7 @@ jobs:
               --name GTM \
               --file upload_staging/GTM.html \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
@@ -76,8 +74,7 @@ jobs:
               --name competitiveresearch \
               --file upload_staging/competitiveresearch.html \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
@@ -86,8 +83,7 @@ jobs:
               --name founderip/a16zguide \
               --file upload_staging/founderip/a16zguide \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
@@ -96,8 +92,7 @@ jobs:
               --name sharing/0424aimoneychain \
               --file upload_staging/sharing/0424aimoneychain \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
@@ -106,8 +101,7 @@ jobs:
               --name vibeknow/calculator \
               --file upload_staging/vibeknow/calculator.html \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             for stale_blob in \
               "vibeknow/reddit/index.html" \
@@ -134,8 +128,7 @@ jobs:
               --name vibeknow/reddit \
               --file upload_staging/vibeknow/reddit \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
@@ -144,7 +137,6 @@ jobs:
               --name anytoken/reddit \
               --file upload_staging/anytoken/reddit \
               --content-type text/html \
-              --overwrite \
-              --no-progress
+              --overwrite
 
             echo "Deployment complete!"
