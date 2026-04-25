@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibeknow Reddit Insight Report - Bilingual</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --card: #fffdf8;
+      --ink: #1f2523;
+      --muted: #5e655f;
+      --line: #d8d0c2;
+      --accent: #0d5b4a;
+      --accent-soft: #dcefe8;
+      --accent-strong: #12392f;
+      --warn-soft: #f6e8d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #ece3d2 0, transparent 34%),
+        linear-gradient(180deg, #f7f3ec 0%, #f1ece3 100%);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 22px 80px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .lang-btn, .download-link {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.75);
+      color: var(--accent-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--accent-strong);
+      color: #fffdf8;
+      border-color: var(--accent-strong);
+    }
+    .download-link:hover {
+      text-decoration: none;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .hero {
+      background: linear-gradient(135deg, #183e35 0%, #0d5b4a 100%);
+      color: #f8f6f1;
+      padding: 34px 30px;
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(18, 35, 30, 0.16);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 860px;
+      font-size: 18px;
+      color: #e5f0ec;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      margin: 18px 0 28px;
+    }
+    .meta-card, .card, .cluster {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(48, 42, 32, 0.05);
+    }
+    .meta-card { padding: 18px; }
+    .meta-card .label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .meta-card .value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .section {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .card { padding: 20px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0 0 14px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .highlight {
+      background: var(--accent-soft);
+      border: 1px solid #b8d9cf;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .warning {
+      background: var(--warn-soft);
+      border: 1px solid #e7c89c;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+    .cluster { padding: 18px; }
+    .section-intro {
+      color: var(--muted);
+      max-width: 880px;
+      margin-bottom: 16px;
+    }
+    .demand-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .demand-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(48, 42, 32, 0.05);
+      padding: 20px;
+    }
+    .demand-card.full {
+      grid-column: 1 / -1;
+    }
+    .demand-card h3 {
+      margin-bottom: 6px;
+    }
+    .estimate {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .mini-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .mini-block strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--accent-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .matrix-table th, .matrix-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .matrix-table th {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+    }
+    .level {
+      display: inline-block;
+      min-width: 64px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      background: #f5f0e7;
+      color: var(--accent-strong);
+    }
+    .level.high {
+      background: var(--accent-soft);
+      border-color: #b8d9cf;
+      color: var(--accent);
+    }
+    .level.medium {
+      background: #f3ead9;
+      border-color: #dfc8a6;
+      color: #7b5d2d;
+    }
+    .level.low {
+      background: #f3efea;
+      border-color: #d6cdc1;
+      color: #766e64;
+    }
+    .overlay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .overlay-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(48, 42, 32, 0.05);
+      padding: 20px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .threads table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .threads th, .threads td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 10px;
+    }
+    .threads th {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .meta, .section, .cluster-grid, .demand-grid, .overlay-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+      .toolbar { justify-content: flex-start; }
+      .demand-card.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <a class="download-link" href="/vibeknow/reddit/vibeknow_reddit_master_tabs.xlsx" download>Download Excel / 下载 Excel</a>
+      <button class="lang-btn active" data-target="en">English</button>
+      <button class="lang-btn" data-target="zh">中文</button>
+    </div>
+
+    <div data-lang="en" class="active">
+      <section class="hero">
+        <h1>Vibeknow Reddit Insight Report</h1>
+        <p>This version reframes the Reddit scrape into a formal bilingual report. The strongest signal is not demand for a generic AI video generator, but demand for a tighter workflow that converts existing content into publishable video with less editing drag, less tool-switching, and more repeatability.</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="hero">
+        <h1>Vibeknow Reddit 洞察报告</h1>
+        <p>这版把 Reddit 扒贴结果整理成更正式的双语汇报页。最强信号并不是用户在找一个泛化的 AI 视频生成器，而是在找一个更紧凑的工作流，把现有内容更快转成可发布的视频，同时减少剪辑负担、工具切换和重复劳动。</p>
+      </section>
+    </div>
+
+    <section class="meta">
+      <div class="meta-card"><div class="label">All Unique Posts</div><div class="value">2,246</div></div>
+      <div class="meta-card"><div class="label">Readable Subset</div><div class="value">160</div></div>
+      <div class="meta-card"><div class="label">Top Subreddit</div><div class="value">NewTubers</div></div>
+      <div class="meta-card"><div class="label">Top Theme</div><div class="value">Workflow and Tool Stack</div></div>
+    </section>
+
+    <div data-lang="en" class="active">
+      <section class="section">
+        <div class="card">
+          <h2>Bottom Line</h2>
+          <p>The strongest Reddit pain is not “make any video with AI.” It is “video creation still takes too long, and the workflow is fragmented even after adding AI tools.”</p>
+          <p>Users repeatedly describe a manual stack: extract ideas, draft script, generate visuals, edit, clean subtitles, format for multiple channels, then distribute. The value opportunity is compressing that chain.</p>
+          <div class="highlight"><strong>Positioning implication:</strong> Vibeknow looks strongest as a content-to-video workflow engine for repurposing and scaling, especially for blog, newsletter, article, explainer, and faceless creator formats.</div>
+        </div>
+        <div class="card">
+          <h2>What Users Actually Want</h2>
+          <ul>
+            <li>Turn existing content into video without starting from a blank page.</li>
+            <li>Reduce editing time on repetitive output.</li>
+            <li>Repurpose one source across YouTube, Shorts, and other channels.</li>
+            <li>Keep enough control to avoid generic AI slop.</li>
+            <li>Avoid juggling too many disconnected tools.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card warning">
+          <h2>Why Current Tools Still Fall Short</h2>
+          <ul>
+            <li>They generate pieces of the workflow, not the full publishing pipeline.</li>
+            <li>They help create a single asset, but not a scalable batch process.</li>
+            <li>They reduce effort, but still leave cleanup and formatting fatigue.</li>
+            <li>They emphasize novelty over repeatable educational or creator output.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Early Product Read</h2>
+          <ul>
+            <li>Best wedge: blog / article / newsletter / thread into YouTube or short-form explainer video.</li>
+            <li>Best buyer: solo creator, small media team, founder-led content team, or education-style operator.</li>
+            <li>Best promise: publish more video from content you already have.</li>
+            <li>Strong adjacent lane: explain-complex-topic content, including crypto and Web3 education.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Demand Clusters</h2>
+        <p class="section-intro">The clusters below are organized by user demand, not by industry labels, because Vibeknow needs decision-useful segmentation rather than topic buckets. The goal is to isolate the jobs users are hiring the product to do, then judge which wedge is sharp enough to matter.</p>
+        <div class="demand-grid">
+          <div class="demand-card">
+            <div class="tag">Content Repurposing / 内容复用转视频</div>
+            <h3>Content Repurposing</h3>
+            <div class="estimate">Estimated volume: ~45 posts</div>
+            <p>Users want to turn articles, newsletters, URLs, blog posts, and threads into publishable video faster than a manual rewrite-and-edit cycle.</p>
+            <div class="mini-block">
+              <strong>What users want</strong>
+              <p>Reuse existing written content instead of starting every video from scratch.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Current workaround</strong>
+              <p>ChatGPT for script extraction, then editing tools, subtitle cleanup, voiceover tools, and manual formatting.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Why it matters for Vibeknow</strong>
+              <p>This is the clearest content-to-video wedge and the strongest defense against being seen as another generic AI video toy.</p>
+            </div>
+          </div>
+
+          <div class="demand-card">
+            <div class="tag">Explainer &amp; Educational Video / 解释型与教育型视频</div>
+            <h3>Explainer &amp; Educational Video</h3>
+            <div class="estimate">Estimated volume: ~28 posts</div>
+            <p>Users are trying to turn dense ideas into something visual, structured, and easier to understand, especially for teaching or explaining complex topics.</p>
+            <div class="mini-block">
+              <strong>What users want</strong>
+              <p>Explain complex ideas clearly without spending days scripting, storyboarding, and polishing visuals.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Current workaround</strong>
+              <p>Manual script simplification, slide-like visuals, editing software, and a lot of iterative cleanup.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Why it matters for Vibeknow</strong>
+              <p>This supports a stronger position around repeatable explainable video, where clarity matters more than flashy generation.</p>
+            </div>
+          </div>
+
+          <div class="demand-card">
+            <div class="tag">Workflow Automation / 内容工作流自动化</div>
+            <h3>Workflow Automation</h3>
+            <div class="estimate">Estimated volume: ~32 posts</div>
+            <p>People do not just want creation help. They want fewer handoffs across ideation, scripting, asset generation, editing, and packaging.</p>
+            <div class="mini-block">
+              <strong>What users want</strong>
+              <p>One workflow that compresses the chain from source content to ready-to-publish video.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Current workaround</strong>
+              <p>n8n, Notion, ChatGPT, CapCut, Premiere, subtitle tools, and spreadsheet-like tracking glued together manually.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Why it matters for Vibeknow</strong>
+              <p>Owning the workflow layer is more strategic than owning a single generation step, and it aligns with recurring creator pain.</p>
+            </div>
+          </div>
+
+          <div class="demand-card">
+            <div class="tag">Editing Time Reduction / 降低剪辑与清理成本</div>
+            <h3>Editing Time Reduction</h3>
+            <div class="estimate">Estimated volume: ~26 posts</div>
+            <p>The repetitive grind still sits in editing, cleanup, trimming, subtitles, and making AI-generated output look usable rather than generic.</p>
+            <div class="mini-block">
+              <strong>What users want</strong>
+              <p>Get to a publishable first draft with much less cleanup work.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Current workaround</strong>
+              <p>Manual editing in CapCut or Premiere, patching AI output, rewriting scripts, and redoing subtitles by hand.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Why it matters for Vibeknow</strong>
+              <p>If Vibeknow can remove cleanup drag, it becomes a productivity engine, not just a generation layer.</p>
+            </div>
+          </div>
+
+          <div class="demand-card full">
+            <div class="tag">Multi-Channel Publishing / 多平台发布适配</div>
+            <h3>Multi-Channel Publishing</h3>
+            <div class="estimate">Estimated volume: ~18 posts</div>
+            <p>Users increasingly think in systems: one source asset, many destinations. They need packaging for YouTube, Shorts, and adjacent social formats without redoing everything.</p>
+            <div class="mini-block">
+              <strong>What users want</strong>
+              <p>Adapt one piece of content across channels while preserving consistency and reducing repetitive formatting work.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Current workaround</strong>
+              <p>Manual re-cutting, platform-specific caption cleanup, separate thumbnails or intros, and ad hoc distribution habits.</p>
+            </div>
+            <div class="mini-block">
+              <strong>Why it matters for Vibeknow</strong>
+              <p>This is where workflow compression turns into GTM leverage: more output from the same knowledge asset, across more surfaces.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Pain × Frequency Matrix</h2>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Demand Cluster</th>
+              <th>Frequency</th>
+              <th>Pain Severity</th>
+              <th>Strategic Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Content Repurposing</td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level high">High</span></td>
+            </tr>
+            <tr>
+              <td>Explainer &amp; Educational Video</td>
+              <td><span class="level medium">Medium</span></td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level high">High</span></td>
+            </tr>
+            <tr>
+              <td>Workflow Automation</td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level high">High</span></td>
+            </tr>
+            <tr>
+              <td>Editing Time Reduction</td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level high">High</span></td>
+              <td><span class="level medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>Multi-Channel Publishing</td>
+              <td><span class="level medium">Medium</span></td>
+              <td><span class="level medium">Medium</span></td>
+              <td><span class="level high">High</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Vertical Overlay</h2>
+        <p class="section-intro">Verticals are a second layer, not the primary clustering logic. This section only keeps vertical conclusions that seem supportable from repeated Reddit patterns in the readable subset. If the signal is thin, it should not be treated as a real wedge yet.</p>
+        <div class="overlay-grid">
+          <div class="overlay-card">
+            <div class="tag">Education / Knowledge Creators</div>
+            <p><strong>Observed from Reddit:</strong> repeated interest in educational videos, explainers, simplification, and faster production for knowledge-heavy content.</p>
+            <p><strong>Strongest demand clusters:</strong> Explainer &amp; Educational Video, Editing Time Reduction, Multi-Channel Publishing.</p>
+            <p><strong>Why it matters:</strong> this looks like a real vertical because the posts repeatedly describe the same job: turn existing knowledge into clearer, repeatable video without spending so much time editing.</p>
+          </div>
+          <div class="overlay-card">
+            <div class="tag">Founder-led / B2B Expert Content</div>
+            <p><strong>Observed from Reddit:</strong> repeated demand around turning blogs, newsletters, threads, and existing written content into video, plus frustration with fragmented workflow and distribution.</p>
+            <p><strong>Strongest demand clusters:</strong> Content Repurposing, Workflow Automation, Multi-Channel Publishing.</p>
+            <p><strong>Why it matters:</strong> this looks like a plausible GTM wedge because the source content already exists and the pain is operational: people want more video output without building a full media workflow by hand.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>Highest-Signal Subreddits</h2>
+          <ul><li>NewTubers: 19</li><li>n8n: 7</li><li>SaaS: 4</li><li>GrowthHacking: 4</li><li>YouTubeCreators: 3</li><li>microsaas: 3</li><li>MarketingAutomation: 3</li><li>SocialMediaMarketing: 3</li></ul>
+        </div>
+        <div class="card">
+          <h2>Representative Threads</h2>
+          <p>The sample below is biased toward subreddits that are closer to creator workflow and product usage rather than obvious promotional noise.</p>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="section">
+        <div class="card">
+          <h2>核心判断</h2>
+          <p>Reddit 上最强的痛点并不是“我想用 AI 生成任意视频”，而是“就算加了 AI，视频制作还是太慢，而且工作流依然很碎”。</p>
+          <p>用户反复描述的是一条手工拼接链路：提炼内容、写脚本、生成素材、剪辑、修字幕、适配不同平台格式，最后再分发。真正的价值机会在于压缩这整条链路。</p>
+          <div class="highlight"><strong>定位含义：</strong>Vibeknow 更适合被定义为一个内容转视频的工作流引擎，服务于内容复用和规模化生产，特别适合 blog、newsletter、article、explainer 和 faceless creator 这类格式。</div>
+        </div>
+        <div class="card">
+          <h2>用户真正想要什么</h2>
+          <ul>
+            <li>把已有内容直接转成视频，而不是从空白开始。</li>
+            <li>压缩重复性视频的剪辑时间。</li>
+            <li>把一份源内容复用到 YouTube、Shorts 和其他平台。</li>
+            <li>保留一定控制感，避免生成“AI 味太重”的内容。</li>
+            <li>不要在太多割裂的工具之间来回切换。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card warning">
+          <h2>现有工具为什么还不够</h2>
+          <ul>
+            <li>它们能生成工作流中的某个环节，但拿不下完整发布链路。</li>
+            <li>能帮你做出一个视频，但不能支撑稳定批量生产。</li>
+            <li>能省一部分力气，但后期清理和格式适配还是累。</li>
+            <li>更强调“新奇效果”，而不是可重复的教育型或创作者型输出。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>早期产品判断</h2>
+          <ul>
+            <li>最好的切入口：blog / article / newsletter / thread 转 YouTube 或短视频解释型内容。</li>
+            <li>最可能的买家：个人创作者、小团队、创始人亲自做内容的团队、教育型内容运营者。</li>
+            <li>最好的承诺：把你已经有的内容，更快变成可发布视频。</li>
+            <li>相邻扩展方向：复杂主题解释内容，包括 crypto 和 Web3 教育。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>需求主类</h2>
+        <p class="section-intro">下面的分类不是按行业标签来分，而是按用户需求来组织，因为 Vibeknow 需要的是能支持产品决策的分层，而不是一堆按话题堆起来的桶。我们真正要判断的是：用户到底想完成什么任务，哪个切口最值得先做。</p>
+        <div class="demand-grid">
+          <div class="demand-card">
+            <div class="tag">Content Repurposing / 内容复用转视频</div>
+            <h3>内容复用转视频</h3>
+            <div class="estimate">估算量级：约 45 条</div>
+            <p>用户想把 article、newsletter、URL、blog post、thread 这类现有内容，更快变成可以发布的视频，而不是再走一遍手工重写加剪辑流程。</p>
+            <div class="mini-block">
+              <strong>用户想要什么</strong>
+              <p>直接复用已有内容，不想每次都从空白开始做视频。</p>
+            </div>
+            <div class="mini-block">
+              <strong>现在怎么解决</strong>
+              <p>先用 ChatGPT 提脚本，再进剪辑工具，修字幕、补配音，最后人工适配格式。</p>
+            </div>
+            <div class="mini-block">
+              <strong>对 Vibeknow 的意义</strong>
+              <p>这是最清晰的 content-to-video 切口，也最能避免被看成另一个泛化 AI 视频玩具。</p>
+            </div>
+          </div>
+
+          <div class="demand-card">
+            <div class="tag">Explainer &amp; Educational Video / 解释型与教育型视频</div>
+            <h3>解释型与教育型视频</h3>
+            <div class="estimate">估算量级：约 28 条</div>
+            <p>用户在解决的是如何把密度高、理解门槛高的话题，变成更清晰、结构化、好理解的视频表达，尤其是在教学和解释场景里。</p>
+            <div class="mini-block">
+              <strong>用户想要什么</strong>
+              <p>更快做出讲清楚复杂内容的视频，而不是花几天打磨脚本和画面。</p>
+            </div>
+            <div class="mini-block">
+              <strong>现在怎么解决</strong>
+              <p>手工简化脚本，配 slide 式画面，再用剪辑工具反复修。</p>
+            </div>
+            <div class="mini-block">
+              <strong>对 Vibeknow 的意义</strong>
+              <p>这条线能支持 “repeatable explainable video” 的更强定位，强调清晰度，而不是炫技生成。</p>
+            </div>
+          </div>
+
+          <div class="demand-card">
+            <div class="tag">Workflow Automation / 内容工作流自动化</div>
+            <h3>内容工作流自动化</h3>
+            <div class="estimate">估算量级：约 32 条</div>
+            <p>用户想要的不是单点生成，而是减少从内容源到成片之间的一连串手工交接和工具切换。</p>
+            <div class="mini-block">
+              <strong>用户想要什么</strong>
+              <p>一条更紧凑的链路，把源内容直接推到可发布视频。</p>
+            </div>
+            <div class="mini-block">
+              <strong>现在怎么解决</strong>
+              <p>n8n、Notion、ChatGPT、CapCut、Premiere、字幕工具和表格人工拼起来。</p>
+            </div>
+            <div class="mini-block">
+              <strong>对 Vibeknow 的意义</strong>
+              <p>拿下 workflow 层，比只做一个生成环节更有战略价值，也更贴近反复出现的真实痛点。</p>
+            </div>
+          </div>
+
+          <div class="demand-card">
+            <div class="tag">Editing Time Reduction / 降低剪辑与清理成本</div>
+            <h3>降低剪辑与清理成本</h3>
+            <div class="estimate">估算量级：约 26 条</div>
+            <p>最耗人的地方仍然是剪辑、清理、裁切、字幕和把 AI 产出修到勉强可发，而不是“生成第一稿”本身。</p>
+            <div class="mini-block">
+              <strong>用户想要什么</strong>
+              <p>更快拿到真正可发布的初稿，而不是还要大量后期清理。</p>
+            </div>
+            <div class="mini-block">
+              <strong>现在怎么解决</strong>
+              <p>在 CapCut 或 Premiere 里继续手修，改脚本、补字幕、修节奏。</p>
+            </div>
+            <div class="mini-block">
+              <strong>对 Vibeknow 的意义</strong>
+              <p>如果 Vibeknow 能显著减少 cleanup drag，它就会更像生产力引擎，而不只是生成层。</p>
+            </div>
+          </div>
+
+          <div class="demand-card full">
+            <div class="tag">Multi-Channel Publishing / 多平台发布适配</div>
+            <h3>多平台发布适配</h3>
+            <div class="estimate">估算量级：约 18 条</div>
+            <p>用户越来越按“系统”思考内容：一个源内容，多个发布目的地。他们需要的是适配 YouTube、Shorts 和其他平台，而不是每个平台都重做一次。</p>
+            <div class="mini-block">
+              <strong>用户想要什么</strong>
+              <p>让一份内容适配多个平台，同时减少反复格式化和重剪的工作。</p>
+            </div>
+            <div class="mini-block">
+              <strong>现在怎么解决</strong>
+              <p>人工重剪、单独修字幕、重新做不同平台的开头或包装，再手动分发。</p>
+            </div>
+            <div class="mini-block">
+              <strong>对 Vibeknow 的意义</strong>
+              <p>这里是 workflow compression 真正转成 GTM 价值的地方：同一份知识资产，输出到更多渠道。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>痛点强度矩阵</h2>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>需求主类</th>
+              <th>出现频率</th>
+              <th>痛点强度</th>
+              <th>对 Vibeknow 的战略价值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>内容复用转视频</td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level high">高</span></td>
+            </tr>
+            <tr>
+              <td>解释型与教育型视频</td>
+              <td><span class="level medium">中</span></td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level high">高</span></td>
+            </tr>
+            <tr>
+              <td>内容工作流自动化</td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level high">高</span></td>
+            </tr>
+            <tr>
+              <td>降低剪辑与清理成本</td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level high">高</span></td>
+              <td><span class="level medium">中</span></td>
+            </tr>
+            <tr>
+              <td>多平台发布适配</td>
+              <td><span class="level medium">中</span></td>
+              <td><span class="level medium">中</span></td>
+              <td><span class="level high">高</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>垂直行业映射</h2>
+        <p class="section-intro">行业是第二层，不应该和需求主类放在同一层。这里仅保留那些在可读精选中有重复信号支撑的垂直判断。如果帖子证据太薄，就不应该被当成真实楔子来写。</p>
+        <div class="overlay-grid">
+          <div class="overlay-card">
+            <div class="tag">Education / Knowledge Creators</div>
+            <p><strong>Reddit 观察：</strong>帖子里反复出现 educational video、explainer、simplify complex ideas 以及更快生产知识型内容的需求。</p>
+            <p><strong>最强需求主类：</strong>解释型与教育型视频、降低剪辑与清理成本、多平台发布适配。</p>
+            <p><strong>为什么有意义：</strong>这是一个相对可信的垂直，因为帖子反复指向同一个任务：把已有知识更快转成更清晰、可重复的视频内容。</p>
+          </div>
+          <div class="overlay-card">
+            <div class="tag">Founder-led / B2B expert content</div>
+            <p><strong>Reddit 观察：</strong>帖子里反复出现把 blog、newsletter、thread、已有 written content 转成视频的需求，以及对工作流碎片化和分发重复劳动的不满。</p>
+            <p><strong>最强需求主类：</strong>内容复用转视频、内容工作流自动化、多平台发布适配。</p>
+            <p><strong>为什么有意义：</strong>这是一个合理的 GTM 楔子，因为原始内容通常已经存在，痛点也很具体：大家想在不手工搭完整媒体流程的前提下，稳定产出更多视频。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>高信号子版块</h2>
+          <ul><li>NewTubers：19</li><li>n8n：7</li><li>SaaS：4</li><li>GrowthHacking：4</li><li>YouTubeCreators：3</li><li>microsaas：3</li><li>MarketingAutomation：3</li><li>SocialMediaMarketing：3</li></ul>
+        </div>
+        <div class="card">
+          <h2>代表性帖子</h2>
+          <p>下面这批帖子优先保留了更接近创作者工作流和实际使用场景的来源，而不是明显的推广噪音。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card threads">
+      <h2>Representative Threads</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Subreddit</th>
+            <th>Thread</th>
+            <th>Cluster</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>automation</td>
+              <td><a href="https://reddit.com/r/automation/comments/1khvnho/my_learnings_from_ai_automation_community_running">My Learnings from AI Automation Community running $100k MRR</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>21</td>
+            </tr>
+            
+            <tr>
+              <td>YouTubeCreators</td>
+              <td><a href="https://reddit.com/r/YouTubeCreators/comments/1kgaawh/faceless_profitable_5_ai_channels_crushing_it_and">Faceless &amp; Profitable: 5 AI Channels Crushing It (And Why They’re Winning)</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>17</td>
+            </tr>
+            
+            <tr>
+              <td>Entrepreneur</td>
+              <td><a href="https://reddit.com/r/Entrepreneur/comments/1k0gh24/how_to_build_and_scale_a_startup_in_2025">How to Build and Scale a Startup in 2025</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>17</td>
+            </tr>
+            
+            <tr>
+              <td>NewTubers</td>
+              <td><a href="https://reddit.com/r/NewTubers/comments/1kgkrx3/secret_file_about_new_features_on_the_wayyy">Secret file about new features on the wayyy</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>17</td>
+            </tr>
+            
+            <tr>
+              <td>microsaas</td>
+              <td><a href="https://reddit.com/r/microsaas/comments/1kj18k9/100_best_ai_micro_saas_business_ideas_that_have">100 best ai micro saas business ideas that have higher chances of success</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>16</td>
+            </tr>
+            
+            <tr>
+              <td>indiehackers</td>
+              <td><a href="https://reddit.com/r/indiehackers/comments/1km8d63/i_built_veodai_an_app_that_generates_professional">I built Veodai, an app that generates professional voice overs for your product demo videos</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>16</td>
+            </tr>
+            
+            <tr>
+              <td>n8n</td>
+              <td><a href="https://reddit.com/r/n8n/comments/1kjkh2u/anyone_got_an_n8n_template_to_automate_creating">Anyone got an n8n template to automate creating short videos (TikTok/Shorts style)?</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>16</td>
+            </tr>
+            
+            <tr>
+              <td>NewTubers</td>
+              <td><a href="https://reddit.com/r/NewTubers/comments/1k3astn/so_you_want_to_be_a_fulltime_youtuber_200k_subs_1">So you want to be a fulltime YouTuber... (200K Subs, 1 year)</a></td>
+              <td>Crypto and Web3</td>
+              <td>15</td>
+            </tr>
+            
+            <tr>
+              <td>SaaS</td>
+              <td><a href="https://reddit.com/r/SaaS/comments/1kasmk7/i_was_sick_of_hitting_paywalls_so_i_built_an_ai">I was sick of hitting paywalls, so I built an AI that turns locked articles and YouTube videos into Spotify audio summaries. 15k+ creators now use it.</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>15</td>
+            </tr>
+            
+            <tr>
+              <td>indiehackers</td>
+              <td><a href="https://reddit.com/r/indiehackers/comments/1kpf9u3/100_best_side_hustles_that_requires_least">100 Best side hustles that requires least investment in 2025</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>14</td>
+            </tr>
+            
+            <tr>
+              <td>MarketingAutomation</td>
+              <td><a href="https://reddit.com/r/MarketingAutomation/comments/1kf5ee1/seo_is_easy_the_exact_process_we_use_to_scale_our">SEO is easy. The EXACT process we use to scale our SEO from 0 to 200k monthly traffic in 2025</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>14</td>
+            </tr>
+            
+            <tr>
+              <td>SaaS</td>
+              <td><a href="https://reddit.com/r/SaaS/comments/1kf6b93/seo_is_easy_the_exact_process_we_use_to_scale_our">SEO is easy. The EXACT process we use to scale our SEO from 0 to 200k monthly traffic in 2025</a></td>
+              <td>Workflow and Tool Stack</td>
+              <td>14</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </section>
+
+    <div class="footer">
+      Generated from the three-round Vibeknow Reddit scrape on April 14, 2026. This is a search-discovered working library and readable subset, not a full platform-index export.
+    </div>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.lang-btn');
+    const sections = document.querySelectorAll('[data-lang]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.target;
+        buttons.forEach((item) => item.classList.toggle('active', item === button));
+        sections.forEach((section) => {
+          section.classList.toggle('active', section.dataset.lang === target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

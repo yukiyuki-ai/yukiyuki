@@ -21,6 +21,7 @@ jobs:
             --exclude='.*' \
             --exclude='upload_staging' \
             --include='*/' \
+            --include='GTM' \
             --include='sharing/0424aimoneychain' \
             --include='*.html' \
             --include='*.css' \
@@ -34,6 +35,8 @@ jobs:
             --include='*.svg' \
             --include='*.ico' \
             --include='*.pdf' \
+            --include='*.xlsx' \
+            --include='*.xls' \
             --include='*.woff' \
             --include='*.woff2' \
             --exclude='*' \
@@ -57,6 +60,16 @@ jobs:
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
+              --name GTM \
+              --file upload_staging/GTM \
+              --content-type text/html \
+              --overwrite \
+              --no-progress
+
+            az storage blob upload \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --container-name \$web \
               --name sharing/0424aimoneychain \
               --file upload_staging/sharing/0424aimoneychain \
               --content-type text/html \
@@ -69,6 +82,26 @@ jobs:
               --container-name \$web \
               --name vibeknow/calculator \
               --file upload_staging/vibeknow/calculator.html \
+              --content-type text/html \
+              --overwrite \
+              --no-progress
+
+            az storage blob upload \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --container-name \$web \
+              --name vibeknow/reddit \
+              --file upload_staging/vibeknow/reddit/index.html \
+              --content-type text/html \
+              --overwrite \
+              --no-progress
+
+            az storage blob upload \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --container-name \$web \
+              --name anytoken/reddit \
+              --file upload_staging/anytoken/reddit/index.html \
               --content-type text/html \
               --overwrite \
               --no-progress

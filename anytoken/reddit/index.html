@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise AI Management - Bilingual Report</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --card: #fffdf8;
+      --ink: #1f2523;
+      --muted: #5e655f;
+      --line: #d8d0c2;
+      --accent: #0d5b4a;
+      --accent-soft: #dcefe8;
+      --accent-strong: #12392f;
+      --warn-soft: #f6e8d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #ece3d2 0, transparent 34%),
+        linear-gradient(180deg, #f7f3ec 0%, #f1ece3 100%);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 22px 80px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .lang-btn, .download-link {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.75);
+      color: var(--accent-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--accent-strong);
+      color: #fffdf8;
+      border-color: var(--accent-strong);
+    }
+    .download-link:hover {
+      text-decoration: none;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .hero {
+      background: linear-gradient(135deg, #183e35 0%, #0d5b4a 100%);
+      color: #f8f6f1;
+      padding: 34px 30px;
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(18, 35, 30, 0.16);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 860px;
+      font-size: 18px;
+      color: #e5f0ec;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      margin: 18px 0 28px;
+    }
+    .meta-card, .card, .cluster {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(48, 42, 32, 0.05);
+    }
+    .meta-card { padding: 18px; }
+    .meta-card .label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .meta-card .value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .section {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .card { padding: 20px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0 0 14px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .highlight {
+      background: var(--accent-soft);
+      border: 1px solid #b8d9cf;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .warning {
+      background: var(--warn-soft);
+      border: 1px solid #e7c89c;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+    .cluster { padding: 18px; }
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .threads table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .threads th, .threads td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 10px;
+    }
+    .threads th {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .meta, .section, .cluster-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+      .toolbar { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <a class="download-link" href="/anytoken/reddit/enterprise_ai_management_reddit_master_tabs.xlsx" download>Master Excel</a>
+      <a class="download-link" href="/anytoken/reddit/reddit_enterprise_ai_management_readable_subset_final.xlsx" download>Readable Subset</a>
+      <a class="download-link" href="/anytoken/reddit/reddit_enterprise_ai_management_curated_high_signal.xlsx" download>High Signal</a>
+      <a class="download-link" href="/anytoken/reddit/enterprise_ai_management_cluster_map.xlsx" download>Cluster Map</a>
+      <button class="lang-btn active" data-target="en">English</button>
+      <button class="lang-btn" data-target="zh">中文</button>
+    </div>
+
+    <div data-lang="en" class="active">
+      <section class="hero">
+        <h1>Enterprise AI Management</h1>
+        <p>This bilingual report turns the Reddit research into a leadership view. The core market signal is no longer “should we adopt AI?” but “how do we control spend, govern use, see what is happening across teams, and prove value without shutting adoption down?”</p>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="hero">
+        <h1>企业 AI 管理</h1>
+        <p>这份双语报告把 Reddit 研究整理成管理层视角。现在最核心的市场问题已经不再是“要不要上 AI”，而是“如何控制预算、治理使用、看清各团队在做什么，并在不压制 adoption 的前提下证明价值”。</p>
+      </section>
+    </div>
+
+    <section class="meta">
+      <div class="meta-card">
+        <div class="label">Raw Rows</div>
+        <div class="value">2,514</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Unique Posts</div>
+        <div class="value">2,090</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Readable Subset</div>
+        <div class="value">148</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Curated Signal</div>
+        <div class="value">20</div>
+      </div>
+    </section>
+
+    <div data-lang="en" class="active">
+      <section class="section">
+        <div class="card">
+          <h2>Bottom Line</h2>
+          <p>Leadership teams no longer need another generic AI pitch. They already assume some degree of adoption is inevitable. What they lack is a management layer.</p>
+          <p>The strongest Reddit signal is that companies are patching together policy, approved tool lists, budget caps, pilots, browser controls, and gateway tooling, but they still do not have one coherent operating system for enterprise AI.</p>
+          <div class="highlight"><strong>Market judgment:</strong> the attractive product opportunity is not just model access or routing. It is the control plane for enterprise AI management: spend attribution, usage visibility, governance, and workflow-level ROI.</div>
+        </div>
+        <div class="card">
+          <h2>What Leaders Care About</h2>
+          <ul>
+            <li>Which teams generate AI spend and whether that spend maps to value.</li>
+            <li>Which tools employees actually use and whether those tools are sanctioned.</li>
+            <li>How to prevent data leakage without creating employee backlash.</li>
+            <li>How to measure AI adoption in a way that survives executive scrutiny.</li>
+            <li>How to manage many providers, copilots, and AI surfaces without rebuilding everything.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card warning">
+          <h2>What They Fear</h2>
+          <ul>
+            <li>AI sprawl across browsers, copilots, internal apps, and shadow tools.</li>
+            <li>Budget shock before ROI maturity.</li>
+            <li>Sensitive data leaking into weakly governed tools.</li>
+            <li>Approving broad rollout before proving which workflows justify investment.</li>
+            <li>Buying multiple partial tools and still not having a management system.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>What Current Tools Still Miss</h2>
+          <ul>
+            <li>Team / workflow-level spend attribution.</li>
+            <li>Cross-surface visibility across browser, SaaS, gateway, and API use.</li>
+            <li>Outcome-level ROI reporting instead of usage analytics only.</li>
+            <li>Governance that preserves usability.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="section">
+        <div class="card">
+          <h2>核心判断</h2>
+          <p>管理层并不缺一份新的 AI 宣传稿。他们大多已经默认公司必须采用 AI。真正缺的是“管理层”。</p>
+          <p>Reddit 最强的信号是：企业正在把政策、白名单、预算上限、试点、浏览器控制和 gateway 工具拼在一起，但依然没有形成一个连贯的企业 AI 操作系统。</p>
+          <div class="highlight"><strong>市场判断：</strong>最值得下注的机会不只是模型接入或路由，而是企业 AI 管理控制平面：预算归因、使用可见性、治理，以及 workflow 级别的 ROI 证明。</div>
+        </div>
+        <div class="card">
+          <h2>领导层真正关心什么</h2>
+          <ul>
+            <li>哪些团队在消耗 AI 预算，这些预算是否真的换来了价值。</li>
+            <li>员工到底在用哪些工具，这些工具是不是被批准的。</li>
+            <li>如何防止数据泄漏，又不把员工逼成反感的监控对象。</li>
+            <li>如何用能经得起管理层审视的方式衡量 AI adoption。</li>
+            <li>如何在不重构所有系统的前提下管理多模型、多 copilot、多 AI surface。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card warning">
+          <h2>他们最担心什么</h2>
+          <ul>
+            <li>AI 在浏览器、copilot、内部工具和 shadow tools 中失控蔓延。</li>
+            <li>ROI 体系还没成熟，账单先爆出来。</li>
+            <li>敏感数据流入治理薄弱的工具。</li>
+            <li>在没搞清楚哪些 workflow 真有价值之前就全面铺开。</li>
+            <li>买了一堆局部工具，最后还是没有管理系统。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>现有工具还缺什么</h2>
+          <ul>
+            <li>团队 / workflow 级别的预算归因。</li>
+            <li>浏览器、SaaS、gateway、API 四层统一可见性。</li>
+            <li>超越 usage analytics 的 outcome 级 ROI 报告。</li>
+            <li>既能治理又不破坏可用性的控制层。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="single card">
+      <div data-lang="en" class="active">
+        <h2>Cluster View</h2>
+      </div>
+      <div data-lang="zh">
+        <h2>主题簇视图</h2>
+      </div>
+      <div class="cluster-grid">
+        <div class="cluster">
+          <div class="tag">Cluster 1</div>
+          <div data-lang="en" class="active">
+            <h3>Spend Shock and Budget Guardrails</h3>
+            <p><strong>Buyer:</strong> CIO, CTO, VP Engineering, FinOps lead</p>
+            <p><strong>Pain:</strong> AI bills appear before spend ownership and ROI attribution are ready.</p>
+            <p><strong>Workaround:</strong> Team budgets, user caps, overflow limits, local-model fallback.</p>
+            <p><strong>Gap:</strong> No real AI spend OS with workflow-level attribution.</p>
+          </div>
+          <div data-lang="zh">
+            <h3>预算冲击与预算护栏</h3>
+            <p><strong>Buyer：</strong>CIO、CTO、VP Engineering、FinOps 负责人</p>
+            <p><strong>Pain：</strong>账单先出现，但预算归属和 ROI 归因体系还没准备好。</p>
+            <p><strong>Workaround：</strong>团队预算、个人上限、超额限制、本地模型兜底。</p>
+            <p><strong>Gap：</strong>缺少真正能做到 workflow 级归因的 AI Spend OS。</p>
+          </div>
+        </div>
+        <div class="cluster">
+          <div class="tag">Cluster 2</div>
+          <div data-lang="en" class="active">
+            <h3>Adoption KPI Confusion</h3>
+            <p><strong>Buyer:</strong> CIO, COO, transformation office</p>
+            <p><strong>Pain:</strong> One adoption number hides the difference between access, usage, and impact.</p>
+            <p><strong>Workaround:</strong> Seat utilization, heat maps, local before/after metrics.</p>
+            <p><strong>Gap:</strong> No simple and credible enterprise-wide value metric.</p>
+          </div>
+          <div data-lang="zh">
+            <h3>Adoption KPI 混乱</h3>
+            <p><strong>Buyer：</strong>CIO、COO、转型团队</p>
+            <p><strong>Pain：</strong>一个 adoption 数字掩盖了 access、usage、impact 三者的差异。</p>
+            <p><strong>Workaround：</strong>seat 利用率、heat map、本地 before/after 指标。</p>
+            <p><strong>Gap：</strong>缺少简单且可信的企业级 AI 价值指标。</p>
+          </div>
+        </div>
+        <div class="cluster">
+          <div class="tag">Cluster 3</div>
+          <div data-lang="en" class="active">
+            <h3>Policy Exists, Enforcement Does Not</h3>
+            <p><strong>Buyer:</strong> CIO, CISO, IT leadership</p>
+            <p><strong>Pain:</strong> Policy documents exist, but enforcement and visibility lag behind.</p>
+            <p><strong>Workaround:</strong> AUPs, approved lists, steering committees, human review.</p>
+            <p><strong>Gap:</strong> Policy is disconnected from identity-aware usage enforcement.</p>
+          </div>
+          <div data-lang="zh">
+            <h3>有政策，但没有真正执行</h3>
+            <p><strong>Buyer：</strong>CIO、CISO、IT 管理层</p>
+            <p><strong>Pain：</strong>政策文件已经有了，但执行和可见性远远跟不上。</p>
+            <p><strong>Workaround：</strong>AUP、白名单、治理委员会、人工审核。</p>
+            <p><strong>Gap：</strong>政策没有和真实身份、真实使用行为打通。</p>
+          </div>
+        </div>
+        <div class="cluster">
+          <div class="tag">Cluster 4</div>
+          <div data-lang="en" class="active">
+            <h3>Shadow AI and Embedded-AI Blind Spots</h3>
+            <p><strong>Buyer:</strong> CISO, CIO, security ops</p>
+            <p><strong>Pain:</strong> AI inside sanctioned SaaS and browsers breaks old control models.</p>
+            <p><strong>Workaround:</strong> Managed browsers, extension controls, browser DLP, app discovery.</p>
+            <p><strong>Gap:</strong> No unified cross-surface AI visibility layer.</p>
+          </div>
+          <div data-lang="zh">
+            <h3>Shadow AI 与嵌入式 AI 盲区</h3>
+            <p><strong>Buyer：</strong>CISO、CIO、安全运营</p>
+            <p><strong>Pain：</strong>AI 已经嵌入批准 SaaS 和浏览器，旧的控制模型失效了。</p>
+            <p><strong>Workaround：</strong>托管浏览器、插件控制、浏览器 DLP、应用发现。</p>
+            <p><strong>Gap：</strong>没有统一的跨 surface AI 可见性层。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="single card threads">
+      <div data-lang="en" class="active">
+        <h2>Representative Threads</h2>
+      </div>
+      <div data-lang="zh">
+        <h2>代表性帖子</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Subreddit</th>
+            <th>Thread</th>
+            <th>
+              <span data-lang="en" class="active">Why It Matters</span>
+              <span data-lang="zh">为什么重要</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>r/EngineeringManagers</td>
+            <td><a href="https://www.reddit.com/r/EngineeringManagers/comments/1sf2jdt/ai_coding_governance_just_got_real_our_token_bill/" target="_blank" rel="noopener noreferrer">AI coding governance just got real, our token bill hit six figures and now the CFO cares</a></td>
+            <td>
+              <span data-lang="en" class="active">Best thread on real engineering AI spend, governance pressure, and incomplete ROI attribution.</span>
+              <span data-lang="zh">最能体现真实工程团队 AI 成本、治理压力和 ROI 归因不成熟的一条帖子。</span>
+            </td>
+          </tr>
+          <tr>
+            <td>r/CIO</td>
+            <td><a href="https://www.reddit.com/r/CIO/comments/1rxtfcy/our_cio_just_asked_for_our_ai_adoption_number_and/" target="_blank" rel="noopener noreferrer">Our CIO just asked for our "AI adoption number," and I don't think a single metric exists</a></td>
+            <td>
+              <span data-lang="en" class="active">Best discussion on why adoption metrics are broken when they ignore impact.</span>
+              <span data-lang="zh">最能说明 adoption 指标为什么失真的讨论之一，核心问题是只看 usage 不看 impact。</span>
+            </td>
+          </tr>
+          <tr>
+            <td>r/sysadmin</td>
+            <td><a href="https://www.reddit.com/r/sysadmin/comments/1pn1y3v/how_to_detect_stop_shadow_ai_tools_in_the_company/" target="_blank" rel="noopener noreferrer">How to Detect &amp; Stop Shadow AI Tools in the Company?</a></td>
+            <td>
+              <span data-lang="en" class="active">Best thread on why old network-only controls fail for shadow AI.</span>
+              <span data-lang="zh">最能说明为什么仅靠网络层封禁已经挡不住 shadow AI。</span>
+            </td>
+          </tr>
+          <tr>
+            <td>r/AskNetsec</td>
+            <td><a href="https://www.reddit.com/r/AskNetsec/comments/1rrj2oq/we_blocked_chatgpt_at_the_network_level_but/" target="_blank" rel="noopener noreferrer">We blocked ChatGPT at the network level, but AI use inside approved SaaS is exploding</a></td>
+            <td>
+              <span data-lang="en" class="active">Shows that embedded AI inside sanctioned SaaS has become the real blind spot.</span>
+              <span data-lang="zh">直接说明真正的盲区已经从 chatgpt.com 转移到被批准 SaaS 内置的 AI 功能。</span>
+            </td>
+          </tr>
+          <tr>
+            <td>r/LLMDevs</td>
+            <td><a href="https://www.reddit.com/r/LLMDevs/comments/1l1n95h/llm_proxy_in_production_litellm_portkey_helicone/" target="_blank" rel="noopener noreferrer">LLM Proxy in Production - LiteLLM, Portkey, Helicone, OpenRouter, or Roll Your Own?</a></td>
+            <td>
+              <span data-lang="en" class="active">Best comparison thread on routing, abstraction, observability, and enterprise infra requirements.</span>
+              <span data-lang="zh">最好的一条 gateway / routing / observability / enterprise infra 比较贴。</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div data-lang="en" class="active">
+      <section class="section">
+        <div class="card">
+          <h2>Strategic Take</h2>
+          <p>The strongest market signal appears where real spend, multi-team usage, compliance sensitivity, and executive pressure are all present at once.</p>
+          <p>That combination points to a category opportunity around enterprise AI management infrastructure.</p>
+        </div>
+        <div class="card">
+          <h2>Where A Product Could Win</h2>
+          <ul>
+            <li>Spend attribution by team, employee, workflow, and use case</li>
+            <li>Cross-surface AI visibility across browser, SaaS, gateway, and API use</li>
+            <li>Governance controls tied to identity and real usage</li>
+            <li>Workflow-level ROI reporting that turns local wins into executive confidence</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="section">
+        <div class="card">
+          <h2>战略判断</h2>
+          <p>最强的市场信号出现在这四个条件同时成立的时候：有真实预算支出、多团队在用、存在合规/隐私敏感性、并且管理层开始追问价值。</p>
+          <p>这几个条件叠在一起，才真正指向“企业 AI 管理基础设施”这个机会。</p>
+        </div>
+        <div class="card">
+          <h2>产品可能赢的地方</h2>
+          <ul>
+            <li>按团队、员工、workflow、use case 做预算归因</li>
+            <li>打通浏览器、SaaS、gateway、API 的统一可见性</li>
+            <li>把治理控制和身份、真实使用行为绑定</li>
+            <li>把局部 workflow 的成果转成管理层可接受的 ROI 报告</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer">
+      <span data-lang="en" class="active">Supporting files: combined Excel workbook, curated thread set, readable subset, cluster map, and executive memos are all in the same folder.</span>
+      <span data-lang="zh">配套文件：综合 Excel、多层帖子表、cluster map 和高层 memo 都在同一目录里。</span>
+    </p>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.lang-btn');
+    const blocks = document.querySelectorAll('[data-lang]');
+    function setLang(lang) {
+      blocks.forEach((node) => {
+        node.classList.toggle('active', node.getAttribute('data-lang') === lang);
+      });
+      buttons.forEach((button) => {
+        button.classList.toggle('active', button.dataset.target === lang);
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
+    }
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => setLang(button.dataset.target));
+    });
+    setLang('en');
+  </script>
+</body>
+</html>

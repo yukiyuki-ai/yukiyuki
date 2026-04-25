@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTM Launch Room | yukiyuki.ai</title>
+  <meta name="description" content="A reusable GTM consulting project room template for client launches.">
+  <meta name="theme-color" content="#F5F2EA">
+  <style>
+    :root {
+      --paper: #f5f2ea;
+      --paper-strong: #fffdf7;
+      --ink: #1c2724;
+      --ink-soft: #50615b;
+      --ink-faint: #7a8781;
+      --line: rgba(28, 39, 36, 0.14);
+      --line-strong: rgba(28, 39, 36, 0.24);
+      --clay: #c86f4a;
+      --clay-soft: #f0d8cb;
+      --leaf: #1f8a70;
+      --leaf-soft: #d8ebe5;
+      --steel: #386179;
+      --steel-soft: #dbe8ee;
+      --gold: #b98b28;
+      --gold-soft: #f0e2bc;
+      --slate: #273633;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(55, 50, 37, 0.08);
+      --content: 1240px;
+      --radius: 8px;
+      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(28, 39, 36, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(28, 39, 36, 0.035) 1px, transparent 1px),
+        linear-gradient(180deg, #f7f3ea 0%, #f1eee6 48%, #f7f5ef 100%);
+      background-size: 48px 48px, 48px 48px, auto;
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    select {
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--content));
+      margin: 0 auto;
+      padding: 18px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 50px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--slate);
+      color: var(--paper-strong);
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .nav a {
+      padding: 7px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      outline: none;
+      color: var(--ink);
+      border-color: var(--clay);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.9fr);
+      gap: clamp(24px, 5vw, 70px);
+      align-items: end;
+      min-height: 540px;
+      padding: 58px 0 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--clay);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin-top: 22px;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.62;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--paper-strong);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(55, 50, 37, 0.06);
+    }
+
+    .button.primary {
+      border-color: var(--slate);
+      background: var(--slate);
+      color: var(--paper-strong);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .status-board {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .board-title {
+      display: grid;
+      gap: 5px;
+    }
+
+    .board-title strong {
+      font-size: 15px;
+    }
+
+    .board-title span {
+      color: var(--ink-faint);
+      font-size: 12px;
+    }
+
+    .health {
+      align-self: start;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--leaf-soft);
+      color: var(--leaf);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 104px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper-strong);
+    }
+
+    .metric span {
+      color: var(--ink-faint);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .metric small {
+      display: block;
+      margin-top: 9px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .progress-rail {
+      height: 10px;
+      margin-top: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(39, 54, 51, 0.1);
+    }
+
+    .progress-fill {
+      display: block;
+      width: var(--value, 0%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--clay), var(--leaf));
+    }
+
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--clay);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 430px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .field {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.78);
+    }
+
+    .field span {
+      color: var(--ink-faint);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    select,
+    input {
+      min-width: 124px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    input {
+      width: min(50vw, 270px);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.7);
+    }
+
+    .stat span {
+      color: var(--ink-faint);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 28px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .module {
+      min-height: 240px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.72);
+      overflow: hidden;
+    }
+
+    .module h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .module h3 span {
+      color: var(--ink-faint);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .task {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper-strong);
+    }
+
+    .task-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-name {
+      font-size: 14px;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(39, 54, 51, 0.08);
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.high {
+      background: var(--clay-soft);
+      color: #9b3f24;
+    }
+
+    .pill.medium {
+      background: var(--gold-soft);
+      color: #7a5715;
+    }
+
+    .pill.done {
+      background: var(--leaf-soft);
+      color: var(--leaf);
+    }
+
+    .pill.progress {
+      background: var(--steel-soft);
+      color: var(--steel);
+    }
+
+    .empty {
+      padding: 14px;
+      color: var(--ink-faint);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.74);
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #eee8dc;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td a {
+      color: var(--steel);
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.72);
+      overflow: hidden;
+    }
+
+    .phase {
+      min-height: 250px;
+      padding: 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .phase:last-child {
+      border-right: 0;
+    }
+
+    .phase-index {
+      color: var(--clay);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .phase h3 {
+      margin-top: 18px;
+      font-size: 20px;
+    }
+
+    .phase p {
+      margin-top: 12px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .phase ul {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .phase li {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phase li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: var(--leaf);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .brief,
+    .rhythm {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.76);
+    }
+
+    .brief h3,
+    .rhythm h3 {
+      font-size: 18px;
+    }
+
+    .brief dl {
+      display: grid;
+      gap: 13px;
+      margin: 18px 0 0;
+    }
+
+    .brief div {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    dt {
+      color: var(--ink-faint);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .ritual {
+      min-height: 126px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper-strong);
+    }
+
+    .ritual span {
+      color: var(--clay);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .ritual strong {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .ritual p {
+      margin-top: 8px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .doc-library {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+
+    .doc-card {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      min-height: 310px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, 0.78);
+      box-shadow: 0 12px 30px rgba(55, 50, 37, 0.05);
+    }
+
+    .doc-card h3 {
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .doc-card p {
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .doc-card ul {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .doc-card li {
+      display: flex;
+      gap: 8px;
+    }
+
+    .doc-card li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: var(--clay);
+    }
+
+    .doc-source {
+      align-self: end;
+      color: var(--steel);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-faint);
+      font-size: 13px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: rise 560ms ease forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 42px;
+      }
+
+      .module-grid,
+      .timeline,
+      .doc-library {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .phase:nth-child(2) {
+        border-right: 0;
+      }
+
+      .phase:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(calc(100% - 24px), var(--content));
+        padding-top: 10px;
+      }
+
+      .topbar,
+      .section-head,
+      .control-row,
+      .board-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: 45px;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      .metric-grid,
+      .stats-strip,
+      .module-grid,
+      .timeline,
+      .doc-library,
+      .rhythm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .phase,
+      .phase:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .phase:last-child {
+        border-bottom: 0;
+      }
+
+      .brief div {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      input {
+        width: 100%;
+      }
+
+      .field {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      select,
+      input {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="mark">YK</span>
+        <span>yukiyuki.ai</span>
+      </a>
+      <nav class="nav" aria-label="Page">
+        <a href="#overview">Overview</a>
+        <a href="#modules">Modules</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#docs">Docs</a>
+        <a href="#workspace">Workspace</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="fade-in">
+          <div class="eyebrow">GTM consulting template</div>
+          <h1 id="clientTitle">GTM Launch Room</h1>
+          <p class="hero-copy" id="clientCopy">A reusable operating room for company setup, positioning, launch assets, data, and distribution. Duplicate it for each consulting client, then replace the project list with their live Base data.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#modules">View workstreams</a>
+            <a class="button" href="#workspace">Open project table</a>
+          </div>
+        </div>
+
+        <aside class="status-board fade-in" style="--delay: 110ms" aria-label="Project status">
+          <div class="board-header">
+            <div class="board-title">
+              <strong id="engagementName">Client GTM Sprint</strong>
+              <span id="engagementWindow">Template baseline | 6-week sprint</span>
+            </div>
+            <span class="health" id="healthBadge">Active</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Total tasks</span>
+              <strong id="totalTasks">0</strong>
+              <small id="taskMix">Across all workstreams</small>
+            </div>
+            <div class="metric">
+              <span>In progress</span>
+              <strong id="progressTasks">0</strong>
+              <small>Items that need weekly movement</small>
+            </div>
+            <div class="metric">
+              <span>High priority</span>
+              <strong id="highTasks">0</strong>
+              <small>Decision blockers and setup dependencies</small>
+            </div>
+            <div class="metric">
+              <span>Completion</span>
+              <strong id="completionRate">0%</strong>
+              <div class="progress-rail" aria-hidden="true">
+                <span class="progress-fill" id="completionBar"></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="modules">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Workstreams</div>
+            <h2>From legal setup to repeatable growth motion.</h2>
+          </div>
+          <p class="section-note">The template groups the Base project list into operating modules. Each client version can keep the same skeleton while swapping tasks, docs, owners, and deadlines.</p>
+        </div>
+
+        <div class="stats-strip fade-in">
+          <div class="stat">
+            <span>Company setup</span>
+            <strong data-stat="Company Setup">0</strong>
+          </div>
+          <div class="stat">
+            <span>Strategic</span>
+            <strong data-stat="Strategic">0</strong>
+          </div>
+          <div class="stat">
+            <span>Product</span>
+            <strong data-stat="Product">0</strong>
+          </div>
+          <div class="stat">
+            <span>GTM</span>
+            <strong data-stat="GTM">0</strong>
+          </div>
+        </div>
+
+        <div class="module-grid" id="moduleGrid"></div>
+      </section>
+
+      <section id="roadmap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Roadmap</div>
+            <h2>A consulting cadence clients can actually follow.</h2>
+          </div>
+          <p class="section-note">Use this as the first client-facing version. The work stays concrete: decisions, assets, accounts, measurement, and launch loops.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="phase">
+            <span class="phase-index">01 / Foundation</span>
+            <h3>Entity, stack, access</h3>
+            <p>Make the company operable before marketing complexity arrives.</p>
+            <ul>
+              <li>Company registration and banking path</li>
+              <li>Domain, workspace, policy, account access</li>
+              <li>Payment and legal readiness checklist</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="phase-index">02 / Positioning</span>
+            <h3>ICP and offer shape</h3>
+            <p>Translate product ambition into a sharp market promise.</p>
+            <ul>
+              <li>ICP definition and wedge selection</li>
+              <li>Competitive landscape and pricing logic</li>
+              <li>Demo narrative and landing page structure</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="phase-index">03 / Assets</span>
+            <h3>Proof and conversion</h3>
+            <p>Build the materials that make sales conversations faster.</p>
+            <ul>
+              <li>Demo page, pricing page, onboarding flow</li>
+              <li>Demo video and social account setup</li>
+              <li>Founder content and channel calendar</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="phase-index">04 / Loop</span>
+            <h3>Measurement and iteration</h3>
+            <p>Turn launch activity into a weekly operating rhythm.</p>
+            <ul>
+              <li>Analytics baseline and funnel events</li>
+              <li>Weekly experiment review</li>
+              <li>Next sprint priorities and owner map</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="workspace">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Workspace</div>
+            <h2>Client project table.</h2>
+          </div>
+          <p class="section-note">This seeded table mirrors the current GTM Base fields: project, priority, status, tag, owner, date, progress, and source doc.</p>
+        </div>
+
+        <div class="notes-grid">
+          <aside class="brief">
+            <h3>Engagement brief</h3>
+            <dl>
+              <div>
+                <dt>Client</dt>
+                <dd id="briefClient">Template Client</dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd id="briefOutcome">Launch-ready GTM system with setup, positioning, assets, and measurement in one room.</dd>
+              </div>
+              <div>
+                <dt>Source</dt>
+                <dd><a id="baseLink" href="https://qjp85zmzqzc1.jp.larksuite.com/base/Ubv1bJOBRaRo04sOyYtjpFDTpJh" target="_blank" rel="noreferrer">Lark Base: GTM / Projects</a></dd>
+              </div>
+            </dl>
+          </aside>
+
+          <div class="rhythm">
+            <h3>Operating rhythm</h3>
+            <div class="rhythm-grid">
+              <article class="ritual">
+                <span>MON</span>
+                <strong>Priority sync</strong>
+                <p>Pick the handful of setup, product, and channel tasks that matter this week.</p>
+              </article>
+              <article class="ritual">
+                <span>WED</span>
+                <strong>Asset review</strong>
+                <p>Review docs, demos, pages, and content drafts while momentum is still warm.</p>
+              </article>
+              <article class="ritual">
+                <span>FRI</span>
+                <strong>Launch log</strong>
+                <p>Close shipped work, update blockers, and choose the next measurable experiment.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="filters">
+            <label class="field">
+              <span>Status</span>
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="All">All</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Tag</span>
+              <select id="tagFilter" aria-label="Filter by tag">
+                <option value="All">All</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Search</span>
+              <input id="searchInput" type="search" placeholder="Project name">
+            </label>
+          </div>
+          <button class="button" type="button" id="resetButton">Reset view</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Tag</th>
+                <th>Owner</th>
+                <th>Start</th>
+                <th>Due</th>
+                <th>Progress</th>
+                <th>Content</th>
+                <th>Doc</th>
+              </tr>
+            </thead>
+            <tbody id="projectRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="docs">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Document layer</div>
+            <h2>Project docs become the client-facing knowledge base.</h2>
+          </div>
+          <p class="section-note">These cards are generated from the `Doc Link` field when the underlying Lark document is readable. Status and tag remain visible so the docs stay tied to execution.</p>
+        </div>
+        <div class="doc-library" id="docLibrary"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>GTM template for reusable consulting rooms.</span>
+      <span>yukiyuki.ai/GTM</span>
+    </footer>
+  </div>
+
+  <script>
+    const template = {
+      clientName: "Template Client",
+      title: "GTM Launch Room",
+      copy: "A reusable operating room for company setup, positioning, launch assets, data, and distribution. Duplicate it for each consulting client, then replace the project list with their live Base data.",
+      engagementName: "Client GTM Sprint",
+      engagementWindow: "Template baseline | 6-week sprint",
+      health: "Active",
+      outcome: "Launch-ready GTM system with setup, positioning, assets, and measurement in one room.",
+      baseUrl: "https://qjp85zmzqzc1.jp.larksuite.com/base/Ubv1bJOBRaRo04sOyYtjpFDTpJh"
+    };
+
+    const projects = [
+      { name: "美国公司注册", priority: "High", status: "In progress", tag: "Company Setup", owner: "", start: "2026-03-23", due: "2026-03-26", progress: 0, doc: "https://qjp85zmzqzc1.jp.larksuite.com/docx/NEhmdCWdCoj3SLxk51hjXppLpFH" },
+      { name: "银行注册-MERCURY", priority: "", status: "Not started", tag: "Company Setup", owner: "", start: "2026-03-22", due: "", progress: 0, doc: "" },
+      { name: "社交媒体账号的注册和搭建", priority: "", status: "In progress", tag: "GTM", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "产品定位", priority: "High", status: "In progress", tag: "Strategic", owner: "", start: "", due: "2026-03-17", progress: 0, doc: "" },
+      { name: "域名/服务器", priority: "", status: "Not started", tag: "Dev", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Privacy Policy", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "公司架构设计对比", priority: "", status: "Not started", tag: "Strategic", owner: "", start: "", due: "", progress: 0, doc: "https://www.feishu.cn/wiki/Uz3rwiUKiiIZNhkn8nLcZnF3nDe" },
+      { name: "Stripe账号", priority: "High", status: "In progress", tag: "Company Setup", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "数据分析", priority: "", status: "Not started", tag: "Data & Analytics", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "短信服务商/邮箱登陆", priority: "", status: "Not started", tag: "Dev", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Pricing定价策略", priority: "", status: "Not started", tag: "Strategic", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "竞品调研", priority: "High", status: "In progress", tag: "Strategic", owner: "yuki", start: "", due: "2026-03-14", progress: 0, doc: "https://qjp85zmzqzc1.jp.larksuite.com/docx/Zyz5dwd0zogu4SxvBN2jugAgprd" },
+      { name: "股权架构", priority: "", status: "Not started", tag: "Company Setup", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Demo页面", priority: "", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Pricing页面", priority: "", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Onboarding", priority: "", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Demo视频", priority: "", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "ICP定义", priority: "", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "内容计划", priority: "", status: "Not started", tag: "GTM", owner: "", start: "", due: "", progress: 0, doc: "" },
+      { name: "Avatar 使用授权", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "" }
+    ];
+
+    const projectDocs = {
+      "美国公司注册": {
+        availability: "Fetched",
+        summary: "公司设立路径建议偏向 Delaware LLC + Stripe Atlas，再接 Mercury 银行开户。文档同时记录了优惠、注册地址、银行开户和 ITIN 税号这些会影响落地节奏的细节。",
+        bullets: [
+          "Stripe Atlas 注册费用约 500 美元，可尝试 Microsoft for Startups 优惠路径。",
+          "注册地址可以使用中国、香港或美国地址，美国地址可用 iPostal1、PostScan Mail 等服务。",
+          "Mercury 银行开户与 Stripe Atlas 路径衔接更顺，非美国人还需要考虑 ITIN 税号申请。"
+        ]
+      },
+      "竞品调研": {
+        availability: "Fetched",
+        summary: "这份文档是 GTM 策略研究的核心资料，覆盖 Notion、Manus、Genspark、Pi.ai、Flowith 等产品的 PMF、流量结构、增长飞轮、创始人叙事和可复制机制。",
+        bullets: [
+          "Notion 的 GTM 核心被总结为模板化内容驱动的 PLG，增长单位更像可复制的工作系统内容。",
+          "Manus 和 Genspark 分别代表 agent 时刻与 agent 平台化，两者的 PMF 与流量结构明显不同。",
+          "Tapon 的潜在机会被放在资源控制权、责任感知、安全层、养成式角色和沙盒轻应用市场之间分析。"
+        ]
+      },
+      "公司架构设计对比": {
+        availability: "No access",
+        summary: "这个项目有 wiki 文档链接，但当前飞书用户没有该节点的读取权限，所以模板保留链接与项目状态，不在页面里编写未读取到的正文。",
+        bullets: [
+          "需要给当前飞书用户开放该 wiki 节点读权限。",
+          "授权后可以重新抓取正文，并自动填充公司架构对比摘要。",
+          "在客户版本里，这类文档适合作为决策备忘录而不只是附件。"
+        ]
+      }
+    };
+
+    const moduleOrder = ["Company Setup", "Strategic", "Product", "GTM"];
+    const statusFilter = document.querySelector("#statusFilter");
+    const tagFilter = document.querySelector("#tagFilter");
+    const searchInput = document.querySelector("#searchInput");
+    const projectRows = document.querySelector("#projectRows");
+    const moduleGrid = document.querySelector("#moduleGrid");
+    const docLibrary = document.querySelector("#docLibrary");
+
+    function uniqueValues(key) {
+      return [...new Set(projects.map((project) => project[key]).filter(Boolean))].sort();
+    }
+
+    function makePill(value, variant = "") {
+      if (!value) return '<span class="pill">Open</span>';
+      return `<span class="pill ${variant}">${value}</span>`;
+    }
+
+    function statusClass(status) {
+      if (status === "Done") return "done";
+      if (status === "In progress") return "progress";
+      return "";
+    }
+
+    function priorityClass(priority) {
+      if (priority === "High") return "high";
+      if (priority === "Medium") return "medium";
+      return "";
+    }
+
+    function formatDate(value) {
+      if (!value) return "-";
+      return value.replaceAll("-", "/");
+    }
+
+    function docFor(project) {
+      return projectDocs[project.name];
+    }
+
+    function renderOptions() {
+      uniqueValues("status").forEach((status) => {
+        statusFilter.insertAdjacentHTML("beforeend", `<option value="${status}">${status}</option>`);
+      });
+      uniqueValues("tag").forEach((tag) => {
+        tagFilter.insertAdjacentHTML("beforeend", `<option value="${tag}">${tag}</option>`);
+      });
+    }
+
+    function filteredProjects() {
+      const status = statusFilter.value;
+      const tag = tagFilter.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      return projects.filter((project) => {
+        const statusMatch = status === "All" || project.status === status;
+        const tagMatch = tag === "All" || project.tag === tag;
+        const queryMatch = !query || project.name.toLowerCase().includes(query);
+        return statusMatch && tagMatch && queryMatch;
+      });
+    }
+
+    function renderTable() {
+      const rows = filteredProjects();
+
+      if (!rows.length) {
+        projectRows.innerHTML = '<tr><td colspan="10">No projects match the current view.</td></tr>';
+        return;
+      }
+
+      projectRows.innerHTML = rows.map((project) => `
+        <tr>
+          <td><strong>${project.name}</strong></td>
+          <td>${makePill(project.status, statusClass(project.status))}</td>
+          <td>${project.priority ? makePill(project.priority, priorityClass(project.priority)) : "-"}</td>
+          <td>${makePill(project.tag)}</td>
+          <td>${project.owner || "-"}</td>
+          <td>${formatDate(project.start)}</td>
+          <td>${formatDate(project.due)}</td>
+          <td>${project.progress}%</td>
+          <td>${docFor(project) ? makePill(docFor(project).availability, docFor(project).availability === "Fetched" ? "done" : "high") : "-"}</td>
+          <td>${project.doc ? `<a href="${project.doc}" target="_blank" rel="noreferrer">Open</a>` : "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderModules() {
+      moduleGrid.innerHTML = moduleOrder.map((tag) => {
+        const tasks = projects.filter((project) => project.tag === tag);
+        const taskHtml = tasks.slice(0, 5).map((project) => `
+          <article class="task">
+            <div class="task-top">
+              <span class="task-name">${project.name}</span>
+              ${project.priority ? makePill(project.priority, priorityClass(project.priority)) : ""}
+            </div>
+            <div class="task-meta">
+              ${makePill(project.status, statusClass(project.status))}
+              ${docFor(project) ? makePill("Doc", "done") : ""}
+              ${project.due ? makePill(formatDate(project.due)) : ""}
+            </div>
+          </article>
+        `).join("");
+
+        return `
+          <div class="module">
+            <h3>${tag}<span>${tasks.length}</span></h3>
+            <div class="task-list">
+              ${taskHtml || '<div class="empty">No seeded tasks yet.</div>'}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDocs() {
+      const docs = projects.filter((project) => project.doc);
+      docLibrary.innerHTML = docs.map((project) => {
+        const doc = docFor(project) || {
+          availability: "Linked",
+          summary: "This project has a linked document. Add a summary after the document is fetched or reviewed.",
+          bullets: ["Keep the source link attached to the project.", "Turn decisions and research notes into reusable client-facing context."]
+        };
+
+        return `
+          <article class="doc-card">
+            <div class="doc-meta">
+              ${makePill(project.tag)}
+              ${makePill(project.status, statusClass(project.status))}
+              ${project.priority ? makePill(project.priority, priorityClass(project.priority)) : ""}
+              ${makePill(doc.availability, doc.availability === "Fetched" ? "done" : "high")}
+            </div>
+            <h3>${project.name}</h3>
+            <p>${doc.summary}</p>
+            <ul>
+              ${doc.bullets.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+            <a class="doc-source" href="${project.doc}" target="_blank" rel="noreferrer">Open source document</a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderMetrics() {
+      const done = projects.filter((project) => project.status === "Done").length;
+      const inProgress = projects.filter((project) => project.status === "In progress").length;
+      const high = projects.filter((project) => project.priority === "High").length;
+      const completion = Math.round((done / projects.length) * 100);
+      const tagged = new Set(projects.map((project) => project.tag)).size;
+
+      document.querySelector("#clientTitle").textContent = template.title;
+      document.querySelector("#clientCopy").textContent = template.copy;
+      document.querySelector("#engagementName").textContent = template.engagementName;
+      document.querySelector("#engagementWindow").textContent = template.engagementWindow;
+      document.querySelector("#healthBadge").textContent = template.health;
+      document.querySelector("#briefClient").textContent = template.clientName;
+      document.querySelector("#briefOutcome").textContent = template.outcome;
+      document.querySelector("#baseLink").href = template.baseUrl;
+
+      document.querySelector("#totalTasks").textContent = projects.length;
+      document.querySelector("#progressTasks").textContent = inProgress;
+      document.querySelector("#highTasks").textContent = high;
+      document.querySelector("#completionRate").textContent = `${completion}%`;
+      document.querySelector("#completionBar").style.setProperty("--value", `${completion}%`);
+      document.querySelector("#taskMix").textContent = `${tagged} workstreams in the seeded Base`;
+
+      document.querySelectorAll("[data-stat]").forEach((node) => {
+        const tag = node.dataset.stat;
+        node.textContent = projects.filter((project) => project.tag === tag).length;
+      });
+    }
+
+    function render() {
+      renderMetrics();
+      renderModules();
+      renderDocs();
+      renderTable();
+    }
+
+    renderOptions();
+    render();
+
+    [statusFilter, tagFilter, searchInput].forEach((control) => {
+      control.addEventListener("input", renderTable);
+    });
+
+    document.querySelector("#resetButton").addEventListener("click", () => {
+      statusFilter.value = "All";
+      tagFilter.value = "All";
+      searchInput.value = "";
+      renderTable();
+    });
+  </script>
+</body>
+</html>
