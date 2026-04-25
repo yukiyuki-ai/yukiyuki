@@ -53,7 +53,8 @@
       }
 
       input,
-      button {
+      button,
+      select {
         font: inherit;
       }
 
@@ -316,6 +317,15 @@
         border-collapse: collapse;
       }
 
+      #teamTable {
+        min-width: 920px;
+      }
+
+      #costItemsTable,
+      #fullyLoadedTable {
+        min-width: 1060px;
+      }
+
       th,
       td {
         padding: 12px 10px;
@@ -335,6 +345,106 @@
 
       tr:last-child td {
         border-bottom: none;
+      }
+
+      .table-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 12px 0;
+      }
+
+      .table-input,
+      .table-select {
+        width: 100%;
+        min-width: 88px;
+        padding: 9px 10px;
+        border: 1px solid rgba(86, 112, 255, 0.12);
+        border-radius: 10px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.98);
+        outline: none;
+      }
+
+      .table-input:focus,
+      .table-select:focus {
+        border-color: var(--stroke-strong);
+        box-shadow: 0 0 0 3px rgba(86, 112, 255, 0.1);
+      }
+
+      .table-input.name-input {
+        min-width: 64px;
+      }
+
+      .table-input.definition-input {
+        min-width: 240px;
+      }
+
+      .mini-button {
+        min-height: 34px;
+        padding: 0 10px;
+        border: 1px solid var(--stroke);
+        border-radius: 10px;
+        color: var(--muted-strong);
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .mini-button.danger {
+        color: #b44343;
+        border-color: rgba(225, 111, 111, 0.22);
+        background: rgba(225, 111, 111, 0.08);
+      }
+
+      .checkbox-line,
+      .allocation-list {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .checkbox-line input,
+      .allocation-list input {
+        width: auto;
+      }
+
+      .allocation-list {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        min-width: 260px;
+      }
+
+      .allocation-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        border: 1px solid rgba(86, 112, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(246, 249, 255, 0.98);
+        color: var(--muted-strong);
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .type-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 56px;
+        padding: 5px 8px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .type-badge.fixed {
+        color: #2f5f88;
+        background: rgba(84, 200, 232, 0.12);
+      }
+
+      .type-badge.variable {
+        color: #8a5a10;
+        background: rgba(239, 178, 59, 0.16);
       }
 
       .inline-inputs {
@@ -541,7 +651,7 @@
             <p class="eyebrow">Vibeknow Calculator</p>
             <h1>经营计算器</h1>
             <p>
-              你可以直接修改团队、社保公积金口径、国内订阅、海外订阅、加油包、Token 成本和其他固定成本，页面会实时给出总收入、总成本、利润、保本缺口和反推所需用户数。
+              你可以直接修改团队成员、社保公积金口径、国内订阅、海外订阅、加油包、Token 成本和其他成本项目，页面会实时给出总收入、总成本、利润、保本缺口、收入目标和实际人天单价。
             </p>
             <div class="hero-actions">
               <button class="button button-primary" id="resetDefaults">恢复默认参数</button>
@@ -610,16 +720,20 @@
                 <table id="teamTable">
                   <thead>
                     <tr>
+                      <th>姓名</th>
                       <th>岗位</th>
-                      <th>人数</th>
                       <th>税前月薪</th>
-                      <th>单人月承担</th>
-                      <th>月成本合计</th>
-                      <th>备注</th>
+                      <th>五险一金/月</th>
+                      <th>直接月成本</th>
+                      <th>可计费人天/月</th>
+                      <th>操作</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
                 </table>
+              </div>
+              <div class="table-actions">
+                <button class="button button-secondary" id="addPerson" type="button">新增人员</button>
               </div>
             </article>
 
@@ -709,99 +823,58 @@
               <div class="panel-head">
                 <div>
                   <h2>额外成本</h2>
-                  <p>除了人力外，把模型调用、云资源、共享后台、投放等一并放进来。</p>
+                  <p>除了人力外，把模型调用、办公室、云资源、共享后台、投放等拆成可增删的成本项目。</p>
                 </div>
               </div>
-              <div class="field-grid">
-                <div class="field">
-                  <label for="tokenCostMonthly">Token 成本 / 月</label>
-                  <input id="tokenCostMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="officeCostMonthly">办公室成本 / 月</label>
-                  <input id="officeCostMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="cloudCostMonthly">云资源成本 / 月</label>
-                  <input id="cloudCostMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="sharedOpsMonthly">共享后台分摊 / 月</label>
-                  <input id="sharedOpsMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="operationsOverheadMonthly">运营成本摊销池 / 月</label>
-                  <input id="operationsOverheadMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="marketingSpendMonthly">市场投放 / 月</label>
-                  <input id="marketingSpendMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="softwareToolsMonthly">软件工具 / SaaS / 月</label>
-                  <input id="softwareToolsMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="travelMonthly">差旅招待 / 月</label>
-                  <input id="travelMonthly" type="number" min="0" step="1" />
-                </div>
-                <div class="field">
-                  <label for="outsourcingMonthly">外包采购 / 月</label>
-                  <input id="outsourcingMonthly" type="number" min="0" step="1" />
-                </div>
+              <div class="table-wrap">
+                <table id="costItemsTable">
+                  <thead>
+                    <tr>
+                      <th>成本项</th>
+                      <th>分类</th>
+                      <th>月金额</th>
+                      <th>计入公司总成本</th>
+                      <th>定义备注</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
               </div>
-              <p class="footer-note">这里填的是每月固定或平均成本。办公室、运营摊销、市场摊销、共享后台和工具成本都会进入“单人完全成本”分摊。</p>
+              <div class="table-actions">
+                <button class="button button-secondary" id="addCostItem" type="button">新增成本项</button>
+              </div>
+              <p class="footer-note">固定成本和可变成本只是经营讨论口径，不限制是否进入实际人天单价。每个成本项可以单独选择是否计入公司总成本，也可以被不同人员勾选分摊。</p>
             </article>
 
             <article class="panel">
               <div class="panel-head">
                 <div>
-                  <h2>单人完全成本</h2>
-                  <p>这里把每个人的直接薪酬成本，加上办公室、运营、市场、共享后台、工具等公共成本分摊，得到更接近经营视角的真实成本。</p>
+                  <h2>实际人天单价</h2>
+                  <p>每个人可单独勾选需要分摊的成本项，系统会按“勾选该项的人数”均摊，再除以个人可计费人天。</p>
                 </div>
-                <span class="chip">按总人数均摊</span>
+                <span class="chip">逐人摊销</span>
               </div>
               <div class="table-wrap">
                 <table id="fullyLoadedTable">
                   <thead>
                     <tr>
+                      <th>姓名</th>
                       <th>岗位</th>
                       <th>单人直接成本</th>
-                      <th>办公室摊销/人</th>
-                      <th>运营摊销/人</th>
-                      <th>市场摊销/人</th>
-                      <th>其他摊销/人</th>
-                      <th>单人完全成本</th>
+                      <th>摊销项目</th>
+                      <th>已选摊销/月</th>
+                      <th>可计费人天/月</th>
+                      <th>实际人天单价</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
                 </table>
               </div>
               <div class="subsection">
-                <h3>建议一起看的其他成本</h3>
+                <h3>成本项定义</h3>
                 <p>下面把每一项的定义写清楚，方便你在经营讨论时统一口径。</p>
-                <div class="formula-list" style="margin-top: 12px">
-                  <div class="formula-item">
-                    <strong>办公室成本</strong>
-                    <code>房租、物业、水电、网络、工位、日常行政办公支出。</code>
-                  </div>
-                  <div class="formula-item">
-                    <strong>运营成本摊销</strong>
-                    <code>运营团队自身的支持与管理成本，或需要均摊到整体业务的人力与协作成本。</code>
-                  </div>
-                  <div class="formula-item">
-                    <strong>市场营销成本摊销</strong>
-                    <code>广告投放、渠道合作、品牌内容、活动和获客相关支出。</code>
-                  </div>
-                  <div class="formula-item">
-                    <strong>共享后台分摊</strong>
-                    <code>HR、财务、法务、行政和管理支持等后台成本。</code>
-                  </div>
-                  <div class="formula-item">
-                    <strong>软件工具 / SaaS</strong>
-                    <code>协作软件、设计工具、开发工具、知识库、CRM 和自动化订阅工具。</code>
-                  </div>
-                </div>
+                <div class="formula-list" id="costDefinitionList" style="margin-top: 12px"></div>
               </div>
             </article>
 
@@ -835,7 +908,11 @@
               <div class="formula-list">
                 <div class="formula-item">
                   <strong>月总成本</strong>
-                  <code>团队月成本 + Token + 云资源 + 共享后台 + 投放 + 差旅 + 外包</code>
+                  <code>团队直接月成本 + 已勾选“计入公司总成本”的成本项目</code>
+                </div>
+                <div class="formula-item">
+                  <strong>实际人天单价</strong>
+                  <code>(单人直接月成本 + 已选摊销成本/月) / 可计费人天/月</code>
                 </div>
                 <div class="formula-item">
                   <strong>月总收入</strong>
@@ -901,51 +978,218 @@
         });
       }
 
-      const defaults = {
-        contribBaseCap: 35811,
-        employerRate: 0.315,
-        workDays: 21.75,
-        usdCny: 7.2,
-        tokenCostMonthly: 0,
-        officeCostMonthly: 0,
-        cloudCostMonthly: 0,
-        sharedOpsMonthly: 0,
-        operationsOverheadMonthly: 0,
-        marketingSpendMonthly: 0,
-        softwareToolsMonthly: 0,
-        travelMonthly: 0,
-        outsourcingMonthly: 0,
-        team: [
-          { name: "工程师", headcount: 6, salary: 50000, note: "北京，税前 5 万" },
-          { name: "产品", headcount: 1, salary: 30000, note: "北京，税前 3 万" },
-          { name: "运营", headcount: 2, salary: 30000, note: "北京，税前 3 万" },
-          { name: "市场", headcount: 1, salary: 30000, note: "北京，税前 3 万" }
-        ],
-        chinaMemberships: [
-          { name: "基础会员", monthlyPrice: 79, yearlyMonthlyPrice: 79 * 0.85, monthlyUsers: 0, yearlyUsers: 0 },
-          { name: "专业会员", monthlyPrice: 279, yearlyMonthlyPrice: 279 * 0.85, monthlyUsers: 0, yearlyUsers: 0 },
-          { name: "大师会员", monthlyPrice: 679, yearlyMonthlyPrice: 679 * 0.85, monthlyUsers: 0, yearlyUsers: 0 }
-        ],
-        chinaBoosters: [
-          { name: "1,000 点", price: 99, credits: 1000, purchases: 0 },
-          { name: "2,100 点", price: 199, credits: 2100, purchases: 0 },
-          { name: "3,200 点", price: 299, credits: 3200, purchases: 0 },
-          { name: "10,750 点", price: 999, credits: 10750, purchases: 0 }
-        ],
-        globalMemberships: [
-          { name: "Plus", monthlyPrice: 29, yearlyMonthlyPrice: 25, monthlyUsers: 0, yearlyUsers: 0 },
-          { name: "Pro", monthlyPrice: 79, yearlyMonthlyPrice: 67, monthlyUsers: 0, yearlyUsers: 0 },
-          { name: "Max", monthlyPrice: 199, yearlyMonthlyPrice: 169, monthlyUsers: 0, yearlyUsers: 0 }
-        ],
-        globalBoosters: [
-          { name: "100 credits", price: 1, credits: 100, purchases: 0 },
-          { name: "500 credits", price: 5, credits: 500, purchases: 0 },
-          { name: "1,000 credits", price: 9, credits: 1000, purchases: 0 },
-          { name: "5,000 credits", price: 40, credits: 5000, purchases: 0 }
-        ]
+      const SCHEMA_VERSION = 2;
+      const DEFAULT_WORK_DAYS = 21.75;
+      const COST_TYPE_LABELS = {
+        fixed: "固定成本",
+        variable: "可变成本"
       };
 
-      const state = structuredClone(defaults);
+      const DEFAULT_COST_ITEMS = [
+        {
+          id: "token",
+          name: "Token 成本",
+          type: "variable",
+          monthlyAmount: 0,
+          definition: "模型调用、视频生成、字幕、语音等按用量产生的 AI 成本。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "office",
+          name: "办公室成本",
+          type: "fixed",
+          monthlyAmount: 0,
+          definition: "房租、物业、水电、网络、工位、日常行政办公支出。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "cloud",
+          name: "云资源",
+          type: "variable",
+          monthlyAmount: 0,
+          definition: "服务器、存储、带宽、数据库、队列、日志等云资源支出。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "shared-ops",
+          name: "共享后台分摊",
+          type: "fixed",
+          monthlyAmount: 0,
+          definition: "HR、财务、法务、行政和管理支持等后台成本。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "operations",
+          name: "运营成本摊销",
+          type: "fixed",
+          monthlyAmount: 0,
+          definition: "运营团队自身的支持与管理成本，或需要均摊到整体业务的人力与协作成本。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "marketing",
+          name: "市场营销成本",
+          type: "variable",
+          monthlyAmount: 0,
+          definition: "广告投放、渠道合作、品牌内容、活动和获客相关支出。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "software",
+          name: "软件工具 / SaaS",
+          type: "fixed",
+          monthlyAmount: 0,
+          definition: "协作软件、设计工具、开发工具、知识库、CRM 和自动化订阅工具。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "travel",
+          name: "差旅招待",
+          type: "variable",
+          monthlyAmount: 0,
+          definition: "差旅、招待、线下拜访、客户沟通等支出。",
+          includeInCompanyTotal: true
+        },
+        {
+          id: "outsourcing",
+          name: "外包采购",
+          type: "variable",
+          monthlyAmount: 0,
+          definition: "外包开发、设计、剪辑、采购服务等支出。",
+          includeInCompanyTotal: true
+        }
+      ];
+
+      const DEFAULT_CHINA_MEMBERSHIPS = [
+        { name: "基础会员", monthlyPrice: 79, yearlyMonthlyPrice: 79 * 0.85, monthlyUsers: 0, yearlyUsers: 0 },
+        { name: "专业会员", monthlyPrice: 279, yearlyMonthlyPrice: 279 * 0.85, monthlyUsers: 0, yearlyUsers: 0 },
+        { name: "大师会员", monthlyPrice: 679, yearlyMonthlyPrice: 679 * 0.85, monthlyUsers: 0, yearlyUsers: 0 }
+      ];
+
+      const DEFAULT_CHINA_BOOSTERS = [
+        { name: "1,000 点", price: 99, credits: 1000, purchases: 0 },
+        { name: "2,100 点", price: 199, credits: 2100, purchases: 0 },
+        { name: "3,200 点", price: 299, credits: 3200, purchases: 0 },
+        { name: "10,750 点", price: 999, credits: 10750, purchases: 0 }
+      ];
+
+      const DEFAULT_GLOBAL_MEMBERSHIPS = [
+        { name: "Plus", monthlyPrice: 29, yearlyMonthlyPrice: 25, monthlyUsers: 0, yearlyUsers: 0 },
+        { name: "Pro", monthlyPrice: 79, yearlyMonthlyPrice: 67, monthlyUsers: 0, yearlyUsers: 0 },
+        { name: "Max", monthlyPrice: 199, yearlyMonthlyPrice: 169, monthlyUsers: 0, yearlyUsers: 0 }
+      ];
+
+      const DEFAULT_GLOBAL_BOOSTERS = [
+        { name: "100 credits", price: 1, credits: 100, purchases: 0 },
+        { name: "500 credits", price: 5, credits: 500, purchases: 0 },
+        { name: "1,000 credits", price: 9, credits: 1000, purchases: 0 },
+        { name: "5,000 credits", price: 40, credits: 5000, purchases: 0 }
+      ];
+
+      const LEGACY_COST_FIELDS = {
+        token: "tokenCostMonthly",
+        office: "officeCostMonthly",
+        cloud: "cloudCostMonthly",
+        "shared-ops": "sharedOpsMonthly",
+        operations: "operationsOverheadMonthly",
+        marketing: "marketingSpendMonthly",
+        software: "softwareToolsMonthly",
+        travel: "travelMonthly",
+        outsourcing: "outsourcingMonthly"
+      };
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function coerceNumber(value, fallback = 0) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : fallback;
+      }
+
+      function coerceBoolean(value, fallback = true) {
+        if (typeof value === "boolean") return value;
+        if (value === "false") return false;
+        if (value === "true") return true;
+        return fallback;
+      }
+
+      function makeId(prefix) {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function normalizeId(value, prefix) {
+        const clean = String(value || "")
+          .trim()
+          .replace(/[^a-zA-Z0-9_-]/g, "-")
+          .replace(/-+/g, "-")
+          .replace(/^-|-$/g, "");
+        return clean || makeId(prefix);
+      }
+
+      function uniqueId(value, usedIds, prefix) {
+        const base = normalizeId(value, prefix);
+        let id = base;
+        let counter = 2;
+        while (usedIds.has(id)) {
+          id = `${base}-${counter}`;
+          counter += 1;
+        }
+        usedIds.add(id);
+        return id;
+      }
+
+      function nameFromIndex(index) {
+        let name = "";
+        let current = index;
+        do {
+          name = String.fromCharCode(65 + (current % 26)) + name;
+          current = Math.floor(current / 26) - 1;
+        } while (current >= 0);
+        return name;
+      }
+
+      function defaultCostItemIds(costItems = DEFAULT_COST_ITEMS) {
+        return costItems.map((item) => item.id);
+      }
+
+      function createDefaultPeople(costItemIds = defaultCostItemIds()) {
+        const roles = [
+          ...Array.from({ length: 6 }, () => ({ role: "工程师", salary: 50000 })),
+          { role: "产品", salary: 30000 },
+          { role: "运营", salary: 30000 },
+          { role: "运营", salary: 30000 },
+          { role: "市场", salary: 30000 }
+        ];
+
+        return roles.map((person, index) => {
+          const name = nameFromIndex(index);
+          return {
+            id: `person-${name.toLowerCase()}`,
+            name,
+            role: person.role,
+            salary: person.salary,
+            billableDays: DEFAULT_WORK_DAYS,
+            selectedCostItemIds: [...costItemIds]
+          };
+        });
+      }
+
+      const defaults = {
+        schemaVersion: SCHEMA_VERSION,
+        contribBaseCap: 35811,
+        employerRate: 0.315,
+        workDays: DEFAULT_WORK_DAYS,
+        usdCny: 7.2,
+        people: createDefaultPeople(),
+        costItems: clone(DEFAULT_COST_ITEMS),
+        chinaMemberships: clone(DEFAULT_CHINA_MEMBERSHIPS),
+        chinaBoosters: clone(DEFAULT_CHINA_BOOSTERS),
+        globalMemberships: clone(DEFAULT_GLOBAL_MEMBERSHIPS),
+        globalBoosters: clone(DEFAULT_GLOBAL_BOOSTERS)
+      };
+
+      const state = clone(defaults);
 
       const money = (value, currency = "CNY") => {
         const options = {
@@ -962,26 +1206,167 @@
           maximumFractionDigits: digits
         }).format(value || 0);
 
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => {
+          const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          };
+          return entities[char];
+        });
+      }
+
+      function replaceState(nextState) {
+        Object.keys(state).forEach((key) => delete state[key]);
+        Object.assign(state, nextState);
+      }
+
+      function normalizeCostItems(inputCostItems, source = {}) {
+        if (Array.isArray(inputCostItems) && inputCostItems.length) {
+          const usedIds = new Set();
+          return inputCostItems.map((item, index) => {
+            const fallback = DEFAULT_COST_ITEMS[index] || DEFAULT_COST_ITEMS[0];
+            return {
+              id: uniqueId(item.id || fallback.id, usedIds, "cost"),
+              name: String(item.name || fallback.name || "成本项"),
+              type: item.type === "variable" ? "variable" : "fixed",
+              monthlyAmount: Math.max(0, coerceNumber(item.monthlyAmount, fallback.monthlyAmount || 0)),
+              definition: String(item.definition || fallback.definition || ""),
+              includeInCompanyTotal: coerceBoolean(item.includeInCompanyTotal, true)
+            };
+          });
+        }
+
+        return DEFAULT_COST_ITEMS.map((item) => {
+          const legacyField = LEGACY_COST_FIELDS[item.id];
+          return {
+            ...clone(item),
+            monthlyAmount: Math.max(0, coerceNumber(source[legacyField], item.monthlyAmount))
+          };
+        });
+      }
+
+      function expandLegacyTeam(team, costItemIds) {
+        if (!Array.isArray(team) || !team.length) return createDefaultPeople(costItemIds);
+
+        const people = [];
+        team.forEach((row) => {
+          const headcount = Math.max(0, Math.floor(coerceNumber(row.headcount, 0)));
+          for (let i = 0; i < headcount; i += 1) {
+            const name = nameFromIndex(people.length);
+            people.push({
+              id: `person-${name.toLowerCase()}`,
+              name,
+              role: String(row.name || row.role || "岗位"),
+              salary: Math.max(0, coerceNumber(row.salary, 0)),
+              billableDays: DEFAULT_WORK_DAYS,
+              selectedCostItemIds: [...costItemIds]
+            });
+          }
+        });
+
+        return people.length ? people : createDefaultPeople(costItemIds);
+      }
+
+      function normalizePeople(inputPeople, costItemIds, source = {}) {
+        if (!Array.isArray(inputPeople) || !inputPeople.length) {
+          return expandLegacyTeam(source.team, costItemIds);
+        }
+
+        const usedIds = new Set();
+        return inputPeople.map((person, index) => {
+          const defaultPerson = createDefaultPeople(costItemIds)[index];
+          const selected = Array.isArray(person.selectedCostItemIds)
+            ? person.selectedCostItemIds.filter((id) => costItemIds.includes(id))
+            : [...costItemIds];
+
+          return {
+            id: uniqueId(person.id || defaultPerson?.id, usedIds, "person"),
+            name: String(person.name || defaultPerson?.name || nameFromIndex(index)),
+            role: String(person.role || defaultPerson?.role || "岗位"),
+            salary: Math.max(0, coerceNumber(person.salary, defaultPerson?.salary || 0)),
+            billableDays: Math.max(0.01, coerceNumber(person.billableDays, source.workDays || DEFAULT_WORK_DAYS)),
+            selectedCostItemIds: selected
+          };
+        });
+      }
+
+      function mergeRows(inputRows, defaultRows) {
+        if (!Array.isArray(inputRows)) return clone(defaultRows);
+        return defaultRows.map((defaultRow, index) => ({
+          ...clone(defaultRow),
+          ...(inputRows[index] || {})
+        }));
+      }
+
+      function normalizeLoadedState(input = {}) {
+        const source = input && typeof input === "object" ? input : {};
+        const costItems = normalizeCostItems(source.costItems, source);
+        const costItemIds = defaultCostItemIds(costItems);
+
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          contribBaseCap: Math.max(0, coerceNumber(source.contribBaseCap, defaults.contribBaseCap)),
+          employerRate: Math.max(0, coerceNumber(source.employerRate, defaults.employerRate)),
+          workDays: Math.max(0.01, coerceNumber(source.workDays, defaults.workDays)),
+          usdCny: Math.max(0, coerceNumber(source.usdCny, defaults.usdCny)),
+          people: normalizePeople(source.people, costItemIds, source),
+          costItems,
+          chinaMemberships: mergeRows(source.chinaMemberships, DEFAULT_CHINA_MEMBERSHIPS),
+          chinaBoosters: mergeRows(source.chinaBoosters, DEFAULT_CHINA_BOOSTERS),
+          globalMemberships: mergeRows(source.globalMemberships, DEFAULT_GLOBAL_MEMBERSHIPS),
+          globalBoosters: mergeRows(source.globalBoosters, DEFAULT_GLOBAL_BOOSTERS)
+        };
+      }
+
+      function directContribution(person) {
+        return Math.min(coerceNumber(person.salary), coerceNumber(state.contribBaseCap)) * coerceNumber(state.employerRate);
+      }
+
+      function directMonthlyCost(person) {
+        return coerceNumber(person.salary) + directContribution(person);
+      }
+
+      function getCostShareCounts() {
+        const counts = new Map(state.costItems.map((item) => [item.id, 0]));
+        state.people.forEach((person) => {
+          (person.selectedCostItemIds || []).forEach((costItemId) => {
+            if (counts.has(costItemId)) counts.set(costItemId, counts.get(costItemId) + 1);
+          });
+        });
+        return counts;
+      }
+
+      function allocatedMonthlyCost(person, shareCounts = getCostShareCounts()) {
+        return state.costItems.reduce((sum, item) => {
+          if (!person.selectedCostItemIds?.includes(item.id)) return sum;
+          const selectedPeople = shareCounts.get(item.id) || 0;
+          return selectedPeople > 0 ? sum + coerceNumber(item.monthlyAmount) / selectedPeople : sum;
+        }, 0);
+      }
+
+      function actualDayRate(person, shareCounts) {
+        const days = Math.max(0.01, coerceNumber(person.billableDays, state.workDays));
+        return (directMonthlyCost(person) + allocatedMonthlyCost(person, shareCounts)) / days;
+      }
+
       function attachScalarInputs() {
-        [
-          "contribBaseCap",
-          "employerRate",
-          "workDays",
-          "usdCny",
-          "tokenCostMonthly",
-          "officeCostMonthly",
-          "cloudCostMonthly",
-          "sharedOpsMonthly",
-          "operationsOverheadMonthly",
-          "marketingSpendMonthly",
-          "softwareToolsMonthly",
-          "travelMonthly",
-          "outsourcingMonthly"
-        ].forEach((key) => {
+        ["contribBaseCap", "employerRate", "workDays", "usdCny"].forEach((key) => {
           const input = document.getElementById(key);
           input.value = state[key];
           input.oninput = () => {
+            const previous = state[key];
             state[key] = Number(input.value || 0);
+            if (key === "workDays") {
+              state.people.forEach((person) => {
+                if (Math.abs(coerceNumber(person.billableDays) - coerceNumber(previous)) < 0.001) {
+                  person.billableDays = state.workDays;
+                }
+              });
+            }
             saveState();
             renderAll();
           };
@@ -1001,9 +1386,38 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const saved = JSON.parse(raw);
-          Object.assign(state, structuredClone(defaults), saved);
+          replaceState(normalizeLoadedState(saved));
+          saveState();
         } catch (error) {
           console.warn("load failed", error);
+        }
+      }
+
+      function getActiveControl() {
+        const element = document.activeElement;
+        if (!element?.dataset?.controlId) return null;
+        const control = { id: element.dataset.controlId };
+        try {
+          control.start = element.selectionStart;
+          control.end = element.selectionEnd;
+        } catch (error) {
+          control.start = null;
+          control.end = null;
+        }
+        return control;
+      }
+
+      function restoreActiveControl(control) {
+        if (!control?.id) return;
+        const element = document.querySelector(`[data-control-id="${control.id}"]`);
+        if (!element) return;
+        element.focus();
+        if (Number.isInteger(control.start) && Number.isInteger(control.end) && typeof element.setSelectionRange === "function") {
+          try {
+            element.setSelectionRange(control.start, control.end);
+          } catch (error) {
+            // Number inputs do not support selection ranges in every browser.
+          }
         }
       }
 
@@ -1011,19 +1425,47 @@
         const tbody = document.querySelector("#teamTable tbody");
         tbody.innerHTML = "";
 
-        state.team.forEach((row, index) => {
-          const contributionPerPerson = Math.min(row.salary, state.contribBaseCap) * state.employerRate;
-          const fullPerPerson = row.salary + contributionPerPerson;
-          const total = fullPerPerson * row.headcount;
+        state.people.forEach((person, index) => {
+          const contribution = directContribution(person);
+          const directCost = directMonthlyCost(person);
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${row.name}</td>
-            <td><input data-type="team-headcount" data-index="${index}" type="number" min="0" step="1" value="${row.headcount}" /></td>
-            <td><input data-type="team-salary" data-index="${index}" type="number" min="0" step="1000" value="${row.salary}" /></td>
-            <td>${money(fullPerPerson)}</td>
-            <td>${money(total)}</td>
-            <td>${row.note}</td>
+            <td><input class="table-input name-input" data-control-id="${person.id}-name" data-type="person-field" data-index="${index}" data-field="name" type="text" value="${escapeHtml(person.name)}" /></td>
+            <td><input class="table-input" data-control-id="${person.id}-role" data-type="person-field" data-index="${index}" data-field="role" type="text" value="${escapeHtml(person.role)}" /></td>
+            <td><input class="table-input" data-control-id="${person.id}-salary" data-type="person-field" data-index="${index}" data-field="salary" type="number" min="0" step="1000" value="${person.salary}" /></td>
+            <td>${money(contribution)}</td>
+            <td>${money(directCost)}</td>
+            <td><input class="table-input" data-control-id="${person.id}-billableDays" data-type="person-field" data-index="${index}" data-field="billableDays" type="number" min="0.01" step="0.25" value="${person.billableDays}" /></td>
+            <td><button class="mini-button danger" data-action="delete-person" data-index="${index}" type="button">删除</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderCostItemsTable() {
+        const tbody = document.querySelector("#costItemsTable tbody");
+        tbody.innerHTML = "";
+
+        state.costItems.forEach((item, index) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><input class="table-input" data-control-id="${item.id}-name" data-type="cost-field" data-index="${index}" data-field="name" type="text" value="${escapeHtml(item.name)}" /></td>
+            <td>
+              <select class="table-select" data-control-id="${item.id}-type" data-type="cost-type" data-index="${index}">
+                <option value="fixed" ${item.type === "fixed" ? "selected" : ""}>固定成本</option>
+                <option value="variable" ${item.type === "variable" ? "selected" : ""}>可变成本</option>
+              </select>
+            </td>
+            <td><input class="table-input" data-control-id="${item.id}-monthlyAmount" data-type="cost-field" data-index="${index}" data-field="monthlyAmount" type="number" min="0" step="1" value="${item.monthlyAmount}" /></td>
+            <td>
+              <label class="checkbox-line">
+                <input data-control-id="${item.id}-include" data-type="cost-include" data-index="${index}" type="checkbox" ${item.includeInCompanyTotal ? "checked" : ""} />
+                计入
+              </label>
+            </td>
+            <td><input class="table-input definition-input" data-control-id="${item.id}-definition" data-type="cost-field" data-index="${index}" data-field="definition" type="text" value="${escapeHtml(item.definition)}" /></td>
+            <td><button class="mini-button danger" data-action="delete-cost-item" data-index="${index}" type="button">删除</button></td>
           `;
           tbody.appendChild(tr);
         });
@@ -1038,42 +1480,69 @@
           const currency = type === "global" ? "USD" : "CNY";
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${row.name}</td>
+            <td>${escapeHtml(row.name)}</td>
             <td>${money(row.monthlyPrice, currency)}</td>
             <td>${money(row.yearlyMonthlyPrice, currency)}</td>
-            <td><input data-type="${type}-monthlyUsers" data-index="${index}" type="number" min="0" step="1" value="${row.monthlyUsers}" /></td>
-            <td><input data-type="${type}-yearlyUsers" data-index="${index}" type="number" min="0" step="1" value="${row.yearlyUsers}" /></td>
+            <td><input class="table-input" data-control-id="${type}-${index}-monthlyUsers" data-type="${type}-monthlyUsers" data-index="${index}" type="number" min="0" step="1" value="${row.monthlyUsers}" /></td>
+            <td><input class="table-input" data-control-id="${type}-${index}-yearlyUsers" data-type="${type}-yearlyUsers" data-index="${index}" type="number" min="0" step="1" value="${row.yearlyUsers}" /></td>
             <td>${money(revenue, currency)}</td>
           `;
           tbody.appendChild(tr);
         });
       }
 
-      function renderFullyLoadedTable(metrics) {
+      function renderFullyLoadedTable() {
         const tbody = document.querySelector("#fullyLoadedTable tbody");
         tbody.innerHTML = "";
-        const officePerPerson = metrics.teamHeadcount ? state.officeCostMonthly / metrics.teamHeadcount : 0;
-        const opsPerPerson = metrics.teamHeadcount ? state.operationsOverheadMonthly / metrics.teamHeadcount : 0;
-        const marketingPerPerson = metrics.teamHeadcount ? state.marketingSpendMonthly / metrics.teamHeadcount : 0;
-        const otherPerPerson = metrics.teamHeadcount
-          ? (state.sharedOpsMonthly + state.softwareToolsMonthly + state.cloudCostMonthly) / metrics.teamHeadcount
-          : 0;
+        const shareCounts = getCostShareCounts();
 
-        state.team.forEach((row) => {
-          const directCost = row.salary + Math.min(row.salary, state.contribBaseCap) * state.employerRate;
-          const loadedCost = directCost + officePerPerson + opsPerPerson + marketingPerPerson + otherPerPerson;
+        state.people.forEach((person) => {
+          const directCost = directMonthlyCost(person);
+          const allocatedCost = allocatedMonthlyCost(person, shareCounts);
+          const dayRate = actualDayRate(person, shareCounts);
+          const costChips = state.costItems
+            .map((item) => {
+              const checked = person.selectedCostItemIds?.includes(item.id);
+              return `
+                <label class="allocation-chip">
+                  <input data-control-id="${person.id}-${item.id}-toggle" data-type="person-cost-toggle" data-person-id="${person.id}" data-cost-id="${item.id}" type="checkbox" ${checked ? "checked" : ""} />
+                  ${escapeHtml(item.name)}
+                </label>
+              `;
+            })
+            .join("");
+
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${row.name}</td>
+            <td>${escapeHtml(person.name)}</td>
+            <td>${escapeHtml(person.role)}</td>
             <td>${money(directCost)}</td>
-            <td>${money(officePerPerson)}</td>
-            <td>${money(opsPerPerson)}</td>
-            <td>${money(marketingPerPerson)}</td>
-            <td>${money(otherPerPerson)}</td>
-            <td>${money(loadedCost)}</td>
+            <td><div class="allocation-list">${costChips || '<span class="mini-note">暂无成本项</span>'}</div></td>
+            <td>${money(allocatedCost)}</td>
+            <td>${decimal(person.billableDays)}</td>
+            <td>${money(dayRate)}</td>
           `;
           tbody.appendChild(tr);
         });
+      }
+
+      function renderCostDefinitions() {
+        const container = document.getElementById("costDefinitionList");
+        if (!state.costItems.length) {
+          container.innerHTML = '<div class="formula-item"><strong>暂无成本项</strong><code>可以在“额外成本”中新增成本项。</code></div>';
+          return;
+        }
+
+        container.innerHTML = state.costItems
+          .map(
+            (item) => `
+              <div class="formula-item">
+                <strong>${escapeHtml(item.name)} <span class="type-badge ${item.type}">${COST_TYPE_LABELS[item.type]}</span></strong>
+                <code>${escapeHtml(item.definition || "暂无定义备注。")}</code>
+              </div>
+            `
+          )
+          .join("");
       }
 
       function renderBoosterTable(selector, collection, type) {
@@ -1085,10 +1554,10 @@
           const currency = type === "globalBooster" ? "USD" : "CNY";
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${row.name}</td>
+            <td>${escapeHtml(row.name)}</td>
             <td>${money(row.price, currency)}</td>
             <td>${decimal(row.credits, 0)}</td>
-            <td><input data-type="${type}-purchases" data-index="${index}" type="number" min="0" step="1" value="${row.purchases}" /></td>
+            <td><input class="table-input" data-control-id="${type}-${index}-purchases" data-type="${type}-purchases" data-index="${index}" type="number" min="0" step="1" value="${row.purchases}" /></td>
             <td>${money(revenue, currency)}</td>
           `;
           tbody.appendChild(tr);
@@ -1096,22 +1565,20 @@
       }
 
       function computeMetrics() {
-        const teamHeadcount = state.team.reduce((sum, row) => sum + row.headcount, 0);
-        const teamMonthlyCost = state.team.reduce((sum, row) => {
-          const contribution = Math.min(row.salary, state.contribBaseCap) * state.employerRate;
-          return sum + (row.salary + contribution) * row.headcount;
-        }, 0);
-
-        const extraMonthlyCost =
-          state.tokenCostMonthly +
-          state.officeCostMonthly +
-          state.cloudCostMonthly +
-          state.sharedOpsMonthly +
-          state.operationsOverheadMonthly +
-          state.marketingSpendMonthly +
-          state.softwareToolsMonthly +
-          state.travelMonthly +
-          state.outsourcingMonthly;
+        const teamHeadcount = state.people.length;
+        const teamMonthlyCost = state.people.reduce((sum, person) => sum + directMonthlyCost(person), 0);
+        const extraMonthlyCost = state.costItems.reduce(
+          (sum, item) => (item.includeInCompanyTotal ? sum + coerceNumber(item.monthlyAmount) : sum),
+          0
+        );
+        const fixedMonthlyCost = state.costItems.reduce(
+          (sum, item) => (item.type === "fixed" && item.includeInCompanyTotal ? sum + coerceNumber(item.monthlyAmount) : sum),
+          0
+        );
+        const variableMonthlyCost = state.costItems.reduce(
+          (sum, item) => (item.type === "variable" && item.includeInCompanyTotal ? sum + coerceNumber(item.monthlyAmount) : sum),
+          0
+        );
 
         const chinaMembershipRevenue = state.chinaMemberships.reduce(
           (sum, row) => sum + row.monthlyPrice * row.monthlyUsers + row.yearlyMonthlyPrice * row.yearlyUsers,
@@ -1140,6 +1607,8 @@
           teamHeadcount,
           teamMonthlyCost,
           extraMonthlyCost,
+          fixedMonthlyCost,
+          variableMonthlyCost,
           chinaMembershipRevenue,
           chinaBoosterRevenue,
           globalMembershipRevenueUsd,
@@ -1165,14 +1634,14 @@
         const cards = [
           { label: "当前国内月收入", value: money(metrics.chinaMembershipRevenue + metrics.chinaBoosterRevenue), kind: "good" },
           { label: "当前海外月收入", value: money(metrics.globalRevenueRmb), kind: "good" },
-          { label: "团队月成本", value: money(metrics.teamMonthlyCost), kind: "warn" },
+          { label: "团队直接月成本", value: money(metrics.teamMonthlyCost), kind: "warn" },
           { label: "额外月成本", value: money(metrics.extraMonthlyCost), kind: "warn" },
+          { label: "固定成本项目", value: money(metrics.fixedMonthlyCost), kind: "warn" },
+          { label: "可变成本项目", value: money(metrics.variableMonthlyCost), kind: "warn" },
           { label: "月收入目标", value: money(metrics.totalMonthlyCost), kind: "warn" },
           { label: "年收入目标", value: money(metrics.totalAnnualCost), kind: "warn" },
           { label: "当前月利润", value: money(metrics.monthlyProfit), kind: metrics.monthlyProfit >= 0 ? "good" : "danger" },
-          { label: "当前年利润", value: money(metrics.annualProfit), kind: metrics.annualProfit >= 0 ? "good" : "danger" },
-          { label: "月收入目标缺口", value: money(Math.max(0, metrics.totalMonthlyCost - metrics.totalMonthlyRevenue)), kind: metrics.monthlyProfit >= 0 ? "good" : "danger" },
-          { label: "收入成本覆盖倍数", value: `${decimal(metrics.coverage)}x`, kind: metrics.coverage >= 1 ? "good" : "danger" }
+          { label: "月收入目标缺口", value: money(Math.max(0, metrics.totalMonthlyCost - metrics.totalMonthlyRevenue)), kind: metrics.monthlyProfit >= 0 ? "good" : "danger" }
         ];
 
         const container = document.getElementById("summaryCards");
@@ -1232,15 +1701,105 @@
           .join("");
       }
 
+      function nextPlaceholderName() {
+        const usedNames = new Set(state.people.map((person) => String(person.name || "").trim().toUpperCase()));
+        let index = 0;
+        while (usedNames.has(nameFromIndex(index))) index += 1;
+        return nameFromIndex(index);
+      }
+
+      function addPerson() {
+        const name = nextPlaceholderName();
+        state.people.push({
+          id: makeId("person"),
+          name,
+          role: "新岗位",
+          salary: 0,
+          billableDays: state.workDays,
+          selectedCostItemIds: defaultCostItemIds(state.costItems)
+        });
+        saveState();
+        renderAll();
+      }
+
+      function deletePerson(index) {
+        state.people.splice(index, 1);
+        saveState();
+        renderAll();
+      }
+
+      function addCostItem() {
+        const item = {
+          id: makeId("cost"),
+          name: "新成本项",
+          type: "fixed",
+          monthlyAmount: 0,
+          definition: "",
+          includeInCompanyTotal: true
+        };
+        state.costItems.push(item);
+        state.people.forEach((person) => {
+          person.selectedCostItemIds = Array.from(new Set([...(person.selectedCostItemIds || []), item.id]));
+        });
+        saveState();
+        renderAll();
+      }
+
+      function deleteCostItem(index) {
+        const [removed] = state.costItems.splice(index, 1);
+        if (removed) {
+          state.people.forEach((person) => {
+            person.selectedCostItemIds = (person.selectedCostItemIds || []).filter((id) => id !== removed.id);
+          });
+        }
+        saveState();
+        renderAll();
+      }
+
+      function updatePersonField(index, field, value) {
+        const person = state.people[index];
+        if (!person) return;
+        if (field === "salary" || field === "billableDays") {
+          person[field] = Math.max(field === "billableDays" ? 0.01 : 0, coerceNumber(value, 0));
+          return;
+        }
+        person[field] = value;
+      }
+
+      function updateCostField(index, field, value) {
+        const item = state.costItems[index];
+        if (!item) return;
+        if (field === "monthlyAmount") {
+          item[field] = Math.max(0, coerceNumber(value, 0));
+          return;
+        }
+        item[field] = value;
+      }
+
       function bindDynamicInputs() {
-        document.querySelectorAll("input[data-type]").forEach((input) => {
-          input.addEventListener("input", () => {
-            const { type, index } = input.dataset;
-            const numeric = Number(input.value || 0);
+        document.querySelectorAll("[data-type]").forEach((element) => {
+          const eventName = element.type === "checkbox" || element.tagName === "SELECT" ? "change" : "input";
+          element.addEventListener(eventName, () => {
+            const activeControl = getActiveControl();
+            const { type, index, field, personId, costId } = element.dataset;
+            const numeric = Number(element.value || 0);
             const i = Number(index);
 
-            if (type === "team-headcount") state.team[i].headcount = numeric;
-            if (type === "team-salary") state.team[i].salary = numeric;
+            if (type === "person-field") updatePersonField(i, field, field === "name" || field === "role" ? element.value : numeric);
+            if (type === "cost-field") updateCostField(i, field, field === "name" || field === "definition" ? element.value : numeric);
+            if (type === "cost-type" && state.costItems[i]) state.costItems[i].type = element.value === "variable" ? "variable" : "fixed";
+            if (type === "cost-include" && state.costItems[i]) state.costItems[i].includeInCompanyTotal = element.checked;
+
+            if (type === "person-cost-toggle") {
+              const person = state.people.find((item) => item.id === personId);
+              if (person) {
+                const selected = new Set(person.selectedCostItemIds || []);
+                if (element.checked) selected.add(costId);
+                else selected.delete(costId);
+                person.selectedCostItemIds = [...selected];
+              }
+            }
+
             if (type === "china-monthlyUsers") state.chinaMemberships[i].monthlyUsers = numeric;
             if (type === "china-yearlyUsers") state.chinaMemberships[i].yearlyUsers = numeric;
             if (type === "global-monthlyUsers") state.globalMemberships[i].monthlyUsers = numeric;
@@ -1249,7 +1808,15 @@
             if (type === "globalBooster-purchases") state.globalBoosters[i].purchases = numeric;
 
             saveState();
-            renderAll();
+            renderAll(activeControl);
+          });
+        });
+
+        document.querySelectorAll("[data-action]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const index = Number(button.dataset.index);
+            if (button.dataset.action === "delete-person") deletePerson(index);
+            if (button.dataset.action === "delete-cost-item") deleteCostItem(index);
           });
         });
       }
@@ -1265,7 +1832,7 @@
       }
 
       function restoreDefaults() {
-        Object.assign(state, structuredClone(defaults));
+        replaceState(clone(defaults));
         attachScalarInputs();
         saveState();
         renderAll();
@@ -1281,7 +1848,7 @@
           try {
             const text = await file.text();
             const parsed = JSON.parse(text);
-            Object.assign(state, structuredClone(defaults), parsed);
+            replaceState(normalizeLoadedState(parsed));
             attachScalarInputs();
             saveState();
             renderAll();
@@ -1292,17 +1859,20 @@
         picker.click();
       }
 
-      function renderAll() {
+      function renderAll(activeControl = null) {
         renderTeamTable();
+        renderCostItemsTable();
         renderMembershipTable("#chinaMembershipTable tbody", state.chinaMemberships, "china");
         renderBoosterTable("#chinaBoosterTable tbody", state.chinaBoosters, "chinaBooster");
         renderMembershipTable("#globalMembershipTable tbody", state.globalMemberships, "global");
         renderBoosterTable("#globalBoosterTable tbody", state.globalBoosters, "globalBooster");
-        bindDynamicInputs();
         const metrics = computeMetrics();
         renderSummary(metrics);
         renderBreakeven(metrics);
-        renderFullyLoadedTable(metrics);
+        renderFullyLoadedTable();
+        renderCostDefinitions();
+        bindDynamicInputs();
+        restoreActiveControl(activeControl);
       }
 
       hydrateState();
@@ -1311,6 +1881,8 @@
       document.getElementById("downloadJson").addEventListener("click", exportState);
       document.getElementById("resetDefaults").addEventListener("click", restoreDefaults);
       document.getElementById("importJson").addEventListener("click", importState);
+      document.getElementById("addPerson").addEventListener("click", addPerson);
+      document.getElementById("addCostItem").addEventListener("click", addCostItem);
       renderAll();
     </script>
   </body>
