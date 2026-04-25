@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AnyToken GTM 看板 | yukiyuki.ai</title>
-  <meta name="description" content="Editable AnyToken GTM kanban board.">
+  <meta name="description" content="Editable AnyToken GTM kanban board for scenario discovery and go-to-market execution.">
   <meta name="theme-color" content="#FFFFFF">
   <style>
     :root {
@@ -561,7 +561,7 @@
         <div>
           <div class="eyebrow">Editable kanban</div>
           <h1>AnyToken GTM 看板</h1>
-          <p class="intro">白底可编辑看板。拖拽卡片改变状态，点击卡片编辑项目、标签、负责人、日期、进度和文档链接。</p>
+          <p class="intro">白底可编辑看板。先用 Scenario 判断切入场景，再用 Strategy 处理抱大腿、合作伙伴和分发策略；拖拽卡片改变状态，点击卡片编辑细节。</p>
         </div>
 
         <aside class="metrics" aria-label="Board metrics">
@@ -608,7 +608,7 @@
           </label>
           <label class="field">
             <span>Search</span>
-            <input id="searchInput" type="search" placeholder="Project / doc / owner">
+            <input id="searchInput" type="search" placeholder="Scenario / strategy / owner">
           </label>
         </div>
         <span class="save-note" id="saveNote">Local edits are saved automatically.</span>
@@ -660,6 +660,8 @@
         <div class="form-field">
           <label for="taskTag">Tag</label>
           <select id="taskTag">
+            <option>Scenario</option>
+            <option>Strategy</option>
             <option>Positioning</option>
             <option>Product</option>
             <option>Content</option>
@@ -713,22 +715,32 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "anytoken-gtm-kanban-v1";
+    const STORAGE_KEY = "anytoken-gtm-kanban-v2";
     const statuses = ["Not started", "In progress", "Done"];
     const seededProjects = [
-      { id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "", summary: "明确 AnyToken 的核心叙事、目标用户、使用场景和一句话价值主张。" },
-      { id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户/团队，以及他们现在的替代方案。" },
-      { id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "整理直接竞品、间接竞品和用户当前手动解决方案，提炼差异化。" },
-      { id: "landing-page", name: "官网 Landing Page", priority: "High", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "完成首屏、核心功能、使用场景、CTA 和 waitlist/联系入口。" },
-      { id: "demo-flow", name: "Demo 流程与录屏", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "设计 60-90 秒 demo，能清楚展示 AnyToken 的关键 aha moment。" },
-      { id: "pricing", name: "Pricing 与套餐假设", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "先做对外可解释的定价假设，后续根据用户访谈和转化数据调整。" },
-      { id: "content-map", name: "内容选题库", priority: "Medium", status: "In progress", tag: "Content", owner: "", start: "", due: "", progress: 20, doc: "", summary: "围绕 use case、痛点、对比、教程和创始人叙事建立内容列表。" },
-      { id: "launch-post", name: "Launch post / Founder story", priority: "High", status: "Not started", tag: "Content", owner: "Yuki", start: "", due: "", progress: 0, doc: "", summary: "写清楚为什么做 AnyToken、解决什么真实问题、和现有方案有什么不同。" },
-      { id: "social-setup", name: "社媒账号与基础物料", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备 X/LinkedIn/社群资料、头像、简介、置顶帖和基础视觉。" },
-      { id: "channel-plan", name: "分发渠道计划", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "列出 Product Hunt、Hacker News、Reddit、社群、newsletter、KOL 等渠道动作。" },
-      { id: "partners", name: "合作伙伴清单", priority: "", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "记录潜在合作方、集成方、顾问和可互换流量的社区。" },
-      { id: "analytics", name: "数据埋点与转化指标", priority: "High", status: "Not started", tag: "Analytics", owner: "", start: "", due: "", progress: 0, doc: "", summary: "定义访问、注册、激活、留存和转化指标，保证上线后能看懂信号。" },
-      { id: "legal", name: "隐私政策与合规说明", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备最小可用的 privacy policy、terms 和数据使用说明。" }
+      { id: "meeting-0422", name: "04-22 会议记录整理", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://api.plaud.cn/file/share/a36f1776869117698", summary: "把 Web3 与 AI 多项目讨论中的关键判断沉淀成 GTM 假设、场景优先级和下一步验证问题。" },
+      { id: "scenario-map", name: "场景端总表：机会池与取舍", priority: "High", status: "In progress", tag: "Scenario", owner: "Yuki", start: "", due: "", progress: 45, doc: "", summary: "汇总 x402 支付、套利、交互、任务市场和交易五类场景；抱大腿不放在场景里，单独进入 Strategy。" },
+      { id: "x402-api-payment", name: "场景：x402 支付 / API 中转站化", priority: "High", status: "In progress", tag: "Scenario", owner: "", start: "", due: "", progress: 30, doc: "", summary: "主场景是 LLM token API key 中转站；延展到 X/Twitter API、爬虫、商业 API、报告等低额高频 API 支付。开发成本低，适合作为最快验证入口。" },
+      { id: "arbitrage-yield", name: "场景：稳定套利产品", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "评估资金费率套利、稳定币 DeFi 收益、liquidity 套利、liquidation 套利等相对稳定场景，目标 6-10% 年化。开发成本高，需明确风控和持续维护边界。" },
+      { id: "web3-interaction", name: "场景：Web3 交互与积分", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "为需要交互或撸毛的 Web3 项目提供自动/半自动 DeFi 产品交互、积分获取和用户自主控制方案。开发成本极高，适合后置评估。" },
+      { id: "agent-task-market", name: "场景：Agent 任务市场", priority: "Low", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "观察是否存在面向 agent 的任务市场机会，重点看供给质量、结算方式、任务标准化程度和网络效应。" },
+      { id: "trading-nonfocus", name: "场景：交易方向暂不主推", priority: "Low", status: "Done", tag: "Scenario", owner: "", start: "", due: "", progress: 100, doc: "", summary: "交易竞争过强，且不够 mass adoption；大部分普通用户交易亏损，不作为当前核心 GTM 切入点。" },
+      { id: "anchor-partner-strategy", name: "战略：抱大腿 / Anchor Partner", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 25, doc: "", summary: "这是 GTM 战略，不是场景。目标是找能提供信任背书、分发、钱包/支付入口或 API 生态的合作方，降低冷启动成本。" },
+      { id: "anchor-stripe", name: "目标伙伴研究：Stripe", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Stripe 的 crypto、x402、agent payment、developer platform 相关入口，判断 AnyToken 是否能作为 API 服务发现/支付分发层补位。" },
+      { id: "anchor-coinbase", name: "目标伙伴研究：Coinbase", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Coinbase Developer Platform、wallet、Base 生态、x402 分发入口，判断是否适合作为钱包终端服务发现和推荐层。" },
+      { id: "anchor-circle", name: "目标伙伴研究：Circle", priority: "Medium", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Circle 的 USDC、钱包、支付基础设施和企业 API 场景，判断 AnyToken 能否围绕高频小额 API 支付建立合作叙事。" },
+      { id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://anytoken.bitslab.xyz/", summary: "结合官网当前叙事：企业级 Token 高质量成本优化引擎，减少低价值 Token 消耗；再判断是否与 x402/API 中转站方向合并或分拆。" },
+      { id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户：AI API 高消耗团队、Web3 agent builder、API 中转站运营方、支付/钱包生态合作方。" },
+      { id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "按场景拆竞品：LLM API gateway、FinOps/token optimization、x402 服务目录、Web3 自动化工具、钱包内服务发现。" },
+      { id: "landing-page", name: "官网 Landing Page 改版假设", priority: "High", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "如果选择 x402/API 支付为入口，首屏需要从单纯 token 成本优化，调整为 API 支付、服务发现和 agentic finance 基础设施。" },
+      { id: "demo-flow", name: "Demo 流程与录屏", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "设计 60-90 秒 demo：用户通过钱包/账户发现 API 服务、授权小额高频支付、查看 token/API 消耗与成本优化结果。" },
+      { id: "pricing", name: "Pricing 与套餐假设", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "分两条线评估：API/payment take rate 或平台费；企业 token optimization SaaS 订阅或用量计费。" },
+      { id: "content-map", name: "内容选题库", priority: "Medium", status: "In progress", tag: "Content", owner: "", start: "", due: "", progress: 20, doc: "", summary: "围绕 x402、agentic finance、API 中转站化、企业 token 成本优化、钱包作为服务发现入口建立内容列表。" },
+      { id: "launch-post", name: "Launch post / Founder story", priority: "High", status: "Not started", tag: "Content", owner: "Yuki", start: "", due: "", progress: 0, doc: "", summary: "写清楚为什么 AnyToken 不是又一个交易或撸毛工具，而是在 AI agent 和 API 经济里解决高频小额支付与成本控制问题。" },
+      { id: "social-setup", name: "社媒账号与基础物料", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备 X/LinkedIn/社群资料、头像、简介、置顶帖和基础视觉，语言围绕 x402、API payments、agentic finance 与 token cost control。" },
+      { id: "channel-plan", name: "分发渠道计划", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "列出 Base/Coinbase 生态、Stripe/crypto dev 圈、x402 社群、Hacker News、Product Hunt、Web3 builder 社区等渠道动作。" },
+      { id: "analytics", name: "数据埋点与转化指标", priority: "High", status: "Not started", tag: "Analytics", owner: "", start: "", due: "", progress: 0, doc: "", summary: "定义访问、注册、API key 创建、支付触发、服务发现点击、留存、GMV/TPV、节省 token 成本等指标。" },
+      { id: "legal", name: "隐私政策、支付与合规说明", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备最小可用 privacy policy、terms、数据使用说明，以及支付、钱包、收益/套利相关风险披露边界。" }
     ];
 
     let projects = loadProjects();
