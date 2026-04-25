@@ -235,12 +235,49 @@
       font-weight: 750;
     }
 
+    .view-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .view-tab {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .view-tab.is-active {
+      background: var(--bg);
+      border-color: var(--line);
+      color: var(--text);
+      box-shadow: 0 -1px 0 var(--bg) inset;
+    }
+
+    .view-icon {
+      color: var(--green);
+      font-size: 17px;
+      line-height: 1;
+    }
+
     .board {
       display: grid;
-      grid-template-columns: repeat(3, minmax(280px, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 1fr);
       gap: 12px;
       padding-top: 12px;
       align-items: start;
+      overflow-x: auto;
     }
 
     .column {
@@ -284,6 +321,69 @@
     .dot.not-started { background: var(--gold); }
     .dot.in-progress { background: var(--blue); }
     .dot.done { background: var(--green); }
+
+    .tag-badge {
+      min-height: 26px;
+      max-width: 190px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--tag-bg, var(--blue-soft));
+      color: var(--tag-text, var(--blue));
+      font-weight: 900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag-guide {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .tag-guide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-guide h2 { font-size: 15px; }
+
+    .tag-guide small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .tag-definitions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tag-definition {
+      min-height: 92px;
+      display: grid;
+      gap: 7px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+    }
+
+    .tag-definition p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
 
     .count {
       min-width: 26px;
@@ -522,13 +622,15 @@
 
       h1 { font-size: 30px; }
 
-      .metrics, .form-grid { grid-template-columns: 1fr; }
+      .metrics, .form-grid, .tag-definitions { grid-template-columns: 1fr; }
 
       .field, .field input, .field select, .actions, .button {
         width: 100%;
       }
 
       .board {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
         grid-template-columns: 1fr;
         overflow: visible;
       }
@@ -588,6 +690,17 @@
         </aside>
       </section>
 
+      <section class="view-tabs" aria-label="Board views">
+        <button class="view-tab is-active" type="button" data-view="tag">
+          <span class="view-icon">▥</span>
+          <span>By Tag</span>
+        </button>
+        <button class="view-tab" type="button" data-view="status">
+          <span class="view-icon">☷</span>
+          <span>By Status</span>
+        </button>
+      </section>
+
       <section class="toolbar" aria-label="Board controls">
         <div class="filters">
           <label class="field">
@@ -612,6 +725,59 @@
           </label>
         </div>
         <span class="save-note" id="saveNote">Local edits are saved automatically.</span>
+      </section>
+
+      <section class="tag-guide" aria-label="Tag guide">
+        <div class="tag-guide-header">
+          <h2>Tag 使用说明</h2>
+          <small>给后续维护者看的分组规则：新增卡片时先判断它属于哪类工作，再拖到对应标签列。</small>
+        </div>
+        <div class="tag-definitions">
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(202 78% 91%); --tag-text: hsl(202 54% 31%);">Scenario</span>
+            <p>场景端机会评估：x402、套利、交互、任务市场、交易等切入点。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(222 78% 91%); --tag-text: hsl(222 54% 31%);">Strategy</span>
+            <p>战略取舍和抱大腿：找能带来信任、分发、钱包或支付入口的伙伴。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(264 78% 91%); --tag-text: hsl(264 54% 31%);">Positioning</span>
+            <p>定位、ICP、竞品调研、替代方案和对外一句话价值主张。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(322 78% 91%); --tag-text: hsl(322 54% 31%);">Product</span>
+            <p>官网、demo、onboarding、pricing、API 体验和核心产品交付。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(31 78% 91%); --tag-text: hsl(31 54% 31%);">Modeling</span>
+            <p>Calculator、内部测算、收益模型、风控参数、ROI 和套利假设。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(55 78% 91%); --tag-text: hsl(55 54% 28%);">Content</span>
+            <p>文章、创始人叙事、案例、教程、对比内容和对外观点表达。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(139 78% 91%); --tag-text: hsl(139 54% 31%);">Distribution</span>
+            <p>渠道、生态、社媒、发布、社区、KOL 和开发者分发动作。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(188 78% 91%); --tag-text: hsl(188 54% 31%);">Partnership</span>
+            <p>Stripe、Coinbase、Circle 等潜在伙伴研究和 BD 跟进。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(217 78% 91%); --tag-text: hsl(217 54% 31%);">Analytics</span>
+            <p>指标、埋点、GMV/TPV、API 调用、转化、留存和成本节省数据。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(274 78% 91%); --tag-text: hsl(274 54% 31%);">Legal</span>
+            <p>支付、钱包、收益、隐私、条款、合规说明和风险披露边界。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(0 0% 91%); --tag-text: hsl(0 0% 25%);">Ops</span>
+            <p>会议记录、维护流程、账号权限、协作节奏和内部运营事项。</p>
+          </article>
+        </div>
       </section>
 
       <section class="board" id="board" aria-label="Editable kanban board"></section>
@@ -664,6 +830,7 @@
             <option>Strategy</option>
             <option>Positioning</option>
             <option>Product</option>
+            <option>Modeling</option>
             <option>Content</option>
             <option>Distribution</option>
             <option>Partnership</option>
@@ -731,9 +898,14 @@
       { id: "anchor-circle", name: "目标伙伴研究：Circle", priority: "Medium", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Circle 的 USDC、钱包、支付基础设施和企业 API 场景，判断 AnyToken 能否围绕高频小额 API 支付建立合作叙事。" },
       { id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://anytoken.bitslab.xyz/", summary: "结合官网当前叙事：企业级 Token 高质量成本优化引擎，减少低价值 Token 消耗；再判断是否与 x402/API 中转站方向合并或分拆。" },
       { id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户：AI API 高消耗团队、Web3 agent builder、API 中转站运营方、支付/钱包生态合作方。" },
-      { id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "按场景拆竞品：LLM API gateway、FinOps/token optimization、x402 服务目录、Web3 自动化工具、钱包内服务发现。" },
+      { id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 20, doc: "", summary: "按场景拆竞品：LLM API gateway、FinOps/token optimization、x402 服务目录、Web3 自动化工具、钱包内服务发现。下方拆 OpenRouter、LiteLLM、Portkey、Helicone 深度调研。" },
+      { id: "competitor-openrouter", name: "竞品调研：OpenRouter 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "AI Gateway / 多模型聚合入口。重点看模型聚合、路由、开发者入口、计费抽成、API 分发网络和 AnyToken 可差异化的位置。" },
+      { id: "competitor-litellm", name: "竞品调研：LiteLLM 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "开源 LLM Gateway / Proxy。重点看开源 adoption、proxy 能力、企业部署、成本控制、API key 管理和 AnyToken 是否需要兼容或借势。" },
+      { id: "competitor-portkey", name: "竞品调研：Portkey 深度调研", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "企业级 AI Gateway / Control Plane。重点看 governance、guardrails、observability、routing、团队权限和企业采购叙事。" },
+      { id: "competitor-helicone", name: "竞品调研：Helicone 深度调研", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "LLM Observability / Gateway。重点看日志、监控、成本分析、prompt 追踪、用户路径和 AnyToken 在 token 成本优化上的差异。" },
       { id: "landing-page", name: "官网 Landing Page 改版假设", priority: "High", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "如果选择 x402/API 支付为入口，首屏需要从单纯 token 成本优化，调整为 API 支付、服务发现和 agentic finance 基础设施。" },
       { id: "demo-flow", name: "Demo 流程与录屏", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "设计 60-90 秒 demo：用户通过钱包/账户发现 API 服务、授权小额高频支付、查看 token/API 消耗与成本优化结果。" },
+      { id: "calculator-model", name: "Calculator model / ROI 测算器", priority: "High", status: "Not started", tag: "Modeling", owner: "", start: "", due: "", progress: 0, doc: "", summary: "用于把 token/API 成本、节省比例、支付频率、平台抽成、套利年化、风险参数和企业 ROI 转成内部测算/风控/收益模型，后续可产品化为 calculator。" },
       { id: "pricing", name: "Pricing 与套餐假设", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "分两条线评估：API/payment take rate 或平台费；企业 token optimization SaaS 订阅或用量计费。" },
       { id: "content-map", name: "内容选题库", priority: "Medium", status: "In progress", tag: "Content", owner: "", start: "", due: "", progress: 20, doc: "", summary: "围绕 x402、agentic finance、API 中转站化、企业 token 成本优化、钱包作为服务发现入口建立内容列表。" },
       { id: "launch-post", name: "Launch post / Founder story", priority: "High", status: "Not started", tag: "Content", owner: "Yuki", start: "", due: "", progress: 0, doc: "", summary: "写清楚为什么 AnyToken 不是又一个交易或撸毛工具，而是在 AI agent 和 API 经济里解决高频小额支付与成本控制问题。" },
@@ -745,8 +917,10 @@
 
     let projects = loadProjects();
     let activeId = null;
+    let activeView = localStorage.getItem(`${STORAGE_KEY}-view`) || "tag";
 
     const board = document.querySelector("#board");
+    const viewButtons = document.querySelectorAll("[data-view]");
     const tagFilter = document.querySelector("#tagFilter");
     const priorityFilter = document.querySelector("#priorityFilter");
     const searchInput = document.querySelector("#searchInput");
@@ -758,10 +932,16 @@
       return JSON.parse(JSON.stringify(items));
     }
 
+    function mergeSeedProjects(saved) {
+      const knownIds = new Set(saved.map((project) => project.id));
+      const missing = seededProjects.filter((project) => !knownIds.has(project.id));
+      return [...saved, ...cloneProjects(missing)];
+    }
+
     function loadProjects() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) ? saved : cloneProjects(seededProjects);
+        return Array.isArray(saved) ? mergeSeedProjects(saved) : cloneProjects(seededProjects);
       } catch {
         return cloneProjects(seededProjects);
       }
@@ -783,6 +963,16 @@
 
     function slugStatus(status) {
       return status.toLowerCase().replaceAll(" ", "-");
+    }
+
+    function tagStyle(tag) {
+      let hash = 0;
+      String(tag || "No Tag").split("").forEach((char) => {
+        hash = ((hash << 5) - hash) + char.charCodeAt(0);
+        hash |= 0;
+      });
+      const hue = Math.abs(hash) % 360;
+      return `style="--tag-bg: hsl(${hue} 78% 91%); --tag-text: hsl(${hue} 54% 31%);"`;
     }
 
     function pill(value, variant = "") {
@@ -810,8 +1000,31 @@
       return projects.filter((project) => {
         const tagMatch = tag === "All" || project.tag === tag;
         const priorityMatch = priority === "All" || project.priority === priority;
-        const text = `${project.name} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
+        const text = `${project.name} ${project.status} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
         return tagMatch && priorityMatch && (!query || text.includes(query));
+      });
+    }
+
+    function uniqueValues(items, field) {
+      const values = [];
+      items.forEach((project) => {
+        const value = project[field] || "No Tag";
+        if (!values.includes(value)) values.push(value);
+      });
+      return values;
+    }
+
+    function currentGroups(filtered) {
+      if (activeView === "status") {
+        return statuses.map((status) => ({ field: "status", value: status, label: status }));
+      }
+      const source = tagFilter.value === "All" ? projects : filtered;
+      return uniqueValues(source, "tag").map((tag) => ({ field: "tag", value: tag, label: tag }));
+    }
+
+    function renderViews() {
+      viewButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.view === activeView);
       });
     }
 
@@ -856,18 +1069,21 @@
 
     function renderBoard() {
       const filtered = visibleProjects();
-      board.innerHTML = statuses.map((status) => {
-        const cards = filtered.filter((project) => project.status === status);
+      const groups = currentGroups(filtered);
+      board.innerHTML = groups.map((group) => {
+        const cards = filtered.filter((project) => (project[group.field] || "No Tag") === group.value);
+        const title = group.field === "status"
+          ? `<span class="dot ${slugStatus(group.value)}"></span><span>${escapeHtml(group.label)}</span>`
+          : `<span class="tag-badge" ${tagStyle(group.value)}>${escapeHtml(group.label)}</span>`;
         return `
-          <section class="column" data-status="${status}">
+          <section class="column" data-group-field="${group.field}" data-group-value="${escapeHtml(group.value)}">
             <header class="column-head">
               <div class="column-title">
-                <span class="dot ${slugStatus(status)}"></span>
-                <span>${status}</span>
+                ${title}
               </div>
               <span class="count">${cards.length}</span>
             </header>
-            <div class="cards" data-dropzone="${status}">
+            <div class="cards">
               ${cards.length ? cards.map(renderCard).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
             </div>
           </section>
@@ -891,6 +1107,7 @@
     }
 
     function renderAll() {
+      renderViews();
       renderFilters();
       renderMetrics();
       renderBoard();
@@ -918,11 +1135,12 @@
     function handleDrop(event) {
       event.preventDefault();
       const id = event.dataTransfer.getData("text/plain");
-      const status = event.currentTarget.dataset.status;
+      const field = event.currentTarget.dataset.groupField;
+      const value = event.currentTarget.dataset.groupValue;
       const project = projects.find((item) => item.id === id);
-      if (!project || project.status === status) return;
-      project.status = status;
-      if (status === "Done") project.progress = 100;
+      if (!project || !field || project[field] === value) return;
+      project[field] = value === "No Tag" ? "" : value;
+      if (field === "status" && value === "Done") project.progress = 100;
       saveProjects();
       renderAll();
     }
@@ -1026,6 +1244,14 @@
 
     [tagFilter, priorityFilter, searchInput].forEach((control) => {
       control.addEventListener("input", renderAll);
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeView = button.dataset.view;
+        localStorage.setItem(`${STORAGE_KEY}-view`, activeView);
+        renderAll();
+      });
     });
 
     document.querySelector("#resetButton").addEventListener("click", () => {

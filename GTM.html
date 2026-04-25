@@ -5,28 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GTM Kanban | yukiyuki.ai</title>
   <meta name="description" content="Editable GTM consulting kanban template for client launch rooms.">
-  <meta name="theme-color" content="#F4F1E8">
+  <meta name="theme-color" content="#FFFFFF">
   <style>
     :root {
-      --bg: #f4f1e8;
-      --surface: #fffdf7;
-      --surface-soft: #fbf7ec;
-      --ink: #1f2926;
-      --muted: #66736e;
-      --faint: #8a948f;
-      --line: rgba(31, 41, 38, 0.13);
-      --line-strong: rgba(31, 41, 38, 0.24);
-      --clay: #c66b45;
-      --clay-soft: #f3d9ca;
-      --green: #1f8a70;
-      --green-soft: #dceee7;
-      --blue: #356b86;
-      --blue-soft: #dbeaf0;
-      --gold: #ad8427;
-      --gold-soft: #efe1ba;
-      --red: #a94335;
-      --red-soft: #f1d5ce;
-      --shadow: 0 18px 44px rgba(54, 48, 36, 0.09);
+      --bg: #ffffff;
+      --board-bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f5f6f8;
+      --ink: #1f2329;
+      --muted: #646a73;
+      --faint: #8f959e;
+      --line: #dee0e3;
+      --line-strong: #c9cdd4;
+      --green: #1f8f5f;
+      --green-soft: #e5f5ed;
+      --blue: #3370ff;
+      --blue-soft: #e8f0ff;
+      --gold: #b87900;
+      --gold-soft: #fff3d6;
+      --red: #d83931;
+      --red-soft: #fde8e6;
+      --shadow: 0 1px 2px rgba(31, 35, 41, 0.06);
       --content: 1440px;
       --radius: 8px;
       --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -47,11 +46,7 @@
       color: var(--ink);
       font-family: var(--sans);
       letter-spacing: 0;
-      background:
-        linear-gradient(90deg, rgba(31, 41, 38, 0.035) 1px, transparent 1px),
-        linear-gradient(rgba(31, 41, 38, 0.035) 1px, transparent 1px),
-        linear-gradient(180deg, #f6f2e8 0%, #efebe1 46%, #f7f4ec 100%);
-      background-size: 44px 44px, 44px 44px, auto;
+      background: var(--bg);
     }
 
     body.modal-open {
@@ -82,7 +77,7 @@
     .page {
       width: min(calc(100% - 28px), var(--content));
       margin: 0 auto;
-      padding: 16px 0 42px;
+      padding: 12px 0 32px;
     }
 
     .topbar {
@@ -92,6 +87,7 @@
       gap: 18px;
       min-height: 54px;
       border-bottom: 1px solid var(--line);
+      background: var(--surface);
     }
 
     .brand {
@@ -107,8 +103,8 @@
       width: 30px;
       height: 30px;
       border-radius: 6px;
-      background: var(--ink);
-      color: var(--surface);
+      background: var(--blue);
+      color: #ffffff;
       font-size: 12px;
     }
 
@@ -120,15 +116,15 @@
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.8fr);
-      gap: 24px;
-      align-items: end;
-      padding: 40px 0 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 14px;
     }
 
     .eyebrow {
-      color: var(--clay);
+      color: var(--blue);
       font-size: 12px;
       font-weight: 900;
       letter-spacing: 0;
@@ -144,37 +140,38 @@
 
     h1 {
       max-width: 780px;
-      margin-top: 12px;
-      font-size: clamp(44px, 7vw, 82px);
-      line-height: 0.96;
+      margin-top: 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.08;
       letter-spacing: 0;
     }
 
     .intro {
       max-width: 700px;
-      margin-top: 18px;
+      margin-top: 10px;
       color: var(--muted);
-      font-size: clamp(16px, 1.6vw, 19px);
-      line-height: 1.62;
+      font-size: 14px;
+      line-height: 1.55;
     }
 
     .panel {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255, 253, 247, 0.78);
+      background: var(--surface);
       box-shadow: var(--shadow);
     }
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: min(100%, 560px);
+      padding: 8px;
     }
 
     .metric {
-      min-height: 94px;
-      padding: 14px;
+      min-height: 74px;
+      padding: 10px 12px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
@@ -189,14 +186,14 @@
 
     .metric strong {
       display: block;
-      margin-top: 8px;
-      font-size: 32px;
+      margin-top: 6px;
+      font-size: 24px;
       line-height: 1;
     }
 
     .metric small {
       display: block;
-      margin-top: 8px;
+      margin-top: 4px;
       color: var(--muted);
       font-size: 12px;
       line-height: 1.35;
@@ -207,20 +204,20 @@
       align-items: center;
       justify-content: center;
       min-height: 38px;
-      padding: 0 13px;
+      padding: 0 12px;
       border: 1px solid var(--line-strong);
       border-radius: var(--radius);
       background: var(--surface);
       color: var(--ink);
       font-size: 13px;
       font-weight: 850;
-      box-shadow: 0 8px 18px rgba(54, 48, 36, 0.05);
+      box-shadow: none;
     }
 
     .button.primary {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--surface);
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .button.danger {
@@ -232,7 +229,7 @@
     .button:hover,
     .button:focus-visible {
       outline: none;
-      transform: translateY(-1px);
+      border-color: var(--blue);
     }
 
     .toolbar {
@@ -245,10 +242,8 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 0;
-      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: rgba(244, 241, 232, 0.92);
-      backdrop-filter: blur(18px);
+      background: var(--surface);
     }
 
     .filters {
@@ -266,7 +261,7 @@
       padding: 0 10px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255, 253, 247, 0.86);
+      background: var(--surface);
     }
 
     .field span {
@@ -294,24 +289,61 @@
       font-weight: 750;
     }
 
+    .view-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .view-tab {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .view-tab.is-active {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+      box-shadow: 0 -1px 0 var(--surface) inset;
+    }
+
+    .view-icon {
+      color: var(--green);
+      font-size: 17px;
+      line-height: 1;
+    }
+
     .board {
       display: grid;
-      grid-template-columns: repeat(3, minmax(280px, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 1fr);
       gap: 12px;
       align-items: start;
-      padding-top: 18px;
+      padding-top: 12px;
+      overflow-x: auto;
     }
 
     .column {
       min-height: 640px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255, 253, 247, 0.68);
+      background: var(--board-bg);
       overflow: hidden;
     }
 
     .column.is-over {
-      outline: 2px solid rgba(31, 138, 112, 0.35);
+      outline: 2px solid rgba(51, 112, 255, 0.35);
       outline-offset: 2px;
     }
 
@@ -323,7 +355,7 @@
       min-height: 54px;
       padding: 0 12px;
       border-bottom: 1px solid var(--line);
-      background: rgba(255, 253, 247, 0.8);
+      background: var(--surface);
     }
 
     .column-title {
@@ -350,6 +382,71 @@
 
     .dot.done {
       background: var(--green);
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 190px;
+      min-height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--tag-bg, var(--blue-soft));
+      color: var(--tag-text, var(--blue));
+      font-weight: 900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag-guide {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .tag-guide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-guide h2 {
+      font-size: 15px;
+    }
+
+    .tag-guide small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .tag-definitions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tag-definition {
+      display: grid;
+      gap: 7px;
+      min-height: 92px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+    }
+
+    .tag-definition p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
     }
 
     .count {
@@ -381,7 +478,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
-      box-shadow: 0 8px 18px rgba(54, 48, 36, 0.06);
+      box-shadow: var(--shadow);
       cursor: grab;
     }
 
@@ -493,7 +590,7 @@
       width: var(--value);
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, var(--clay), var(--green));
+      background: linear-gradient(90deg, var(--blue), var(--green));
     }
 
     .empty {
@@ -504,59 +601,6 @@
       font-size: 13px;
       line-height: 1.45;
       text-align: center;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    .detail-panel {
-      min-height: 220px;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 253, 247, 0.78);
-    }
-
-    .detail-panel h2 {
-      font-size: 22px;
-      line-height: 1.2;
-    }
-
-    .detail-panel p {
-      margin-top: 10px;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    .doc-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .doc-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      font-size: 13px;
-    }
-
-    .doc-row strong {
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .doc-row span {
-      color: var(--faint);
     }
 
     .modal {
@@ -654,9 +698,9 @@
     }
 
     @media (max-width: 1050px) {
-      .hero,
-      .detail-grid {
-        grid-template-columns: 1fr;
+      .hero {
+        align-items: flex-start;
+        flex-direction: column;
       }
 
       .board {
@@ -683,11 +727,12 @@
       }
 
       h1 {
-        font-size: 43px;
+        font-size: 30px;
       }
 
       .metrics,
-      .form-grid {
+      .form-grid,
+      .tag-definitions {
         grid-template-columns: 1fr;
       }
 
@@ -704,6 +749,8 @@
       }
 
       .board {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
         grid-template-columns: 1fr;
         overflow: visible;
       }
@@ -736,9 +783,9 @@
     <main>
       <section class="hero" aria-label="GTM kanban overview">
         <div>
-          <div class="eyebrow">Editable consulting kanban</div>
-          <h1>GTM Launch Board</h1>
-          <p class="intro">像 Lark 看板一样使用：拖拽卡片改变状态，点击卡片编辑项目字段、标签、负责人、日期、进度和文档摘要。这个版本先把数据保存在当前浏览器，适合作为每家咨询客户的独立模板底座。</p>
+          <div class="eyebrow">Editable kanban</div>
+          <h1>GTM 看板</h1>
+          <p class="intro">白底可编辑看板。拖拽卡片改变状态，点击卡片编辑项目、标签、负责人、日期、进度和文档链接。</p>
         </div>
 
         <aside class="panel metrics" aria-label="Board metrics">
@@ -763,6 +810,17 @@
             <small>Cards with source documents</small>
           </div>
         </aside>
+      </section>
+
+      <section class="view-tabs" aria-label="Board views">
+        <button class="view-tab is-active" type="button" data-view="tag">
+          <span class="view-icon">▥</span>
+          <span>By Tag</span>
+        </button>
+        <button class="view-tab" type="button" data-view="status">
+          <span class="view-icon">☷</span>
+          <span>By Status</span>
+        </button>
       </section>
 
       <section class="toolbar" aria-label="Board controls">
@@ -791,24 +849,49 @@
         <span class="save-note" id="saveNote">Local edits are saved automatically.</span>
       </section>
 
+      <section class="tag-guide" aria-label="Tag guide">
+        <div class="tag-guide-header">
+          <h2>Tag 使用说明</h2>
+          <small>给后续维护者看的分组规则：新增卡片时先判断它属于哪类工作，再拖到对应标签列。</small>
+        </div>
+        <div class="tag-definitions">
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(202 78% 91%); --tag-text: hsl(202 54% 31%);">Company Setup</span>
+            <p>公司注册、银行、Stripe、股权架构、税务和基础主体搭建。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(222 78% 91%); --tag-text: hsl(222 54% 31%);">Strategic</span>
+            <p>定位、ICP、竞品、定价逻辑、关键取舍和高层 GTM 判断。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(139 78% 91%); --tag-text: hsl(139 54% 31%);">GTM</span>
+            <p>社媒、内容、发布、渠道、转化路径和对外增长动作。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(217 78% 91%); --tag-text: hsl(217 54% 31%);">Dev</span>
+            <p>域名、服务器、登录、短信、邮箱、数据管道和工程依赖。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(274 78% 91%); --tag-text: hsl(274 54% 31%);">Legal</span>
+            <p>Privacy Policy、Terms、授权、合规说明和对外风险边界。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(188 78% 91%); --tag-text: hsl(188 54% 31%);">Data & Analytics</span>
+            <p>埋点、指标、漏斗、留存、转化分析和数据看板。</p>
+          </article>
+          <article class="tag-definition">
+            <span class="tag-badge" style="--tag-bg: hsl(322 78% 91%); --tag-text: hsl(322 54% 31%);">Product</span>
+            <p>Demo、Pricing 页面、Onboarding、核心体验和产品物料。</p>
+          </article>
+        </div>
+      </section>
+
       <section class="board" id="board" aria-label="Editable kanban board"></section>
 
-      <section class="detail-grid" aria-label="Board detail panels">
-        <article class="detail-panel">
-          <h2>Fields in this template</h2>
-          <p>Project name, Status, Priority, Tag, Assignee, Start date, End date, Progress, Doc Link, and document summary. These map cleanly back to your Lark Base fields.</p>
-          <p>Next step can be Lark sync: Base remains the source of truth, and this HTML becomes the client-facing editable surface.</p>
-        </article>
-        <article class="detail-panel">
-          <h2>Document layer</h2>
-          <p>Cards with a `Doc Link` show up here as project knowledge. The two readable Lark docs are already summarized; the wiki card is kept visible but marked as no access.</p>
-          <div class="doc-list" id="docList"></div>
-        </article>
-      </section>
     </main>
 
     <footer class="footer">
-      <span>Editable GTM board template. Data is stored in this browser until Lark sync is added.</span>
+      <span>Editable GTM board template. Data is stored in this browser.</span>
       <span>yukiyuki.ai/GTM</span>
     </footer>
   </div>
@@ -929,15 +1012,16 @@
 
     let projects = loadProjects();
     let activeId = null;
+    let activeView = localStorage.getItem(`${STORAGE_KEY}-view`) || "tag";
 
     const board = document.querySelector("#board");
+    const viewButtons = document.querySelectorAll("[data-view]");
     const tagFilter = document.querySelector("#tagFilter");
     const priorityFilter = document.querySelector("#priorityFilter");
     const searchInput = document.querySelector("#searchInput");
     const saveNote = document.querySelector("#saveNote");
     const modal = document.querySelector("#editorModal");
     const form = document.querySelector("#taskForm");
-    const docList = document.querySelector("#docList");
 
     function loadProjects() {
       try {
@@ -959,6 +1043,16 @@
 
     function slugStatus(status) {
       return status.toLowerCase().replaceAll(" ", "-");
+    }
+
+    function tagStyle(tag) {
+      let hash = 0;
+      String(tag || "No Tag").split("").forEach((char) => {
+        hash = ((hash << 5) - hash) + char.charCodeAt(0);
+        hash |= 0;
+      });
+      const hue = Math.abs(hash) % 360;
+      return `style="--tag-bg: hsl(${hue} 78% 91%); --tag-text: hsl(${hue} 54% 31%);"`;
     }
 
     function pill(value, variant = "") {
@@ -995,8 +1089,31 @@
       return projects.filter((project) => {
         const tagMatch = tag === "All" || project.tag === tag;
         const priorityMatch = priority === "All" || project.priority === priority;
-        const text = `${project.name} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
+        const text = `${project.name} ${project.status} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
         return tagMatch && priorityMatch && (!query || text.includes(query));
+      });
+    }
+
+    function uniqueValues(items, field) {
+      const values = [];
+      items.forEach((project) => {
+        const value = project[field] || "No Tag";
+        if (!values.includes(value)) values.push(value);
+      });
+      return values;
+    }
+
+    function currentGroups(filtered) {
+      if (activeView === "status") {
+        return statuses.map((status) => ({ field: "status", value: status, label: status }));
+      }
+      const source = tagFilter.value === "All" ? projects : filtered;
+      return uniqueValues(source, "tag").map((tag) => ({ field: "tag", value: tag, label: tag }));
+    }
+
+    function renderViews() {
+      viewButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.view === activeView);
       });
     }
 
@@ -1016,18 +1133,21 @@
 
     function renderBoard() {
       const filtered = visibleProjects();
-      board.innerHTML = statuses.map((status) => {
-        const cards = filtered.filter((project) => project.status === status);
+      const groups = currentGroups(filtered);
+      board.innerHTML = groups.map((group) => {
+        const cards = filtered.filter((project) => (project[group.field] || "No Tag") === group.value);
+        const title = group.field === "status"
+          ? `<span class="dot ${slugStatus(group.value)}"></span><span>${escapeHtml(group.label)}</span>`
+          : `<span class="tag-badge" ${tagStyle(group.value)}>${escapeHtml(group.label)}</span>`;
         return `
-          <section class="column" data-status="${status}">
+          <section class="column" data-group-field="${group.field}" data-group-value="${escapeHtml(group.value)}">
             <header class="column-head">
               <div class="column-title">
-                <span class="dot ${slugStatus(status)}"></span>
-                <span>${status}</span>
+                ${title}
               </div>
               <span class="count">${cards.length}</span>
             </header>
-            <div class="cards" data-dropzone="${status}">
+            <div class="cards">
               ${cards.length ? cards.map(renderCard).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
             </div>
           </section>
@@ -1075,24 +1195,11 @@
       `;
     }
 
-    function renderDocs() {
-      const docs = projects.filter((project) => project.doc);
-      docList.innerHTML = docs.length ? docs.map((project) => `
-        <a class="doc-row" href="${escapeHtml(project.doc)}" target="_blank" rel="noreferrer">
-          <span>
-            <strong>${escapeHtml(project.name)}</strong>
-            <span>${escapeHtml(project.summary || "Linked document")}</span>
-          </span>
-          ${pill(project.status, statusClass(project.status))}
-        </a>
-      `).join("") : '<div class="empty">No linked docs yet.</div>';
-    }
-
     function renderAll() {
+      renderViews();
       renderFilters();
       renderMetrics();
       renderBoard();
-      renderDocs();
     }
 
     function handleDragStart(event) {
@@ -1117,11 +1224,12 @@
     function handleDrop(event) {
       event.preventDefault();
       const id = event.dataTransfer.getData("text/plain");
-      const status = event.currentTarget.dataset.status;
+      const field = event.currentTarget.dataset.groupField;
+      const value = event.currentTarget.dataset.groupValue;
       const project = projects.find((item) => item.id === id);
-      if (!project || project.status === status) return;
-      project.status = status;
-      if (status === "Done") project.progress = 100;
+      if (!project || !field || project[field] === value) return;
+      project[field] = value === "No Tag" ? "" : value;
+      if (field === "status" && value === "Done") project.progress = 100;
       saveProjects();
       renderAll();
     }
@@ -1225,6 +1333,14 @@
 
     [tagFilter, priorityFilter, searchInput].forEach((control) => {
       control.addEventListener("input", renderAll);
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeView = button.dataset.view;
+        localStorage.setItem(`${STORAGE_KEY}-view`, activeView);
+        renderAll();
+      });
     });
 
     document.querySelector("#resetButton").addEventListener("click", () => {
