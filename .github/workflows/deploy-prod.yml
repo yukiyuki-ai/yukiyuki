@@ -22,7 +22,6 @@ jobs:
             --exclude='upload_staging' \
             --include='*/' \
             --include='sharing/0424aimoneychain' \
-            --include='vibeknow/calculator' \
             --include='*.html' \
             --include='*.css' \
             --include='*.js' \
@@ -69,7 +68,7 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
               --name vibeknow/calculator \
-              --file upload_staging/vibeknow/calculator \
+              --file upload_staging/vibeknow/calculator.html \
               --content-type text/html \
               --overwrite \
               --no-progress
