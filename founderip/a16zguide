@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a16z 创始人 IP 打法地图与方法论总结 | yukiyuki.ai</title>
+  <meta name="description" content="面向创始人的 a16z 创始人 IP 打法地图与方法论总结，覆盖个人品牌、storytelling、New Media、launch、GTM 与 owned distribution。">
+  <meta name="theme-color" content="#F7F4EC">
+  <style>
+    :root {
+      --paper: #F7F4EC;
+      --ink: #151515;
+      --muted: #66635E;
+      --line: #D8D0C3;
+      --line-strong: #B9AD9C;
+      --panel: #FFFDF8;
+      --panel-warm: #EFE7DA;
+      --blue: #245BBD;
+      --green: #14795C;
+      --red: #B43B32;
+      --gold: #9A6B14;
+      --max: 1120px;
+      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(21, 21, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(21, 21, 21, 0.03) 1px, transparent 1px),
+        var(--paper);
+      background-size: 34px 34px;
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+    }
+
+    .hero {
+      min-height: clamp(560px, 86vh, 780px);
+      display: grid;
+      align-items: center;
+      padding: 28px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+      gap: clamp(28px, 6vw, 68px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-family: var(--serif);
+      font-size: clamp(46px, 8vw, 86px);
+      line-height: 0.98;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: #383633;
+      font-size: clamp(18px, 2.3vw, 23px);
+      line-height: 1.72;
+    }
+
+    .hero-note {
+      margin-top: 30px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--green);
+      background: rgba(255, 253, 248, 0.76);
+      color: #31302D;
+      font-size: 17px;
+      line-height: 1.78;
+    }
+
+    .map-board {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 253, 248, 0.72);
+      box-shadow: 12px 12px 0 rgba(21, 21, 21, 0.08);
+    }
+
+    .map-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .map-step {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: #fff;
+      background: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .map-step strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .map-step span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    main {
+      padding: 54px 0 76px;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 64px);
+      padding: 46px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+    }
+
+    .section-kicker {
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.08;
+    }
+
+    h3 {
+      margin-top: 34px;
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.34;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 16px 0 0;
+      color: #33312E;
+      font-size: 17px;
+      line-height: 1.86;
+    }
+
+    ul,
+    ol {
+      margin: 16px 0 0;
+      padding-left: 1.2em;
+      color: #33312E;
+      font-size: 17px;
+      line-height: 1.84;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    code {
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.86);
+      color: var(--red);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 20px 22px;
+      border-left: 5px solid var(--red);
+      background: var(--panel);
+      color: #2B2927;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.5vw, 28px);
+      line-height: 1.52;
+    }
+
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .source-link {
+      display: grid;
+      gap: 6px;
+      padding: 16px;
+      min-height: 104px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .source-link strong {
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.42;
+    }
+
+    .source-link span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .chain {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .chain-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.78);
+    }
+
+    .chain-item b {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 14px;
+    }
+
+    .chain-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .chain-item span {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .callout {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-warm);
+      color: #2F2C28;
+      font-size: 17px;
+      line-height: 1.78;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .action-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .action-card h3 {
+      margin: 0;
+      color: var(--green);
+      font-size: 20px;
+      font-family: var(--sans);
+    }
+
+    .action-card p {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .reading-list {
+      padding-left: 1.35em;
+    }
+
+    .footer {
+      padding: 36px 0 54px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 860px) {
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 18px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-board {
+        box-shadow: 8px 8px 0 rgba(21, 21, 21, 0.08);
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+      }
+
+      .section-label {
+        position: static;
+      }
+
+      .source-list,
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(calc(100% - 24px), var(--max));
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      h1 {
+        font-size: clamp(40px, 14vw, 58px);
+      }
+
+      .subtitle,
+      p,
+      ul,
+      ol,
+      .callout,
+      .hero-note {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="/">yukiyuki.ai</a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#map">打法地图</a>
+      <a href="#method">方法论</a>
+      <a href="#actions">行动框架</a>
+      <a href="#sources">外链</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <div class="eyebrow">Founder IP Guide</div>
+        <h1>a16z 创始人 IP 打法地图与方法论总结</h1>
+        <p class="subtitle">一份面向创始人的公开版参考资料，基于 a16z 官方内容整理：个人品牌、storytelling、New Media、launch、GTM 与 owned distribution，如何共同变成公司的增长资产。</p>
+        <div class="hero-note">核心判断：a16z 并不是单独开了一门“教创始人当 KOL”的课，而是已经把创始人叙事、品牌、内容、发布与分发，做成了一套系统能力。</div>
+      </div>
+
+      <aside class="map-board" aria-label="a16z founder IP map">
+        <div class="map-title">
+          <span>a16z Founder IP Map</span>
+          <span>2026</span>
+        </div>
+        <div class="map-step">
+          <div class="step-number">01</div>
+          <div><strong>个人成为入口</strong><span>individuals matter more than corporate brands</span></div>
+        </div>
+        <div class="map-step">
+          <div class="step-number">02</div>
+          <div><strong>创始人承担叙事</strong><span>every founder as a storyteller</span></div>
+        </div>
+        <div class="map-step">
+          <div class="step-number">03</div>
+          <div><strong>New Media 执行</strong><span>launch, video, podcast, essays, owned channels</span></div>
+        </div>
+        <div class="map-step">
+          <div class="step-number">04</div>
+          <div><strong>业务结果放大</strong><span>recruiting, customers, fundraising, legitimacy</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="shell">
+    <section id="map" class="section">
+      <div class="section-label">
+        <div class="section-kicker">Part 01</div>
+        <h2>a16z 创始人 IP 打法地图</h2>
+      </div>
+      <div>
+        <h3>1. 底层判断：创始人正在成为公司品牌的第一入口</h3>
+        <p>a16z 过去几年释放了一个非常明确的信号：在新媒体时代，很多时候用户先感知到的不是公司品牌，而是创始人本人。</p>
+        <p>最能代表这个变化的官方内容包括 <a href="https://a16z.com/what-is-new-media/" target="_blank" rel="noopener">What is New Media?</a>、<a href="https://a16z.com/podcast/a16zs-new-media-playbook/" target="_blank" rel="noopener">a16z’s New Media Playbook</a> 和 <a href="https://a16z.com/meet-the-new-a16z-speedrun/" target="_blank" rel="noopener">Meet the new a16z speedrun!</a>。</p>
+        <ul>
+          <li><code>What is New Media?</code> 提到 a16z 要帮助 founders 获得 <code>legitimacy, taste, brandbuilding, expertise, and momentum</code>。</li>
+          <li><code>a16z’s New Media Playbook</code> 明确提出 <code>individuals now matter more than corporate brands</code>。</li>
+          <li><code>Meet the new a16z speedrun!</code> 写道：<code>We see every founder as a storyteller and every startup as a movement.</code></li>
+        </ul>
+        <div class="quote">创始人不只是运营公司的人，也应该是叙事的发起者、品牌的承载者、分发的放大器，以及新产品 launch 的核心界面。</div>
+
+        <h3>2. 内容层：公开讲“个人品牌”的核心材料</h3>
+        <p>这是最接近“创始人 IP / 个人品牌”主题的 a16z 官方内容。它们共同说明：品牌不会因为你不做就不存在，创始人需要主动定义外界如何记住自己。</p>
+        <div class="source-list">
+          <a class="source-link" href="https://a16z.com/podcast/a16z-podcast-build-your-personal-brand/" target="_blank" rel="noopener"><strong>Build Your Personal Brand</strong><span>最直接讲 personal brand 的 a16z 官方内容。</span></a>
+          <a class="source-link" href="https://a16z.com/winning-founders-influencing-everyone/" target="_blank" rel="noopener"><strong>Winning Founders & Influencing Everyone</strong><span>讲 branding、marketing 与 influence 的基本规则。</span></a>
+          <a class="source-link" href="https://a16z.com/podcast/a16z-podcast-brand-building-ideas-and-people/" target="_blank" rel="noopener"><strong>Brand Building Ideas... and People</strong><span>解释 PR、品牌塑造与媒体叙事的作用。</span></a>
+          <a class="source-link" href="https://a16z.com/podcast/a16z-podcast-the-why-how-and-when-of-pr/" target="_blank" rel="noopener"><strong>The Why, How, and When of PR</strong><span>讨论创业公司何时做 PR、如何避免被别人先定义。</span></a>
+        </div>
+
+        <h3>3. 执行层：New Media 不是内容团队，而是创始人叙事基础设施</h3>
+        <p>在 <a href="https://a16z.com/what-is-new-media/" target="_blank" rel="noopener">What is New Media?</a> 里，a16z 展示的不是一个普通媒体小组，而是一整套面向 portfolio 的叙事与分发系统。</p>
+        <ul>
+          <li><code>New Media team</code></li>
+          <li><code>Forward deployed New Media</code></li>
+          <li><code>high-signal talent ecosystem</code></li>
+          <li><code>Launch as a Service</code></li>
+          <li><code>timeline takeover</code></li>
+          <li><code>8-week New Media fellowship</code></li>
+        </ul>
+        <p>它服务的对象不只是内容本身，而是产品发布、公司 launch、视频与播客、owned channels、社区动员和 launch day 声量放大。</p>
+
+        <h3>4. 项目层：品牌、story 与 GTM 已被写进 founder program</h3>
+        <p>a16z 并没有把这件事停留在观点上，而是把它嵌进 founder 项目。最典型的入口是 <a href="https://speedrun.a16z.com/faq" target="_blank" rel="noopener">speedrun FAQ</a>、<a href="https://speedrun.a16z.com/apply" target="_blank" rel="noopener">speedrun apply</a> 和 <a href="https://a16z.com/games/" target="_blank" rel="noopener">a16z Games / Speedrun</a>。</p>
+        <p><code>speedrun FAQ</code> 明确写到：<code>Brand Building & Go-to-Market Strategy: Crafting your story, marketing, and driving product-led growth.</code></p>
+
+        <h3>5. 导师层：personal branding 已被当成可训练能力</h3>
+        <p>在 <a href="https://a16z.com/txo/about/" target="_blank" rel="noopener">TxO About</a> 页，a16z 官方列出的 mentor expertise 包括 <code>Personal Branding</code>、<code>Storytelling</code>、<code>Product Storytelling</code>、<code>Content Marketing</code>、<code>Communications</code>、<code>Pitching</code>、<code>Presentation Techniques</code> 和 <code>Video Production</code>。</p>
+        <p>这说明创始人 IP 并不是一种玄学天赋，而是一组可以被拆解、训练、辅导和复制的能力。</p>
+
+        <h3>6. 平台层：传播能力本来就是 a16z 平台价值的一部分</h3>
+        <p>从 <a href="https://a16z.com/about/" target="_blank" rel="noopener">About a16z</a>、<a href="https://a16z.com/category/company-building/" target="_blank" rel="noopener">Company Building</a>、<a href="https://a16z.com/category/company-building/marketing/" target="_blank" rel="noopener">Marketing</a> 和 <a href="https://a16z.com/author/margit-wennmachers/" target="_blank" rel="noopener">Margit Wennmachers 作者页</a> 可以看到，a16z 长期就把营销与传播作为平台服务的一部分。</p>
+        <p>背后的逻辑很一致：创业公司不仅需要资本，也需要 narrative；创始人不仅需要产品和技术，也需要 public presence；市场不会自动正确理解你，除非你主动组织表达。</p>
+
+        <h3>7. 一张图看懂完整链路</h3>
+        <div class="chain">
+          <div class="chain-item"><b>01</b><div><strong>世界观升级</strong><span>承认创始人本身就是品牌入口。</span></div></div>
+          <div class="chain-item"><b>02</b><div><strong>个人品牌认知</strong><span>定义创始人的 story、观点与心智定位。</span></div></div>
+          <div class="chain-item"><b>03</b><div><strong>New Media 执行</strong><span>通过内容、视频、播客、社交平台和 owned channels 做持续表达。</span></div></div>
+          <div class="chain-item"><b>04</b><div><strong>Launch 放大</strong><span>把表达服务于产品发布、增长、招聘、融资和组织建设。</span></div></div>
+          <div class="chain-item"><b>05</b><div><strong>品牌心智沉淀</strong><span>最终形成公司的长期 narrative advantage。</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="section-label">
+        <div class="section-kicker">Part 02</div>
+        <h2>a16z 创始人 IP 方法论总结</h2>
+      </div>
+      <div>
+        <h3>1. 品牌不是你做不做，而是你是否主动参与塑造</h3>
+        <p>最经典的起点来自 <a href="https://a16z.com/podcast/a16z-podcast-build-your-personal-brand/" target="_blank" rel="noopener">Build Your Personal Brand</a>。外界一定会形成对你的认知。你不主动表达，并不代表你没有品牌，只代表这个品牌会被环境、媒体、同行和碎片化印象共同定义。</p>
+
+        <h3>2. 创始人 IP 的第一步不是开号，而是占据清晰心智位置</h3>
+        <p>一个有效的创始人 IP，需要回答：你代表什么类型的创始人，你坚持什么判断，你反对什么行业共识，你在哪个主题上最值得被听。</p>
+
+        <h3>3. 好的 founder story 一定有 tension，而不只是履历</h3>
+        <p>真正有传播力的 founder narrative，不是“我是谁、我做过什么”的平铺直叙，而是我为什么走到这里、我看到了什么别人忽略的东西、我为什么要和主流做法不一样，以及我承担了什么风险或冲突。</p>
+
+        <h3>4. 创始人 IP 的价值，不在于热闹，而在于业务结果</h3>
+        <p>在 a16z 的体系里，创始人 public presence 始终和业务目标连在一起：产品 launch、招聘、融资、销售、BD、客户教育和公司 momentum。</p>
+        <div class="callout">创始人 IP 的本质不是“让你显得更火”，而是“让公司更容易被理解、被相信、被传播”。</div>
+
+        <h3>5. 在新媒体时代，人比机构更能承载信任</h3>
+        <p>平台更偏好鲜明的人，用户更愿意追踪连续表达的人，信任也更容易通过稳定观点和可识别人格积累。对很多初创公司来说，创始人本身往往是最早、最强、最便宜的品牌资产。</p>
+
+        <h3>6. 速度是创始人 IP 的关键优势</h3>
+        <p>a16z 最近的内容非常强调 <code>speed wins</code>。频繁输出，才能得到频繁反馈；快速试错，才能找到真正有效的表达；日常内容积累，才能在重要节点形成放大效应。</p>
+
+        <h3>7. 真正的壁垒不是一次爆款，而是 owned distribution</h3>
+        <p>创始人不能只依赖外部媒体，而要逐步建立自己的分发渠道，例如 X、LinkedIn、Newsletter、播客、短视频平台或 founder blog。它的价值在于，公司不需要每次都重新借别人的舞台说话。</p>
+
+        <h3>8. 最终目标不是把创始人变成网红，而是让公司获得叙事与分发能力</h3>
+        <p>a16z 的 New Media fellowship 更准确的理解是：培养一批懂 story、懂内容、懂 launch、懂社区的人，帮助 portfolio 形成叙事与分发肌肉。创始人则是这套系统最强的信任入口和放大器。</p>
+      </div>
+    </section>
+
+    <section id="actions" class="section">
+      <div class="section-label">
+        <div class="section-kicker">Part 03</div>
+        <h2>创始人可以直接借鉴的行动框架</h2>
+      </div>
+      <div>
+        <div class="action-grid">
+          <div class="action-card">
+            <h3>第一步：定义心智定位</h3>
+            <p>先不要急着做内容。先回答：你最想被哪类人记住？他们应该用哪句话概括你？你最想占据哪个议题？</p>
+          </div>
+          <div class="action-card">
+            <h3>第二步：提炼核心 story</h3>
+            <p>把起点、洞察、冲突、判断和“为什么必须做这件事”写清楚。履历提供可信度，tension 才形成记忆点。</p>
+          </div>
+          <div class="action-card">
+            <h3>第三步：建立最小分发系统</h3>
+            <p>先选 1 到 2 个你能稳定输出的平台，建立节奏感。重点不是华丽，而是连续性和辨识度。</p>
+          </div>
+          <div class="action-card">
+            <h3>第四步：绑定业务节点</h3>
+            <p>让内容服务于新产品上线、功能解释、行业判断、招聘、客户教育、市场信任和融资叙事。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section">
+      <div class="section-label">
+        <div class="section-kicker">Sources</div>
+        <h2>推荐阅读顺序</h2>
+      </div>
+      <div>
+        <ol class="reading-list">
+          <li><a href="https://a16z.com/what-is-new-media/" target="_blank" rel="noopener">What is New Media?</a></li>
+          <li><a href="https://a16z.com/podcast/a16zs-new-media-playbook/" target="_blank" rel="noopener">a16z’s New Media Playbook</a></li>
+          <li><a href="https://a16z.com/podcast/a16z-podcast-build-your-personal-brand/" target="_blank" rel="noopener">Build Your Personal Brand</a></li>
+          <li><a href="https://speedrun.a16z.com/faq" target="_blank" rel="noopener">speedrun FAQ</a></li>
+          <li><a href="https://a16z.com/txo/about/" target="_blank" rel="noopener">TxO About</a></li>
+          <li><a href="https://a16z.com/winning-founders-influencing-everyone/" target="_blank" rel="noopener">Winning Founders & Influencing Everyone</a></li>
+          <li><a href="https://a16z.com/podcast/a16z-podcast-brand-building-ideas-and-people/" target="_blank" rel="noopener">Brand Building Ideas... and People</a></li>
+          <li><a href="https://a16z.com/podcast/the-secret-marketing-strategy-that-built-a16z-from-zero-to-legendary-vc-firm/" target="_blank" rel="noopener">The Secret Marketing Strategy That Built a16z</a></li>
+        </ol>
+        <div class="callout">对今天的创始人来说，创始人 IP 不是额外工作，而越来越像公司建设的一部分。不是为了把自己变成 KOL，而是为了让正确的人，更快、更准地理解你在做什么，以及为什么这件事值得被相信。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div>整理：yukiyuki.ai。基于 a16z 官方公开内容，最后更新：2026-04-25。</div>
+  </footer>
+</body>
+</html>

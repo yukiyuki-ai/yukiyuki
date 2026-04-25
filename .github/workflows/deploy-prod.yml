@@ -21,8 +21,8 @@ jobs:
             --exclude='.*' \
             --exclude='upload_staging' \
             --include='*/' \
-            --include='GTM' \
             --include='competitiveresearch' \
+            --include='founderip/a16zguide' \
             --include='sharing/0424aimoneychain' \
             --include='vibeknow/reddit' \
             --include='anytoken/reddit' \
@@ -64,7 +64,7 @@ jobs:
               --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
               --container-name \$web \
               --name GTM \
-              --file upload_staging/GTM \
+              --file upload_staging/GTM.html \
               --content-type text/html \
               --overwrite \
               --no-progress
@@ -75,6 +75,16 @@ jobs:
               --container-name \$web \
               --name competitiveresearch \
               --file upload_staging/competitiveresearch \
+              --content-type text/html \
+              --overwrite \
+              --no-progress
+
+            az storage blob upload \
+              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+              --container-name \$web \
+              --name founderip/a16zguide \
+              --file upload_staging/founderip/a16zguide \
               --content-type text/html \
               --overwrite \
               --no-progress
@@ -99,19 +109,23 @@ jobs:
               --overwrite \
               --no-progress
 
-            az storage blob delete-batch \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --source \$web \
-              --pattern "vibeknow/reddit/*" \
-              --no-progress
-
-            az storage blob delete-batch \
-              --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
-              --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
-              --source \$web \
-              --pattern "anytoken/reddit/*" \
-              --no-progress
+            for stale_blob in \
+              "vibeknow/reddit/index.html" \
+              "vibeknow/reddit/vibeknow_reddit_master_tabs.xlsx" \
+              "anytoken/reddit/index.html" \
+              "anytoken/reddit/enterprise_ai_management_cluster_map.xlsx" \
+              "anytoken/reddit/enterprise_ai_management_reddit_master_tabs.xlsx" \
+              "anytoken/reddit/reddit_enterprise_ai_management_curated_high_signal.xlsx" \
+              "anytoken/reddit/reddit_enterprise_ai_management_readable_subset_final.xlsx"
+            do
+              az storage blob delete \
+                --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
+                --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+                --container-name \$web \
+                --name "$stale_blob" \
+                --delete-snapshots include \
+                --only-show-errors || true
+            done
 
             az storage blob upload \
               --account-name ${{ vars.AZURE_STORAGE_ACCOUNT_NAME }} \
