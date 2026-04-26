@@ -704,6 +704,10 @@
           <span class="view-icon">☷</span>
           <span>By Status</span>
         </button>
+        <button class="view-tab" type="button" data-view="project">
+          <span class="view-icon">▦</span>
+          <span>By Project</span>
+        </button>
       </section>
 
       <section class="toolbar" aria-label="Board controls">
@@ -1044,10 +1048,10 @@
       });
     }
 
-    function uniqueValues(items, field) {
+    function uniqueValues(items, field, fallback = "No Tag") {
       const values = [];
       items.forEach((project) => {
-        const value = project[field] || "No Tag";
+        const value = project[field] || fallback;
         if (!values.includes(value)) values.push(value);
       });
       return values;
@@ -1056,6 +1060,14 @@
     function currentGroups(filtered) {
       if (activeView === "status") {
         return statuses.map((status) => ({ field: "status", value: status, label: status }));
+      }
+      if (activeView === "project") {
+        const source = projectFilter.value === "All" ? projects : filtered;
+        return uniqueValues(source, "project", defaultProject).map((project) => ({
+          field: "project",
+          value: project,
+          label: project
+        }));
       }
       const source = tagFilter.value === "All" ? projects : filtered;
       return uniqueValues(source, "tag").map((tag) => ({ field: "tag", value: tag, label: tag }));
