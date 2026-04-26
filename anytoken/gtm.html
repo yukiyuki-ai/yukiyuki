@@ -443,6 +443,23 @@
       padding: 10px;
     }
 
+    .card-subgroup {
+      display: grid;
+      gap: 8px;
+    }
+
+    .card-subgroup + .card-subgroup {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-subgroup-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .card {
       display: grid;
       gap: 10px;
@@ -1154,6 +1171,22 @@
       `;
     }
 
+    function renderGroupedProjectCards(cards) {
+      const tags = uniqueValues(cards, "tag");
+      return tags.map((tag) => {
+        const tagCards = cards.filter((project) => (project.tag || "No Tag") === tag);
+        return `
+          <div class="card-subgroup">
+            <div class="card-subgroup-title">
+              <span class="tag-badge" ${tagStyle(tag)}>${escapeHtml(tag)}</span>
+              <span class="count">${tagCards.length}</span>
+            </div>
+            ${tagCards.map(renderCard).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderBoard() {
       const filtered = visibleProjects();
       const groups = currentGroups(filtered);
@@ -1171,7 +1204,9 @@
               <span class="count">${cards.length}</span>
             </header>
             <div class="cards">
-              ${cards.length ? cards.map(renderCard).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
+              ${cards.length
+                ? (group.field === "project" ? renderGroupedProjectCards(cards) : cards.map(renderCard).join(""))
+                : '<div class="empty">Drop a project here or create a new one.</div>'}
             </div>
           </section>
         `;
