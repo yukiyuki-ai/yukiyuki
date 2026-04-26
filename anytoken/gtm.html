@@ -53,6 +53,76 @@
     button { color: inherit; }
     a { color: inherit; text-decoration: none; }
 
+    body.auth-locked {
+      overflow: hidden;
+      background: var(--board);
+    }
+
+    body.auth-locked .page,
+    body.auth-locked .modal {
+      display: none;
+    }
+
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--board);
+    }
+
+    body:not(.auth-locked) .auth-gate { display: none; }
+
+    .auth-card {
+      width: min(100%, 420px);
+      display: grid;
+      gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 18px 50px rgba(31, 35, 41, 0.12);
+    }
+
+    .auth-card h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .auth-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .auth-card label {
+      display: grid;
+      gap: 8px;
+      color: var(--faint);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .auth-card input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+      text-transform: none;
+    }
+
+    .auth-error {
+      min-height: 18px;
+      color: var(--red);
+      font-size: 13px;
+    }
+
     .page {
       width: min(calc(100% - 28px), var(--content));
       margin: 0 auto;
@@ -624,6 +694,18 @@
       background: var(--soft);
     }
 
+    .field-link {
+      justify-self: start;
+      color: var(--blue);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .field-link.is-disabled {
+      color: var(--faint);
+      pointer-events: none;
+    }
+
     textarea {
       resize: vertical;
       line-height: 1.5;
@@ -687,7 +769,23 @@
     }
   </style>
 </head>
-<body>
+<body class="auth-locked">
+  <section class="auth-gate" id="authGate" aria-label="Password required">
+    <form class="auth-card" id="authForm">
+      <div>
+        <div class="eyebrow">Private GTM workspace</div>
+        <h1>请输入访问密码</h1>
+      </div>
+      <p>这个 AnyToken / Clawwallet GTM 看板不是公开页面。输入密码后，本浏览器会记住 12 小时。</p>
+      <label for="authPassword">
+        Password
+        <input id="authPassword" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button class="button primary" type="submit">进入看板</button>
+    </form>
+  </section>
+
   <div class="page">
     <header class="topbar">
       <a class="brand" href="/">
@@ -696,6 +794,7 @@
       </a>
       <div class="actions">
         <button class="button" type="button" id="exportButton">Export JSON</button>
+        <button class="button" type="button" id="exportCsvButton">Export CSV</button>
         <button class="button danger" type="button" id="resetButton">Reset template</button>
         <button class="button primary" type="button" id="newTaskButton">New project</button>
       </div>
@@ -927,6 +1026,7 @@
         <div class="form-field">
           <label for="taskDoc">Doc Link</label>
           <input id="taskDoc" type="url" placeholder="https://...">
+          <a class="field-link is-disabled" id="taskDocOpenLink" href="#" target="_blank" rel="noopener">Open doc link</a>
         </div>
 
         <div class="form-field full">
@@ -947,17 +1047,28 @@
 
   <script>
     const STORAGE_KEY = "anytoken-gtm-kanban-v3";
+    const ACCESS_HASH = "3ce3601866cdb4083a2d435ea5f798114d2a6649565076233927130ff5a27a23";
+    const ACCESS_STORAGE_KEY = `${STORAGE_KEY}-access`;
+    const ACCESS_TTL_MS = 12 * 60 * 60 * 1000;
     const statuses = ["Not started", "In progress", "Done"];
     const defaultProject = "AnyToken";
     const projectOptions = ["AnyToken", "Clawwallet"];
+    const clawwalletScenarioIds = new Set([
+      "scenario-map",
+      "x402-api-payment",
+      "arbitrage-yield",
+      "web3-interaction",
+      "agent-task-market",
+      "trading-nonfocus"
+    ]);
     const seededProjects = [
       { project: "AnyToken", id: "meeting-0422", name: "04-22 会议记录整理", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://api.plaud.cn/file/share/a36f1776869117698", summary: "把 Web3 与 AI 多项目讨论中的关键判断沉淀成 GTM 假设、场景优先级和下一步验证问题。" },
-      { project: "AnyToken", id: "scenario-map", name: "场景端总表：机会池与取舍", priority: "High", status: "In progress", tag: "Scenario", owner: "Yuki", start: "", due: "", progress: 45, doc: "", summary: "汇总 x402 支付、套利、交互、任务市场和交易五类场景；抱大腿不放在场景里，单独进入 Strategy。" },
-      { project: "AnyToken", id: "x402-api-payment", name: "场景：x402 支付 / API 中转站化", priority: "High", status: "In progress", tag: "Scenario", owner: "", start: "", due: "", progress: 30, doc: "", summary: "主场景是 LLM token API key 中转站；延展到 X/Twitter API、爬虫、商业 API、报告等低额高频 API 支付。开发成本低，适合作为最快验证入口。" },
-      { project: "AnyToken", id: "arbitrage-yield", name: "场景：稳定套利产品", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "评估资金费率套利、稳定币 DeFi 收益、liquidity 套利、liquidation 套利等相对稳定场景，目标 6-10% 年化。开发成本高，需明确风控和持续维护边界。" },
-      { project: "AnyToken", id: "web3-interaction", name: "场景：Web3 交互与积分", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "为需要交互或撸毛的 Web3 项目提供自动/半自动 DeFi 产品交互、积分获取和用户自主控制方案。开发成本极高，适合后置评估。" },
-      { project: "AnyToken", id: "agent-task-market", name: "场景：Agent 任务市场", priority: "Low", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "观察是否存在面向 agent 的任务市场机会，重点看供给质量、结算方式、任务标准化程度和网络效应。" },
-      { project: "AnyToken", id: "trading-nonfocus", name: "场景：交易方向暂不主推", priority: "Low", status: "Done", tag: "Scenario", owner: "", start: "", due: "", progress: 100, doc: "", summary: "交易竞争过强，且不够 mass adoption；大部分普通用户交易亏损，不作为当前核心 GTM 切入点。" },
+      { project: "Clawwallet", id: "scenario-map", name: "场景端总表：机会池与取舍", priority: "High", status: "In progress", tag: "Scenario", owner: "Yuki", start: "", due: "", progress: 45, doc: "", summary: "汇总 x402 支付、套利、交互、任务市场和交易五类场景；抱大腿不放在场景里，单独进入 Strategy。" },
+      { project: "Clawwallet", id: "x402-api-payment", name: "场景：x402 支付 / API 中转站化", priority: "High", status: "In progress", tag: "Scenario", owner: "", start: "", due: "", progress: 30, doc: "", summary: "主场景是 LLM token API key 中转站；延展到 X/Twitter API、爬虫、商业 API、报告等低额高频 API 支付。开发成本低，适合作为最快验证入口。" },
+      { project: "Clawwallet", id: "arbitrage-yield", name: "场景：稳定套利产品", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "评估资金费率套利、稳定币 DeFi 收益、liquidity 套利、liquidation 套利等相对稳定场景，目标 6-10% 年化。开发成本高，需明确风控和持续维护边界。" },
+      { project: "Clawwallet", id: "web3-interaction", name: "场景：Web3 交互与积分", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "为需要交互或撸毛的 Web3 项目提供自动/半自动 DeFi 产品交互、积分获取和用户自主控制方案。开发成本极高，适合后置评估。" },
+      { project: "Clawwallet", id: "agent-task-market", name: "场景：Agent 任务市场", priority: "Low", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "观察是否存在面向 agent 的任务市场机会，重点看供给质量、结算方式、任务标准化程度和网络效应。" },
+      { project: "Clawwallet", id: "trading-nonfocus", name: "场景：交易方向暂不主推", priority: "Low", status: "Done", tag: "Scenario", owner: "", start: "", due: "", progress: 100, doc: "", summary: "交易竞争过强，且不够 mass adoption；大部分普通用户交易亏损，不作为当前核心 GTM 切入点。" },
       { project: "AnyToken", id: "anchor-partner-strategy", name: "战略：抱大腿 / Anchor Partner", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 25, doc: "", summary: "这是 GTM 战略，不是场景。目标是找能提供信任背书、分发、钱包/支付入口或 API 生态的合作方，降低冷启动成本。" },
       { project: "AnyToken", id: "anchor-stripe", name: "目标伙伴研究：Stripe", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Stripe 的 crypto、x402、agent payment、developer platform 相关入口，判断 AnyToken 是否能作为 API 服务发现/支付分发层补位。" },
       { project: "AnyToken", id: "anchor-coinbase", name: "目标伙伴研究：Coinbase", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Coinbase Developer Platform、wallet、Base 生态、x402 分发入口，判断是否适合作为钱包终端服务发现和推荐层。" },
@@ -996,6 +1107,11 @@
     const tagFilter = document.querySelector("#tagFilter");
     const priorityFilter = document.querySelector("#priorityFilter");
     const searchInput = document.querySelector("#searchInput");
+    const taskDocInput = document.querySelector("#taskDoc");
+    const taskDocOpenLink = document.querySelector("#taskDocOpenLink");
+    const authForm = document.querySelector("#authForm");
+    const authPassword = document.querySelector("#authPassword");
+    const authError = document.querySelector("#authError");
     const saveNote = document.querySelector("#saveNote");
     const modal = document.querySelector("#editorModal");
     const form = document.querySelector("#taskForm");
@@ -1004,11 +1120,48 @@
       return JSON.parse(JSON.stringify(items));
     }
 
-    function mergeSeedProjects(saved) {
-      const normalized = saved.map((project) => ({
-        project: project.project || defaultProject,
-        ...project
+    async function hashPassword(value) {
+      const encoded = new TextEncoder().encode(value);
+      const digest = await crypto.subtle.digest("SHA-256", encoded);
+      return Array.from(new Uint8Array(digest))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function hasActiveAccess() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ACCESS_STORAGE_KEY));
+        return saved && saved.expiresAt > Date.now();
+      } catch {
+        return false;
+      }
+    }
+
+    function unlockBoard() {
+      document.body.classList.remove("auth-locked");
+      authError.textContent = "";
+    }
+
+    function rememberAccess() {
+      localStorage.setItem(ACCESS_STORAGE_KEY, JSON.stringify({
+        expiresAt: Date.now() + ACCESS_TTL_MS
       }));
+    }
+
+    if (hasActiveAccess()) {
+      unlockBoard();
+    } else {
+      window.setTimeout(() => authPassword.focus(), 0);
+    }
+
+    function mergeSeedProjects(saved) {
+      const normalized = saved.map((project) => {
+        const projectName = project.project || defaultProject;
+        return {
+          ...project,
+          project: clawwalletScenarioIds.has(project.id) ? "Clawwallet" : projectName
+        };
+      });
       const knownIds = new Set(normalized.map((project) => project.id));
       const missing = seededProjects.filter((project) => !knownIds.has(project.id));
       return [...normalized, ...cloneProjects(missing)];
@@ -1152,6 +1305,14 @@
       `;
     }
 
+    function updateDocOpenLink() {
+      const url = taskDocInput.value.trim();
+      const hasUrl = /^https?:\/\//i.test(url);
+      taskDocOpenLink.href = hasUrl ? url : "#";
+      taskDocOpenLink.classList.toggle("is-disabled", !hasUrl);
+      taskDocOpenLink.textContent = hasUrl ? "Open doc link" : "No doc link";
+    }
+
     function renderBoard() {
       const filtered = visibleProjects();
       const groups = currentGroups(filtered);
@@ -1246,6 +1407,7 @@
       document.querySelector("#taskDue").value = project.due;
       document.querySelector("#taskProgress").value = project.progress;
       document.querySelector("#taskDoc").value = project.doc;
+      updateDocOpenLink();
       document.querySelector("#taskSummary").value = project.summary;
       document.querySelector("#deleteTaskButton").style.visibility = "visible";
       modal.classList.add("is-open");
@@ -1261,6 +1423,7 @@
       document.querySelector("#taskProject").value = projectFilter.value !== "All" ? projectFilter.value : defaultProject;
       document.querySelector("#taskTag").value = tagFilter.value !== "All" ? tagFilter.value : "Distribution";
       document.querySelector("#taskProgress").value = 0;
+      updateDocOpenLink();
       document.querySelector("#deleteTaskButton").style.visibility = "hidden";
       modal.classList.add("is-open");
       document.body.classList.add("modal-open");
@@ -1288,6 +1451,43 @@
         doc: document.querySelector("#taskDoc").value.trim(),
         summary: document.querySelector("#taskSummary").value.trim()
       };
+    }
+
+    function downloadBlob(content, type, filename) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function csvEscape(value) {
+      const text = String(value ?? "");
+      return `"${text.replaceAll('"', '""')}"`;
+    }
+
+    function exportProjectsCsv() {
+      const columns = [
+        ["id", "ID"],
+        ["name", "Name"],
+        ["project", "Project"],
+        ["status", "Status"],
+        ["tag", "Tag"],
+        ["priority", "Priority"],
+        ["owner", "Owner"],
+        ["start", "Start"],
+        ["due", "Due"],
+        ["progress", "Progress"],
+        ["doc", "Doc"],
+        ["summary", "Summary"]
+      ];
+      const header = columns.map(([, label]) => csvEscape(label)).join(",");
+      const rows = projects.map((project) => columns
+        .map(([key]) => csvEscape(project[key]))
+        .join(","));
+      downloadBlob(`\ufeff${[header, ...rows].join("\n")}`, "text/csv;charset=utf-8", "anytoken-gtm-kanban.csv");
     }
 
     form.addEventListener("submit", (event) => {
@@ -1326,6 +1526,23 @@
 
     document.querySelector("#newTaskButton").addEventListener("click", openNewProject);
     document.querySelector("#closeModalButton").addEventListener("click", closeEditor);
+    taskDocInput.addEventListener("input", updateDocOpenLink);
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      authError.textContent = "";
+      try {
+        const hash = await hashPassword(authPassword.value);
+        if (hash !== ACCESS_HASH) {
+          authError.textContent = "密码不对，再试一次。";
+          authPassword.select();
+          return;
+        }
+        rememberAccess();
+        unlockBoard();
+      } catch {
+        authError.textContent = "当前浏览器不支持安全校验，请换用新版浏览器。";
+      }
+    });
     modal.addEventListener("click", (event) => {
       if (event.target === modal) closeEditor();
     });
@@ -1350,14 +1567,9 @@
     });
 
     document.querySelector("#exportButton").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(projects, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "anytoken-gtm-kanban.json";
-      link.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(JSON.stringify(projects, null, 2), "application/json", "anytoken-gtm-kanban.json");
     });
+    document.querySelector("#exportCsvButton").addEventListener("click", exportProjectsCsv);
 
     window.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && modal.classList.contains("is-open")) closeEditor();
