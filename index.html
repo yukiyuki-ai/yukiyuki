@@ -803,6 +803,66 @@
     color: var(--ink-mute);
   }
 
+  /* ============ SUPPORT ============ */
+  .support {
+    padding: 26px 0 0;
+  }
+  .support-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 20px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(135deg, rgba(232,90,48,0.06), transparent 44%),
+      var(--surface);
+  }
+  .support-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .support-title {
+    font-size: clamp(18px, 2.8vw, 22px);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .support-copy {
+    max-width: 620px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .support-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-mute);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  button.support-status {
+    cursor: pointer;
+  }
+  button.support-status:hover,
+  button.support-status:focus-visible {
+    outline: none;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
   /* ============ FRIENDS ============ */
   .friends {
     padding: 30px 0 20px;
@@ -901,6 +961,8 @@
     .lab-arrow { transform: rotate(90deg); margin: 2px 0; }
     .lab-tools { grid-template-columns: 1fr; }
     .modules { grid-template-columns: 1fr; }
+    .support-card { grid-template-columns: 1fr; }
+    .support-status { width: fit-content; }
     .foot { padding: 16px 20px; }
     .friends-meta { flex-direction: column; align-items: flex-start; }
   }
@@ -1355,6 +1417,20 @@
   </div>
 </section>
 
+<!-- ============ SUPPORT ============ -->
+<section class="wrap" id="support">
+  <div class="support">
+    <div class="support-card">
+      <div>
+        <div class="support-kicker" data-i18n="supportKicker">OPTIONAL · 随喜</div>
+        <h2 class="support-title" data-i18n="supportTitle">随喜打赏</h2>
+        <p class="support-copy" data-i18n="supportCopy">如果这些内容或工具帮到你，可以请我喝杯咖啡。不强求，随缘，主打一个开心。</p>
+      </div>
+      <button class="support-status" type="button" data-modal="support" data-i18n="supportStatus">查看二维码</button>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FRIENDS ============ -->
 <section class="wrap" id="friends">
   <div class="friends">
@@ -1469,6 +1545,10 @@
       friendsSub: "我愿意实名推荐的一小群人",
       friendsLine: "和喜欢我，和我喜欢的人一起工作生活赚钱。",
       friendsStatus: "建设中，还没有上线。",
+      supportKicker: "OPTIONAL · 随喜",
+      supportTitle: "随喜打赏",
+      supportCopy: "如果这些内容或工具帮到你，可以请我喝杯咖啡。不强求，随缘，主打一个开心。",
+      supportStatus: "查看二维码",
       footerMade: "made by yuki, with too much coffee",
       footerStatus: "still building",
     },
@@ -1548,6 +1628,10 @@
       friendsSub: "A small group of people I would actually vouch for",
       friendsLine: "Working, living, and making money with people I like — and who like me back.",
       friendsStatus: "Still being built. Not live yet.",
+      supportKicker: "OPTIONAL · TIP JAR",
+      supportTitle: "Buy me a coffee",
+      supportCopy: "If the writing or tools helped you, you can send a small tip. Totally optional, very appreciated.",
+      supportStatus: "View QR",
       footerMade: "made by yuki, with too much coffee",
       footerStatus: "still building",
     },
@@ -1573,6 +1657,12 @@
       copy: { zh: "扫码申请加入 AI 反焦虑联盟。", en: "Scan to apply for the AI Anti-FOMO Club." },
       image: "assets/anti-fomo-club-qr.png",
       alt: { zh: "AI 反焦虑联盟二维码", en: "AI Anti-FOMO Club QR code" },
+    },
+    support: {
+      title: { zh: "随喜打赏", en: "Tip jar" },
+      copy: { zh: "扫码随喜打赏。谢谢你给这个小网站添一口咖啡。", en: "Scan to send a small tip. Thank you for fueling this little site." },
+      image: "assets/suixi-dashang-qr.png",
+      alt: { zh: "随喜打赏二维码", en: "Tip jar QR code" },
     },
   };
 
