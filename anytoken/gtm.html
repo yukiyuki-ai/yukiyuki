@@ -12,9 +12,9 @@
       --board: #f7f8fa;
       --card: #ffffff;
       --soft: #f5f6f8;
-      --text: #1f2329;
-      --muted: #646a73;
-      --faint: #8f959e;
+      --text: #17202a;
+      --muted: #4e5969;
+      --faint: #7b8494;
       --line: #dee0e3;
       --line-strong: #c9cdd4;
       --blue: #3370ff;
@@ -28,7 +28,7 @@
       --shadow: 0 1px 1px rgba(31, 35, 41, 0.04);
       --radius: 8px;
       --content: 1440px;
-      --sans: "Aptos", "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --sans: "SF Pro Text", "PingFang SC", "Aptos", "Avenir Next", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", monospace;
     }
 
@@ -42,6 +42,9 @@
       font-family: var(--sans);
       font-size: 14px;
       letter-spacing: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     body.modal-open { overflow: hidden; }
@@ -97,7 +100,7 @@
       border: 1px solid var(--line-strong);
       border-radius: var(--radius);
       background: var(--card);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
     }
 
@@ -128,8 +131,9 @@
 
     .eyebrow {
       color: var(--blue);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
     }
 
@@ -139,15 +143,15 @@
       margin-top: 8px;
       font-size: clamp(26px, 3.4vw, 38px);
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.15;
     }
 
     .intro {
       max-width: 740px;
       margin-top: 10px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 14.5px;
+      line-height: 1.68;
     }
 
     .metrics {
@@ -172,7 +176,7 @@
 
     .metric span {
       color: var(--faint);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       text-transform: uppercase;
     }
@@ -189,8 +193,8 @@
       display: block;
       margin-top: 4px;
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.35;
+      font-size: 12.5px;
+      line-height: 1.45;
     }
 
     .toolbar {
@@ -219,7 +223,7 @@
 
     .field span {
       color: var(--faint);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
     }
 
@@ -236,7 +240,7 @@
 
     .save-note {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 400;
     }
 
@@ -260,6 +264,7 @@
       background: transparent;
       color: var(--muted);
       font-weight: 500;
+      font-size: 14px;
     }
 
     .view-tab.is-active {
@@ -336,6 +341,7 @@
       border-radius: 999px;
       background: var(--tag-bg, var(--blue-soft));
       color: var(--tag-text, var(--blue));
+      font-size: 13px;
       font-weight: 600;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -374,14 +380,14 @@
 
     .tag-guide-note {
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 12.5px;
+      line-height: 1.5;
     }
 
     .tag-guide-summary::after {
       content: "展开";
       color: var(--blue);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
     }
 
@@ -395,8 +401,8 @@
 
     .tag-guide p {
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 12.5px;
+      line-height: 1.5;
     }
 
     .tag-definitions {
@@ -417,8 +423,8 @@
 
     .tag-definition p {
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 12.5px;
+      line-height: 1.5;
     }
 
     .count {
@@ -432,7 +438,7 @@
       background: rgba(31, 35, 41, 0.08);
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
     }
 
@@ -465,8 +471,9 @@
     }
 
     .card h3 {
-      font-size: 15px;
-      line-height: 1.36;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .icon-button {
@@ -498,7 +505,7 @@
       border-radius: 999px;
       background: rgba(31, 35, 41, 0.08);
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -510,8 +517,8 @@
 
     .card-summary {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.48;
+      font-size: 13.5px;
+      line-height: 1.62;
     }
 
     .card-footer {
@@ -520,7 +527,7 @@
       justify-content: space-between;
       gap: 8px;
       color: var(--faint);
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .mini-progress {
@@ -543,8 +550,8 @@
       border: 1px dashed var(--line-strong);
       border-radius: var(--radius);
       color: var(--faint);
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 13.5px;
+      line-height: 1.55;
       text-align: center;
     }
 
@@ -603,7 +610,7 @@
 
     .form-field label {
       color: var(--faint);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       text-transform: uppercase;
     }
@@ -631,7 +638,7 @@
       padding-top: 20px;
       border-top: 1px solid var(--line);
       color: var(--faint);
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     @media (max-width: 1050px) {
