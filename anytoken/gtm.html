@@ -443,23 +443,6 @@
       padding: 10px;
     }
 
-    .card-subgroup {
-      display: grid;
-      gap: 8px;
-    }
-
-    .card-subgroup + .card-subgroup {
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .card-subgroup-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
     .card {
       display: grid;
       gap: 10px;
@@ -752,10 +735,6 @@
           <span class="view-icon">☷</span>
           <span>By Status</span>
         </button>
-        <button class="view-tab" type="button" data-view="project">
-          <span class="view-icon">▦</span>
-          <span>By Project</span>
-        </button>
       </section>
 
       <section class="toolbar" aria-label="Board controls">
@@ -1002,6 +981,7 @@
     let projects = loadProjects();
     let activeId = null;
     let activeView = localStorage.getItem(`${STORAGE_KEY}-view`) || "tag";
+    if (!["tag", "status"].includes(activeView)) activeView = "tag";
 
     const board = document.querySelector("#board");
     const viewButtons = document.querySelectorAll("[data-view]");
@@ -1109,14 +1089,6 @@
       if (activeView === "status") {
         return statuses.map((status) => ({ field: "status", value: status, label: status }));
       }
-      if (activeView === "project") {
-        const source = projectFilter.value === "All" ? projects : filtered;
-        return uniqueValues(source, "project", defaultProject).map((project) => ({
-          field: "project",
-          value: project,
-          label: project
-        }));
-      }
       const source = tagFilter.value === "All" ? projects : filtered;
       return uniqueValues(source, "tag").map((tag) => ({ field: "tag", value: tag, label: tag }));
     }
@@ -1171,22 +1143,6 @@
       `;
     }
 
-    function renderGroupedProjectCards(cards) {
-      const tags = uniqueValues(cards, "tag");
-      return tags.map((tag) => {
-        const tagCards = cards.filter((project) => (project.tag || "No Tag") === tag);
-        return `
-          <div class="card-subgroup">
-            <div class="card-subgroup-title">
-              <span class="tag-badge" ${tagStyle(tag)}>${escapeHtml(tag)}</span>
-              <span class="count">${tagCards.length}</span>
-            </div>
-            ${tagCards.map(renderCard).join("")}
-          </div>
-        `;
-      }).join("");
-    }
-
     function renderBoard() {
       const filtered = visibleProjects();
       const groups = currentGroups(filtered);
@@ -1204,9 +1160,7 @@
               <span class="count">${cards.length}</span>
             </header>
             <div class="cards">
-              ${cards.length
-                ? (group.field === "project" ? renderGroupedProjectCards(cards) : cards.map(renderCard).join(""))
-                : '<div class="empty">Drop a project here or create a new one.</div>'}
+              ${cards.length ? cards.map(renderCard).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
             </div>
           </section>
         `;
