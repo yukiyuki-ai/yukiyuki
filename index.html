@@ -133,6 +133,17 @@
     color: var(--ink-faint);
   }
   .nav .lang b { color: var(--ink); font-weight: 500; }
+  .lang-btn {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink-faint);
+    font: inherit;
+  }
+  .lang-btn.is-active {
+    color: var(--ink);
+    font-weight: 500;
+  }
 
   /* ============ HERO ============ */
   .hero {
@@ -906,11 +917,15 @@
 
 <!-- ============ NAV ============ -->
 <nav class="nav" aria-label="主导航">
-  <a href="#about">关于</a>
-  <a href="#focus">关注</a>
-  <a href="#lab">蒸馏室</a>
-  <a href="#friends">朋友</a>
-  <span class="lang"><b>中文</b> / <a href="#en" style="color:var(--ink-faint);">EN</a></span>
+  <a href="#about" data-i18n="navAbout">关于</a>
+  <a href="#focus" data-i18n="navFocus">关注</a>
+  <a href="#lab" data-i18n="navLab">蒸馏室</a>
+  <a href="#friends" data-i18n="navFriends">朋友</a>
+  <span class="lang" aria-label="Language">
+    <button class="lang-btn is-active" type="button" data-lang="zh">中文</button>
+    /
+    <button class="lang-btn" type="button" data-lang="en">EN</button>
+  </span>
 </nav>
 
 <!-- ============ HERO ============ -->
@@ -924,79 +939,134 @@
         <h1 class="name">Yuki</h1>
       </div>
 
-      <p class="tag-line">这个网站正在施工中，<span class="pulse-dot" aria-hidden="true"></span>本人已上线。</p>
+      <p class="tag-line" data-i18n-html="heroStatus">这个网站正在施工中，<span class="pulse-dot" aria-hidden="true"></span>本人已上线。</p>
 
       <div class="pills">
-        <span class="pill">CEO of Stable Hunter</span>
-        <span class="pill">福布斯 30 Under 30</span>
-        <span class="pill">Global Shaper</span>
-        <span class="pill">清华五道口区块链俱乐部荣誉导师</span>
+        <span class="pill" data-i18n="pillStableHunter">CEO of Stable Hunter</span>
+        <span class="pill" data-i18n="pillForbes">福布斯 30 Under 30</span>
+        <span class="pill" data-i18n="pillGlobalShaper">Global Shaper</span>
+        <span class="pill" data-i18n="pillTsinghua">清华五道口区块链俱乐部荣誉导师</span>
       </div>
     </div>
 
     <div class="flask-wrap" aria-hidden="true">
       <svg viewBox="0 0 240 200">
+        <defs>
+          <linearGradient id="flaskLiquid" x1="96" y1="148" x2="144" y2="164" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#B5C9E0" stop-opacity="0.9"/>
+            <stop offset="0.55" stop-color="#5BAA7A" stop-opacity="0.48"/>
+            <stop offset="1" stop-color="#F2C438" stop-opacity="0.44"/>
+          </linearGradient>
+          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <path id="orbitA" d="M180,90 a30,30 0 1,1 -0.1,0"/>
+          <path id="orbitB" d="M60,90 a42,42 0 1,1 -0.1,0"/>
+          <path id="orbitC" d="M178,160 a28,28 0 1,1 -0.1,0"/>
+        </defs>
+
         <rect x="40" y="10" width="160" height="180" rx="14" fill="white" stroke="#B5C9E0" stroke-width="1.2"/>
         <rect x="58" y="24" width="58" height="14" rx="4" fill="none" stroke="#B5C9E0" stroke-width="1"/>
+        <rect x="62" y="28" width="28" height="6" rx="3" fill="#EAF1FA">
+          <animate attributeName="width" values="28;48;28" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5s" repeatCount="indefinite"/>
+        </rect>
 
-        <g opacity="0.55">
+        <g opacity="0.56">
           <circle cx="120" cy="118" r="32" fill="none" stroke="#B5C9E0" stroke-width="0.8">
-            <animate attributeName="r" values="32;52;32" dur="4s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.7;0;0.7" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="30;54;30" dur="4.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.75;0;0.75" dur="4.8s" repeatCount="indefinite"/>
           </circle>
           <circle cx="120" cy="118" r="48" fill="none" stroke="#B5C9E0" stroke-width="0.8">
-            <animate attributeName="r" values="48;68;48" dur="4s" begin="1.3s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.5;0;0.5" dur="4s" begin="1.3s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="46;72;46" dur="5.2s" begin="1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0;0.5" dur="5.2s" begin="1s" repeatCount="indefinite"/>
           </circle>
           <circle cx="120" cy="118" r="64" fill="none" stroke="#B5C9E0" stroke-width="0.8">
-            <animate attributeName="r" values="64;82;64" dur="4s" begin="2.6s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.3;0;0.3" dur="4s" begin="2.6s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="62;88;62" dur="5.6s" begin="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.32;0;0.32" dur="5.6s" begin="2s" repeatCount="indefinite"/>
           </circle>
         </g>
 
-        <line x1="60" y1="90" x2="120" y2="118" stroke="#B5C9E0" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6"/>
-        <line x1="180" y1="90" x2="120" y2="118" stroke="#B5C9E0" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6"/>
-        <line x1="120" y1="160" x2="120" y2="118" stroke="#B5C9E0" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6"/>
+        <g stroke="#B5C9E0" stroke-width="0.8" stroke-dasharray="3,4" opacity="0.68">
+          <line x1="60" y1="90" x2="120" y2="118"/>
+          <line x1="180" y1="90" x2="120" y2="118"/>
+          <line x1="120" y1="160" x2="120" y2="118"/>
+          <animate attributeName="stroke-dashoffset" values="0;-14" dur="3.6s" repeatCount="indefinite"/>
+        </g>
 
-        <path d="M108,76 L108,100 L96,160 Q96,170 108,170 L132,170 Q144,170 144,160 L132,100 L132,76 Z" fill="white" stroke="#5B7DA8" stroke-width="1.3" stroke-linejoin="round"/>
-        <line x1="106" y1="76" x2="134" y2="76" stroke="#5B7DA8" stroke-width="1.3" stroke-linecap="round"/>
+        <g filter="url(#softGlow)">
+          <circle r="4" fill="#F2C438">
+            <animateMotion dur="8.5s" repeatCount="indefinite">
+              <mpath href="#orbitA"/>
+            </animateMotion>
+          </circle>
+          <circle r="3.5" fill="#5B7DA8">
+            <animateMotion dur="10.5s" repeatCount="indefinite">
+              <mpath href="#orbitB"/>
+            </animateMotion>
+          </circle>
+          <circle r="3" fill="#5BAA7A">
+            <animateMotion dur="12s" repeatCount="indefinite">
+              <mpath href="#orbitC"/>
+            </animateMotion>
+          </circle>
+          <circle r="2.6" fill="#E85A30">
+            <animateMotion dur="6.8s" repeatCount="indefinite" path="M70,160 C96,132 144,132 170,160"/>
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>
 
-        <path d="M99,150 Q105,148 112,150 Q120,152 128,150 Q135,148 141,150 L143,158 Q138,162 130,160 Q120,158 110,160 Q102,162 97,158 Z" fill="#B5C9E0" opacity="0.55">
-          <animate attributeName="opacity" values="0.45;0.65;0.45" dur="3s" repeatCount="indefinite"/>
-        </path>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="4.8s" repeatCount="indefinite"/>
+          <path d="M108,76 L108,100 L96,160 Q96,170 108,170 L132,170 Q144,170 144,160 L132,100 L132,76 Z" fill="rgba(255,255,255,0.82)" stroke="#5B7DA8" stroke-width="1.3" stroke-linejoin="round"/>
+          <line x1="106" y1="76" x2="134" y2="76" stroke="#5B7DA8" stroke-width="1.3" stroke-linecap="round"/>
 
-        <circle r="4" fill="#F2C438">
-          <animateMotion dur="9s" repeatCount="indefinite" path="M180,90 a30,30 0 1,1 -0.1,0"/>
-        </circle>
-        <circle r="3.5" fill="#5B7DA8">
-          <animateMotion dur="11s" repeatCount="indefinite" path="M60,90 a40,40 0 1,1 -0.1,0"/>
-        </circle>
-        <circle r="3" fill="#5BAA7A">
-          <animateMotion dur="13s" repeatCount="indefinite" path="M180,160 a25,25 0 1,1 -0.1,0"/>
-        </circle>
-        <circle r="2.5" fill="#E85A30">
-          <animateMotion dur="7s" repeatCount="indefinite" path="M70,160 a18,18 0 1,1 -0.1,0"/>
-        </circle>
+          <path d="M99,150 Q105,147 112,150 Q120,154 128,150 Q135,147 141,150 L143,158 Q138,163 130,160 Q120,157 110,160 Q102,163 97,158 Z" fill="url(#flaskLiquid)" opacity="0.72">
+            <animate attributeName="d" dur="4.4s" repeatCount="indefinite"
+              values="M99,150 Q105,147 112,150 Q120,154 128,150 Q135,147 141,150 L143,158 Q138,163 130,160 Q120,157 110,160 Q102,163 97,158 Z;
+                      M99,151 Q106,154 113,151 Q120,147 127,151 Q135,154 141,151 L143,158 Q138,162 130,160 Q120,158 110,160 Q102,162 97,158 Z;
+                      M99,150 Q105,147 112,150 Q120,154 128,150 Q135,147 141,150 L143,158 Q138,163 130,160 Q120,157 110,160 Q102,163 97,158 Z"/>
+          </path>
+
+          <g fill="#5B7DA8">
+            <circle cx="112" cy="145" r="1.7">
+              <animate attributeName="cy" values="145;112;145" dur="3.2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0;0.85;0" dur="3.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="126" cy="151" r="1.35">
+              <animate attributeName="cy" values="151;106;151" dur="4.1s" begin="0.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0;0.7;0" dur="4.1s" begin="0.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="119" cy="140" r="1.1" fill="#E85A30">
+              <animate attributeName="cy" values="140;96;140" dur="3.7s" begin="1.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0;0.8;0" dur="3.7s" begin="1.4s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+        </g>
       </svg>
     </div>
   </div>
 </section>
 
 <!-- ============ LIVE TICKER ============ -->
-<div class="ticker" role="region" aria-label="最新动态">
+<div class="ticker" role="region" aria-label="最新动态" data-i18n-attr="aria-label:tickerAria">
   <span class="live-dot" aria-hidden="true"></span>
   <span class="live-lbl">LIVE</span>
   <div class="tick-track">
     <div class="tick-inner">
-      <a href="sharing/0424aimoneychain"><span class="lab">SHARING</span>当 AI 开始用钱：从跨境支付到链上金融基础设施 ↗</a>
-      <a href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer"><span class="lab">PODCAST</span>人生拐点 · 香港，真的到拐点了吗？↗</a>
-      <a href="https://stablehunter.ai" target="_blank" rel="noreferrer"><span class="lab">SIGNAL</span>StableHunter.ai 信号入口 ↗</a>
-      <a href="#lab"><span class="lab">LAB</span>蒸馏版 Yuki · Founder IP 上线中 ↗</a>
+      <a href="sharing/0424aimoneychain"><span class="lab">SHARING</span><span data-i18n="tickSharing">当 AI 开始用钱：从跨境支付到链上金融基础设施 ↗</span></a>
+      <a href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer"><span class="lab">PODCAST</span><span data-i18n="tickPodcast">人生拐点 · 香港，真的到拐点了吗？↗</span></a>
+      <a href="https://stablehunter.ai" target="_blank" rel="noreferrer"><span class="lab">SIGNAL</span><span data-i18n="tickSignal">StableHunter.ai 信号入口 ↗</span></a>
+      <a href="#lab"><span class="lab">LAB</span><span data-i18n="tickLab">蒸馏版 Yuki · Founder IP 上线中 ↗</span></a>
       <!-- duplicate for seamless loop -->
-      <a href="sharing/0424aimoneychain"><span class="lab">SHARING</span>当 AI 开始用钱：从跨境支付到链上金融基础设施 ↗</a>
-      <a href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer"><span class="lab">PODCAST</span>人生拐点 · 香港，真的到拐点了吗？↗</a>
-      <a href="https://stablehunter.ai" target="_blank" rel="noreferrer"><span class="lab">SIGNAL</span>StableHunter.ai 信号入口 ↗</a>
-      <a href="#lab"><span class="lab">LAB</span>蒸馏版 Yuki · Founder IP 上线中 ↗</a>
+      <a href="sharing/0424aimoneychain"><span class="lab">SHARING</span><span data-i18n="tickSharing">当 AI 开始用钱：从跨境支付到链上金融基础设施 ↗</span></a>
+      <a href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer"><span class="lab">PODCAST</span><span data-i18n="tickPodcast">人生拐点 · 香港，真的到拐点了吗？↗</span></a>
+      <a href="https://stablehunter.ai" target="_blank" rel="noreferrer"><span class="lab">SIGNAL</span><span data-i18n="tickSignal">StableHunter.ai 信号入口 ↗</span></a>
+      <a href="#lab"><span class="lab">LAB</span><span data-i18n="tickLab">蒸馏版 Yuki · Founder IP 上线中 ↗</span></a>
     </div>
   </div>
 </div>
@@ -1005,10 +1075,10 @@
 <section class="wrap" id="lab">
   <div class="section-head">
     <div>
-      <div class="section-lbl">DISTILLATION LAB · 蒸馏实验室</div>
-      <h2>把工作技能蒸馏成 AI 工具</h2>
+      <div class="section-lbl" data-i18n="labEyebrow">DISTILLATION LAB · 蒸馏实验室</div>
+      <h2 data-i18n="labHeadline">把工作技能蒸馏成 AI 工具</h2>
     </div>
-    <span class="section-meta">1 / 4 上线 · 还在蒸</span>
+    <span class="section-meta" data-i18n="labMeta">1 / 4 上线 · 还在蒸</span>
   </div>
 
   <div class="lab">
@@ -1026,7 +1096,7 @@
           </svg>
         </div>
         <div>
-          <div class="lab-title">蒸馏版 Yuki</div>
+          <div class="lab-title" data-i18n="labTitle">蒸馏版 Yuki</div>
           <div class="lab-sub">// distill_skills_into.ai</div>
         </div>
       </div>
@@ -1038,27 +1108,27 @@
 
     <div class="lab-philo">
       <div class="lab-step">
-        <div class="lab-step-lbl">/01 · 原料</div>
-        <div class="lab-step-name">真实工作</div>
-        <div class="lab-step-desc">GTM、调研、增长判断</div>
+        <div class="lab-step-lbl" data-i18n="step1Label">/01 · 原料</div>
+        <div class="lab-step-name" data-i18n="step1Name">真实工作</div>
+        <div class="lab-step-desc" data-i18n="step1Desc">GTM、调研、增长判断</div>
       </div>
       <div class="lab-arrow" aria-hidden="true">
         <div class="lab-arrow-line"></div>
         <div class="lab-arrow-tip">▼</div>
       </div>
       <div class="lab-step">
-        <div class="lab-step-lbl">/02 · 蒸馏</div>
-        <div class="lab-step-name">提炼方法论</div>
-        <div class="lab-step-desc">把判断拆成步骤</div>
+        <div class="lab-step-lbl" data-i18n="step2Label">/02 · 蒸馏</div>
+        <div class="lab-step-name" data-i18n="step2Name">提炼方法论</div>
+        <div class="lab-step-desc" data-i18n="step2Desc">把判断拆成步骤</div>
       </div>
       <div class="lab-arrow" aria-hidden="true">
         <div class="lab-arrow-line"></div>
         <div class="lab-arrow-tip">▼</div>
       </div>
       <div class="lab-step">
-        <div class="lab-step-lbl">/03 · 成品</div>
-        <div class="lab-step-name">可复用 AI skill</div>
-        <div class="lab-step-desc">谁都能调用</div>
+        <div class="lab-step-lbl" data-i18n="step3Label">/03 · 成品</div>
+        <div class="lab-step-name" data-i18n="step3Name">可复用 AI skill</div>
+        <div class="lab-step-desc" data-i18n="step3Desc">谁都能调用</div>
       </div>
     </div>
 
@@ -1079,18 +1149,18 @@
           </div>
           <div class="tool-info">
             <h4>Founder IP</h4>
-            <div class="tool-cat">// 个人品牌 · 内容</div>
+            <div class="tool-cat" data-i18n="toolFounderCat">// 个人品牌 · 内容</div>
           </div>
         </div>
         <div class="tool-skills">
-          <span class="tool-skill">叙事</span>
-          <span class="tool-skill">定位</span>
-          <span class="tool-skill">内容节奏</span>
+          <span class="tool-skill" data-i18n="toolFounderSkill1">叙事</span>
+          <span class="tool-skill" data-i18n="toolFounderSkill2">定位</span>
+          <span class="tool-skill" data-i18n="toolFounderSkill3">内容节奏</span>
         </div>
-        <p class="tool-desc">帮 founder 把"自己是谁"想清楚，再变成可持续输出的内容。</p>
+        <p class="tool-desc" data-i18n="toolFounderDesc">帮 founder 把"自己是谁"想清楚，再变成可持续输出的内容。</p>
         <div class="tool-foot">
-          <span class="status status-live"><span class="ld" aria-hidden="true"></span>上线中</span>
-          <span class="tool-go">立即体验 →</span>
+          <span class="status status-live"><span class="ld" aria-hidden="true"></span><span data-i18n="statusLive">上线中</span></span>
+          <span class="tool-go" data-i18n="ctaTry">立即体验 →</span>
         </div>
       </a>
 
@@ -1107,18 +1177,18 @@
           </div>
           <div class="tool-info">
             <h4>Competitive Research</h4>
-            <div class="tool-cat">// 调研 · 情报</div>
+            <div class="tool-cat" data-i18n="toolResearchCat">// 调研 · 情报</div>
           </div>
         </div>
         <div class="tool-skills">
-          <span class="tool-skill">读财报</span>
-          <span class="tool-skill">扒友商</span>
-          <span class="tool-skill">推战略</span>
+          <span class="tool-skill" data-i18n="toolResearchSkill1">读财报</span>
+          <span class="tool-skill" data-i18n="toolResearchSkill2">扒友商</span>
+          <span class="tool-skill" data-i18n="toolResearchSkill3">推战略</span>
         </div>
-        <p class="tool-desc">从一句话推到一套战略 — 把竞品调研变成可批量执行的流程。</p>
+        <p class="tool-desc" data-i18n="toolResearchDesc">从一句话推到一套战略 — 把竞品调研变成可批量执行的流程。</p>
         <div class="tool-foot">
-          <span class="status status-view">可查看</span>
-          <span class="tool-go">查看作品 →</span>
+          <span class="status status-view" data-i18n="statusView">可查看</span>
+          <span class="tool-go" data-i18n="ctaViewWork">查看作品 →</span>
         </div>
       </a>
 
@@ -1142,18 +1212,18 @@
           </div>
           <div class="tool-info">
             <h4>Operating Model</h4>
-            <div class="tool-cat">// 建模 · 决策</div>
+            <div class="tool-cat" data-i18n="toolModelCat">// 建模 · 决策</div>
           </div>
         </div>
         <div class="tool-skills">
           <span class="tool-skill">unit econ</span>
-          <span class="tool-skill">敏感度</span>
-          <span class="tool-skill">假设拆解</span>
+          <span class="tool-skill" data-i18n="toolModelSkill2">敏感度</span>
+          <span class="tool-skill" data-i18n="toolModelSkill3">假设拆解</span>
         </div>
-        <p class="tool-desc">把"靠感觉"的决策变成能算的模型 — 改个数字，ROI 立刻变。</p>
+        <p class="tool-desc" data-i18n="toolModelDesc">把"靠感觉"的决策变成能算的模型 — 改个数字，ROI 立刻变。</p>
         <div class="tool-foot">
-          <span class="status status-build">搭建中</span>
-          <span class="tool-go dim">敬请期待</span>
+          <span class="status status-build" data-i18n="statusBuilding">搭建中</span>
+          <span class="tool-go dim" data-i18n="ctaSoon">敬请期待</span>
         </div>
       </a>
 
@@ -1171,18 +1241,18 @@
           </div>
           <div class="tool-info">
             <h4>Reddit Insight Mining</h4>
-            <div class="tool-cat">// 洞察 · 用户</div>
+            <div class="tool-cat" data-i18n="toolRedditCat">// 洞察 · 用户</div>
           </div>
         </div>
         <div class="tool-skills">
           <span class="tool-skill">subreddit</span>
-          <span class="tool-skill">情绪挖掘</span>
-          <span class="tool-skill">真痛点</span>
+          <span class="tool-skill" data-i18n="toolRedditSkill2">情绪挖掘</span>
+          <span class="tool-skill" data-i18n="toolRedditSkill3">真痛点</span>
         </div>
-        <p class="tool-desc">国外用户都在吐槽什么 — 从 subreddit 里挖真信号、真痛点。</p>
+        <p class="tool-desc" data-i18n="toolRedditDesc">国外用户都在吐槽什么 — 从 subreddit 里挖真信号、真痛点。</p>
         <div class="tool-foot">
-          <span class="status status-build">搭建中</span>
-          <span class="tool-go dim">敬请期待</span>
+          <span class="status status-build" data-i18n="statusBuilding">搭建中</span>
+          <span class="tool-go dim" data-i18n="ctaSoon">敬请期待</span>
         </div>
       </a>
     </div>
@@ -1193,10 +1263,10 @@
 <section class="wrap" id="focus">
   <div class="section-head">
     <div>
-      <div class="section-lbl">CURRENTLY · 关注 + 在做</div>
-      <h2>三个独立模块</h2>
+      <div class="section-lbl" data-i18n="modulesEyebrow">CURRENTLY · 关注 + 在做</div>
+      <h2 data-i18n="modulesHeadline">三个独立模块</h2>
     </div>
-    <span class="section-meta">点开看看 ↓</span>
+    <span class="section-meta" data-i18n="modulesMeta">点开看看 ↓</span>
   </div>
 
   <div class="modules">
@@ -1213,7 +1283,7 @@
         </div>
         <h3>AI × Crypto × Payment</h3>
       </div>
-      <p class="mod-desc">关注 AI、稳定币、支付如何连成一件事。</p>
+      <p class="mod-desc" data-i18n="paymentDesc">关注 AI、稳定币、支付如何连成一件事。</p>
       <div class="flow" aria-hidden="true">
         <div class="flow-node" style="background:rgba(232,90,48,0.15); color:#B43E0F;">AI</div>
         <div class="flow-line"></div>
@@ -1221,12 +1291,12 @@
         <div class="flow-line"></div>
         <div class="flow-node" style="background:rgba(91,170,122,0.15); color:#2D7449;">⛓</div>
       </div>
-      <div class="mod-recent">最近：<span class="acc">当 AI 开始用钱</span></div>
+      <div class="mod-recent"><span data-i18n="recentLabel">最近：</span><span class="acc" data-i18n="paymentRecent">当 AI 开始用钱</span></div>
       <div class="mod-actions">
-        <a class="mod-cta" href="sharing/0424aimoneychain">查看观点 →</a>
-        <button class="mod-cta" type="button" data-modal="stablehunter">公众号二维码</button>
+        <a class="mod-cta" href="sharing/0424aimoneychain" data-i18n="ctaRead">查看观点 →</a>
+        <button class="mod-cta" type="button" data-modal="stablehunter" data-i18n="ctaWeChatQr">公众号二维码</button>
         <a class="mod-cta" href="https://stablehunter.ai" target="_blank" rel="noreferrer">StableHunter.ai</a>
-        <a class="mod-cta" href="https://moneymotion.xyz" target="_blank" rel="noreferrer">Money in Motion</a>
+        <a class="mod-cta" href="https://moneyinmotion.xyz/" target="_blank" rel="noreferrer">Money in Motion</a>
       </div>
     </article>
 
@@ -1239,21 +1309,21 @@
             <circle cx="4" cy="14" r="1" fill="#F2C438"/>
           </svg>
         </div>
-        <h3>AI 不焦虑</h3>
+        <h3 data-i18n="aiNoPanicTitle">AI 不焦虑</h3>
       </div>
-      <p class="mod-desc">看别人怎么用 AI，也帮更多人用起来。</p>
+      <p class="mod-desc" data-i18n="aiNoPanicDesc">看别人怎么用 AI，也帮更多人用起来。</p>
       <div class="breathe-row">
         <div class="breathe-circle" aria-hidden="true"></div>
         <div class="chips">
-          <span class="chip">跨语言</span>
-          <span class="chip">跨市场</span>
-          <span class="chip">跨文化</span>
+          <span class="chip" data-i18n="chipLanguage">跨语言</span>
+          <span class="chip" data-i18n="chipMarket">跨市场</span>
+          <span class="chip" data-i18n="chipCulture">跨文化</span>
         </div>
       </div>
       <div class="mod-actions">
-        <button class="mod-cta" type="button" data-modal="video">视频号二维码</button>
-        <button class="mod-cta" type="button" data-modal="antiFomo">申请加入</button>
-        <span class="mod-cta muted">企业 AI 陪跑 · 进行中</span>
+        <button class="mod-cta" type="button" data-modal="video" data-i18n="ctaVideoQr">视频号二维码</button>
+        <button class="mod-cta" type="button" data-modal="antiFomo" data-i18n="ctaApply">申请加入</button>
+        <span class="mod-cta muted" data-i18n="enterpriseWechat">企业 AI 陪跑 · 联系微信 yq_0906_</span>
       </div>
     </article>
 
@@ -1267,18 +1337,18 @@
             <line x1="6" y1="16" x2="12" y2="16" stroke="white" stroke-width="1.3"/>
           </svg>
         </div>
-        <h3>人生拐点</h3>
+        <h3 data-i18n="podcastTitle">人生拐点</h3>
       </div>
-      <p class="mod-desc">关于转向、停顿和重启的播客。</p>
+      <p class="mod-desc" data-i18n="podcastDesc">关于转向、停顿和重启的播客。</p>
       <div class="pod-eq" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
       <div class="pod-ep">
         <div class="ep-meta">EP · NEW</div>
-        香港，真的到拐点了吗？
+        <span data-i18n="podcastEpisode">香港，真的到拐点了吗？</span>
       </div>
       <div class="mod-actions">
-        <a class="mod-cta" href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer">收听播客 →</a>
+        <a class="mod-cta" href="https://namecard.xiaoyuzhoufm.com/lf64f" target="_blank" rel="noreferrer" data-i18n="ctaListen">收听播客 →</a>
       </div>
     </article>
 
@@ -1288,12 +1358,12 @@
 <!-- ============ FRIENDS ============ -->
 <section class="wrap" id="friends">
   <div class="friends">
-    <h2>朋友</h2>
-    <p class="friends-sub">我愿意实名推荐的一小群人</p>
+    <h2 data-i18n="friendsTitle">朋友</h2>
+    <p class="friends-sub" data-i18n="friendsSub">我愿意实名推荐的一小群人</p>
     <div class="friends-card">
-      <p class="friends-q">和喜欢我，和我喜欢的人一起工作生活赚钱。</p>
+      <p class="friends-q" data-i18n="friendsLine">和喜欢我，和我喜欢的人一起工作生活赚钱。</p>
       <div class="friends-meta">
-        <span class="friends-status">建设中，还没有上线。</span>
+        <span class="friends-status" data-i18n="friendsStatus">建设中，还没有上线。</span>
         <div class="slots" aria-hidden="true">
           <div class="slot">?</div>
           <div class="slot">?</div>
@@ -1307,8 +1377,8 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="foot">
-  <span>made by yuki, with too much coffee</span>
-  <span>still building<span class="cur" aria-hidden="true"></span></span>
+  <span data-i18n="footerMade">made by yuki, with too much coffee</span>
+  <span><span data-i18n="footerStatus">still building</span><span class="cur" aria-hidden="true"></span></span>
 </footer>
 
 <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
@@ -1322,24 +1392,187 @@
 </div>
 
 <script>
+  const copy = {
+    zh: {
+      navAbout: "关于",
+      navFocus: "关注",
+      navLab: "蒸馏室",
+      navFriends: "朋友",
+      heroStatus: "这个网站正在施工中，<span class=\"pulse-dot\" aria-hidden=\"true\"></span>本人已上线。",
+      pillStableHunter: "CEO of Stable Hunter",
+      pillForbes: "福布斯 30 Under 30",
+      pillGlobalShaper: "Global Shaper",
+      pillTsinghua: "清华五道口区块链俱乐部荣誉导师",
+      tickerAria: "最新动态",
+      tickSharing: "当 AI 开始用钱：从跨境支付到链上金融基础设施 ↗",
+      tickPodcast: "人生拐点 · 香港，真的到拐点了吗？↗",
+      tickSignal: "StableHunter.ai 信号入口 ↗",
+      tickLab: "蒸馏版 Yuki · Founder IP 上线中 ↗",
+      labEyebrow: "DISTILLATION LAB · 蒸馏实验室",
+      labHeadline: "把工作技能蒸馏成 AI 工具",
+      labMeta: "1 / 4 上线 · 还在蒸",
+      labTitle: "蒸馏版 Yuki",
+      step1Label: "/01 · 原料",
+      step1Name: "真实工作",
+      step1Desc: "GTM、调研、增长判断",
+      step2Label: "/02 · 蒸馏",
+      step2Name: "提炼方法论",
+      step2Desc: "把判断拆成步骤",
+      step3Label: "/03 · 成品",
+      step3Name: "可复用 AI skill",
+      step3Desc: "谁都能调用",
+      toolFounderCat: "// 个人品牌 · 内容",
+      toolFounderSkill1: "叙事",
+      toolFounderSkill2: "定位",
+      toolFounderSkill3: "内容节奏",
+      toolFounderDesc: "帮 founder 把\"自己是谁\"想清楚，再变成可持续输出的内容。",
+      toolResearchCat: "// 调研 · 情报",
+      toolResearchSkill1: "读财报",
+      toolResearchSkill2: "扒友商",
+      toolResearchSkill3: "推战略",
+      toolResearchDesc: "从一句话推到一套战略 — 把竞品调研变成可批量执行的流程。",
+      toolModelCat: "// 建模 · 决策",
+      toolModelSkill2: "敏感度",
+      toolModelSkill3: "假设拆解",
+      toolModelDesc: "把\"靠感觉\"的决策变成能算的模型 — 改个数字，ROI 立刻变。",
+      toolRedditCat: "// 洞察 · 用户",
+      toolRedditSkill2: "情绪挖掘",
+      toolRedditSkill3: "真痛点",
+      toolRedditDesc: "国外用户都在吐槽什么 — 从 subreddit 里挖真信号、真痛点。",
+      statusLive: "上线中",
+      statusView: "可查看",
+      statusBuilding: "搭建中",
+      ctaTry: "立即体验 →",
+      ctaViewWork: "查看作品 →",
+      ctaSoon: "敬请期待",
+      modulesEyebrow: "CURRENTLY · 关注 + 在做",
+      modulesHeadline: "三个独立模块",
+      modulesMeta: "点开看看 ↓",
+      paymentDesc: "关注 AI、稳定币、支付如何连成一件事。",
+      recentLabel: "最近：",
+      paymentRecent: "当 AI 开始用钱",
+      ctaRead: "查看观点 →",
+      ctaWeChatQr: "公众号二维码",
+      aiNoPanicTitle: "AI 不焦虑",
+      aiNoPanicDesc: "看别人怎么用 AI，也帮更多人用起来。",
+      chipLanguage: "跨语言",
+      chipMarket: "跨市场",
+      chipCulture: "跨文化",
+      ctaVideoQr: "视频号二维码",
+      ctaApply: "申请加入",
+      enterpriseWechat: "企业 AI 陪跑 · 联系微信 yq_0906_",
+      podcastTitle: "人生拐点",
+      podcastDesc: "关于转向、停顿和重启的播客。",
+      podcastEpisode: "香港，真的到拐点了吗？",
+      ctaListen: "收听播客 →",
+      friendsTitle: "朋友",
+      friendsSub: "我愿意实名推荐的一小群人",
+      friendsLine: "和喜欢我，和我喜欢的人一起工作生活赚钱。",
+      friendsStatus: "建设中，还没有上线。",
+      footerMade: "made by yuki, with too much coffee",
+      footerStatus: "still building",
+    },
+    en: {
+      navAbout: "About",
+      navFocus: "Focus",
+      navLab: "Lab",
+      navFriends: "Friends",
+      heroStatus: "This site is under construction, <span class=\"pulse-dot\" aria-hidden=\"true\"></span>but Yuki is online.",
+      pillStableHunter: "CEO of Stable Hunter",
+      pillForbes: "Forbes 30 Under 30",
+      pillGlobalShaper: "Global Shaper",
+      pillTsinghua: "Honorary Mentor, Tsinghua Wudaokou Blockchain Club",
+      tickerAria: "Live updates",
+      tickSharing: "When AI starts spending money: payments, rails, and on-chain finance ↗",
+      tickPodcast: "Turning Points · Is Hong Kong really at a turning point? ↗",
+      tickSignal: "StableHunter.ai signal entry ↗",
+      tickLab: "Distilled Yuki · Founder IP is live ↗",
+      labEyebrow: "DISTILLATION LAB",
+      labHeadline: "Turning work skills into AI tools",
+      labMeta: "1 / 4 live · still distilling",
+      labTitle: "Distilled Yuki",
+      step1Label: "/01 · Raw material",
+      step1Name: "Real work",
+      step1Desc: "GTM, research, growth judgment",
+      step2Label: "/02 · Distill",
+      step2Name: "Extract the method",
+      step2Desc: "Turn judgment into steps",
+      step3Label: "/03 · Output",
+      step3Name: "Reusable AI skills",
+      step3Desc: "Built for others to use",
+      toolFounderCat: "// founder brand · content",
+      toolFounderSkill1: "narrative",
+      toolFounderSkill2: "positioning",
+      toolFounderSkill3: "content rhythm",
+      toolFounderDesc: "Helps founders get clear on who they are, then turn that clarity into repeatable content.",
+      toolResearchCat: "// research · intelligence",
+      toolResearchSkill1: "filings",
+      toolResearchSkill2: "competitors",
+      toolResearchSkill3: "strategy",
+      toolResearchDesc: "From one sentence to a strategy map — a repeatable workflow for competitive research.",
+      toolModelCat: "// modeling · decisions",
+      toolModelSkill2: "sensitivity",
+      toolModelSkill3: "assumptions",
+      toolModelDesc: "Turns gut-feel decisions into models you can actually calculate.",
+      toolRedditCat: "// insights · users",
+      toolRedditSkill2: "sentiment",
+      toolRedditSkill3: "real pain",
+      toolRedditDesc: "Mines subreddits for real user signals, complaints, and pain points.",
+      statusLive: "live",
+      statusView: "viewable",
+      statusBuilding: "building",
+      ctaTry: "Try it →",
+      ctaViewWork: "View work →",
+      ctaSoon: "coming soon",
+      modulesEyebrow: "CURRENTLY · TRACKING + BUILDING",
+      modulesHeadline: "Three independent tracks",
+      modulesMeta: "open a door ↓",
+      paymentDesc: "Where AI, stablecoins, and payment rails start to become one thing.",
+      recentLabel: "Latest: ",
+      paymentRecent: "When AI starts spending money",
+      ctaRead: "Read the note →",
+      ctaWeChatQr: "WeChat QR",
+      aiNoPanicTitle: "AI, Without Panic",
+      aiNoPanicDesc: "Watching how people actually use AI, then helping more people make it useful.",
+      chipLanguage: "language",
+      chipMarket: "market",
+      chipCulture: "culture",
+      ctaVideoQr: "Video QR",
+      ctaApply: "Apply",
+      enterpriseWechat: "Enterprise AI enablement · WeChat yq_0906_",
+      podcastTitle: "Turning Points",
+      podcastDesc: "A podcast about pivots, pauses, and restarts.",
+      podcastEpisode: "Hong Kong: is it really at a turning point?",
+      ctaListen: "Listen →",
+      friendsTitle: "Friends",
+      friendsSub: "A small group of people I would actually vouch for",
+      friendsLine: "Working, living, and making money with people I like — and who like me back.",
+      friendsStatus: "Still being built. Not live yet.",
+      footerMade: "made by yuki, with too much coffee",
+      footerStatus: "still building",
+    },
+  };
+
+  let currentLang = "zh";
+
   const qrItems = {
     stablehunter: {
-      title: "StableHunter 公众号",
-      copy: "扫码进入 StableHunter 公众号。",
+      title: { zh: "StableHunter 公众号", en: "StableHunter on WeChat" },
+      copy: { zh: "扫码进入 StableHunter 公众号。", en: "Scan to follow StableHunter on WeChat." },
       image: "assets/stablehunter-wechat-qr.jpg",
-      alt: "StableHunter 公众号二维码",
+      alt: { zh: "StableHunter 公众号二维码", en: "StableHunter WeChat QR code" },
     },
     video: {
-      title: "围观别人用 AI",
-      copy: "扫码进入「围观别人用 AI」视频号入口。",
-      image: "assets/wei-guan-bie-ren-yong-ai-video-qr.png",
-      alt: "围观别人用 AI 视频号二维码",
+      title: { zh: "围观别人用 AI", en: "Watching People Use AI" },
+      copy: { zh: "扫码进入「围观别人用 AI」视频号入口。", en: "Scan to follow the video account." },
+      image: "assets/wei-guan-bie-ren-yong-ai-video-qr.jpg",
+      alt: { zh: "围观别人用 AI 视频号二维码", en: "Watching People Use AI video account QR code" },
     },
     antiFomo: {
-      title: "AI 反焦虑联盟",
-      copy: "扫码申请加入 AI 反焦虑联盟。",
+      title: { zh: "AI 反焦虑联盟", en: "AI Anti-FOMO Club" },
+      copy: { zh: "扫码申请加入 AI 反焦虑联盟。", en: "Scan to apply for the AI Anti-FOMO Club." },
       image: "assets/anti-fomo-club-qr.png",
-      alt: "AI 反焦虑联盟二维码",
+      alt: { zh: "AI 反焦虑联盟二维码", en: "AI Anti-FOMO Club QR code" },
     },
   };
 
@@ -1347,12 +1580,36 @@
   const title = document.getElementById("qr-title");
   const body = document.getElementById("qr-body");
 
+  function getText(value) {
+    return typeof value === "string" ? value : value[currentLang];
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      node.textContent = copy[lang][node.dataset.i18n];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+      node.innerHTML = copy[lang][node.dataset.i18nHtml];
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach((node) => {
+      node.dataset.i18nAttr.split(",").forEach((pair) => {
+        const [attr, key] = pair.split(":");
+        node.setAttribute(attr, copy[lang][key]);
+      });
+    });
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.lang === lang);
+    });
+  }
+
   function openQr(key) {
     const item = qrItems[key];
-    title.textContent = item.title;
+    title.textContent = getText(item.title);
     body.innerHTML = `
-      <div class="qr-frame"><img src="${item.image}" alt="${item.alt}"></div>
-      <p class="modal-copy">${item.copy}</p>
+      <div class="qr-frame"><img src="${item.image}" alt="${getText(item.alt)}"></div>
+      <p class="modal-copy">${getText(item.copy)}</p>
     `;
     modal.classList.add("is-open");
   }
@@ -1364,6 +1621,9 @@
   document.querySelectorAll("[data-modal]").forEach((button) => {
     button.addEventListener("click", () => openQr(button.dataset.modal));
   });
+  document.querySelectorAll(".lang-btn").forEach((button) => {
+    button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+  });
   document.getElementById("qr-close").addEventListener("click", closeQr);
   modal.addEventListener("click", (event) => {
     if (event.target === modal) closeQr();
@@ -1371,6 +1631,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeQr();
   });
+  applyLanguage("zh");
 </script>
 
 </body>
