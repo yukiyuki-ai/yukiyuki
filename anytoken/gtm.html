@@ -351,18 +351,49 @@
       box-shadow: var(--shadow);
     }
 
-    .tag-guide-header {
+    .tag-guide summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .tag-guide summary::-webkit-details-marker { display: none; }
+
+    .tag-guide-summary {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .tag-guide-title {
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .tag-guide-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .tag-guide-summary::after {
+      content: "展开";
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tag-guide[open] .tag-guide-summary::after { content: "收起"; }
+
+    .tag-guide[open] .tag-guide-summary {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
       margin-bottom: 10px;
     }
 
-    .tag-guide h2 { font-size: 15px; }
-
-    .tag-guide small {
+    .tag-guide p {
       color: var(--muted);
       font-size: 12px;
       line-height: 1.4;
@@ -742,11 +773,11 @@
         <span class="save-note" id="saveNote">Local edits are saved automatically.</span>
       </section>
 
-      <section class="tag-guide" aria-label="Tag guide">
-        <div class="tag-guide-header">
-          <h2>Tag 使用说明</h2>
-          <small>给后续维护者看的分组规则：新增卡片时先判断它属于哪类工作，再拖到对应标签列。</small>
-        </div>
+      <details class="tag-guide">
+        <summary class="tag-guide-summary">
+          <span class="tag-guide-title">Tag 使用说明</span>
+          <span class="tag-guide-note">给后续维护者看的分组规则，点击展开查看。</span>
+        </summary>
         <div class="tag-definitions">
           <article class="tag-definition">
             <span class="tag-badge" style="--tag-bg: hsl(202 78% 91%); --tag-text: hsl(202 54% 31%);">Scenario</span>
@@ -793,7 +824,7 @@
             <p>会议记录、维护流程、账号权限、协作节奏和内部运营事项。</p>
           </article>
         </div>
-      </section>
+      </details>
 
       <section class="board" id="board" aria-label="Editable kanban board"></section>
     </main>
