@@ -1124,7 +1124,9 @@
       document.querySelector("#metricDocs").textContent = projects.filter((project) => project.doc).length;
     }
 
-    function renderCard(project) {
+    function renderCard(project, groupField = "") {
+      const showTag = groupField !== "tag" && tagFilter.value === "All";
+      const showProject = projectFilter.value === "All";
       return `
         <article class="card" draggable="true" data-id="${project.id}">
           <div class="card-title">
@@ -1132,8 +1134,8 @@
             <button class="icon-button" type="button" aria-label="Edit ${escapeHtml(project.name)}">...</button>
           </div>
           <div class="pills">
-            ${pill(project.tag)}
-            ${pill(project.project || defaultProject)}
+            ${showTag ? pill(project.tag) : ""}
+            ${showProject ? pill(project.project || defaultProject) : ""}
             ${pill(project.priority, priorityClass(project.priority))}
             ${pill(project.status, statusClass(project.status))}
             ${project.doc ? `<a class="pill done" href="${escapeHtml(project.doc)}" target="_blank" rel="noopener">Doc</a>` : ""}
@@ -1167,7 +1169,7 @@
               <span class="count">${cards.length}</span>
             </header>
             <div class="cards">
-              ${cards.length ? cards.map(renderCard).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
+              ${cards.length ? cards.map((project) => renderCard(project, group.field)).join("") : '<div class="empty">Drop a project here or create a new one.</div>'}
             </div>
           </section>
         `;
