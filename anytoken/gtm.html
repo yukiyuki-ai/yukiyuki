@@ -25,10 +25,10 @@
       --gold-soft: #fff3d6;
       --red: #d83931;
       --red-soft: #fde8e6;
-      --shadow: 0 1px 2px rgba(31, 35, 41, 0.06);
+      --shadow: 0 1px 1px rgba(31, 35, 41, 0.04);
       --radius: 8px;
       --content: 1440px;
-      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --sans: "Aptos", "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", monospace;
     }
 
@@ -40,6 +40,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
+      font-size: 14px;
       letter-spacing: 0;
     }
 
@@ -68,7 +69,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 850;
+      font-weight: 600;
     }
 
     .mark {
@@ -80,7 +81,7 @@
       background: var(--blue);
       color: #ffffff;
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 600;
     }
 
     .actions, .filters {
@@ -97,7 +98,7 @@
       border-radius: var(--radius);
       background: var(--card);
       font-size: 13px;
-      font-weight: 850;
+      font-weight: 500;
     }
 
     .button.primary {
@@ -128,7 +129,7 @@
     .eyebrow {
       color: var(--blue);
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 600;
       text-transform: uppercase;
     }
 
@@ -136,7 +137,8 @@
 
     h1 {
       margin-top: 8px;
-      font-size: clamp(28px, 4vw, 42px);
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 600;
       line-height: 1.08;
     }
 
@@ -171,7 +173,7 @@
     .metric span {
       color: var(--faint);
       font-size: 12px;
-      font-weight: 850;
+      font-weight: 500;
       text-transform: uppercase;
     }
 
@@ -179,6 +181,7 @@
       display: block;
       margin-top: 6px;
       font-size: 24px;
+      font-weight: 600;
       line-height: 1;
     }
 
@@ -217,7 +220,7 @@
     .field span {
       color: var(--faint);
       font-size: 12px;
-      font-weight: 850;
+      font-weight: 500;
     }
 
     input, select, textarea {
@@ -229,10 +232,12 @@
 
     .field input { width: min(34vw, 260px); }
 
+    .field select { min-width: 138px; }
+
     .save-note {
       color: var(--muted);
       font-size: 12px;
-      font-weight: 750;
+      font-weight: 400;
     }
 
     .view-tabs {
@@ -254,7 +259,7 @@
       border-radius: 10px 10px 0 0;
       background: transparent;
       color: var(--muted);
-      font-weight: 850;
+      font-weight: 500;
     }
 
     .view-tab.is-active {
@@ -308,7 +313,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 900;
+      font-weight: 600;
     }
 
     .dot {
@@ -331,7 +336,7 @@
       border-radius: 999px;
       background: var(--tag-bg, var(--blue-soft));
       color: var(--tag-text, var(--blue));
-      font-weight: 900;
+      font-weight: 600;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -397,7 +402,7 @@
       color: var(--muted);
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 500;
     }
 
     .cards {
@@ -463,7 +468,7 @@
       background: rgba(31, 35, 41, 0.08);
       color: var(--muted);
       font-size: 11px;
-      font-weight: 850;
+      font-weight: 500;
       white-space: nowrap;
     }
 
@@ -568,7 +573,7 @@
     .form-field label {
       color: var(--faint);
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 500;
       text-transform: uppercase;
     }
 
@@ -704,6 +709,12 @@
       <section class="toolbar" aria-label="Board controls">
         <div class="filters">
           <label class="field">
+            <span>Project</span>
+            <select id="projectFilter">
+              <option value="All">All</option>
+            </select>
+          </label>
+          <label class="field">
             <span>Tag</span>
             <select id="tagFilter">
               <option value="All">All</option>
@@ -805,6 +816,14 @@
         </div>
 
         <div class="form-field">
+          <label for="taskProject">Project</label>
+          <select id="taskProject">
+            <option>AnyToken</option>
+            <option>Clawwallet</option>
+          </select>
+        </div>
+
+        <div class="form-field">
           <label for="taskStatus">Status</label>
           <select id="taskStatus">
             <option>Not started</option>
@@ -842,7 +861,14 @@
 
         <div class="form-field">
           <label for="taskOwner">Assignee</label>
-          <input id="taskOwner" placeholder="owner">
+          <input id="taskOwner" list="ownerOptions" placeholder="owner">
+          <datalist id="ownerOptions">
+            <option value="Paul"></option>
+            <option value="Luis"></option>
+            <option value="ZC"></option>
+            <option value="Ricky"></option>
+            <option value="Yuki"></option>
+          </datalist>
         </div>
 
         <div class="form-field">
@@ -882,37 +908,43 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "anytoken-gtm-kanban-v2";
+    const STORAGE_KEY = "anytoken-gtm-kanban-v3";
     const statuses = ["Not started", "In progress", "Done"];
+    const defaultProject = "AnyToken";
+    const projectOptions = ["AnyToken", "Clawwallet"];
     const seededProjects = [
-      { id: "meeting-0422", name: "04-22 会议记录整理", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://api.plaud.cn/file/share/a36f1776869117698", summary: "把 Web3 与 AI 多项目讨论中的关键判断沉淀成 GTM 假设、场景优先级和下一步验证问题。" },
-      { id: "scenario-map", name: "场景端总表：机会池与取舍", priority: "High", status: "In progress", tag: "Scenario", owner: "Yuki", start: "", due: "", progress: 45, doc: "", summary: "汇总 x402 支付、套利、交互、任务市场和交易五类场景；抱大腿不放在场景里，单独进入 Strategy。" },
-      { id: "x402-api-payment", name: "场景：x402 支付 / API 中转站化", priority: "High", status: "In progress", tag: "Scenario", owner: "", start: "", due: "", progress: 30, doc: "", summary: "主场景是 LLM token API key 中转站；延展到 X/Twitter API、爬虫、商业 API、报告等低额高频 API 支付。开发成本低，适合作为最快验证入口。" },
-      { id: "arbitrage-yield", name: "场景：稳定套利产品", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "评估资金费率套利、稳定币 DeFi 收益、liquidity 套利、liquidation 套利等相对稳定场景，目标 6-10% 年化。开发成本高，需明确风控和持续维护边界。" },
-      { id: "web3-interaction", name: "场景：Web3 交互与积分", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "为需要交互或撸毛的 Web3 项目提供自动/半自动 DeFi 产品交互、积分获取和用户自主控制方案。开发成本极高，适合后置评估。" },
-      { id: "agent-task-market", name: "场景：Agent 任务市场", priority: "Low", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "观察是否存在面向 agent 的任务市场机会，重点看供给质量、结算方式、任务标准化程度和网络效应。" },
-      { id: "trading-nonfocus", name: "场景：交易方向暂不主推", priority: "Low", status: "Done", tag: "Scenario", owner: "", start: "", due: "", progress: 100, doc: "", summary: "交易竞争过强，且不够 mass adoption；大部分普通用户交易亏损，不作为当前核心 GTM 切入点。" },
-      { id: "anchor-partner-strategy", name: "战略：抱大腿 / Anchor Partner", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 25, doc: "", summary: "这是 GTM 战略，不是场景。目标是找能提供信任背书、分发、钱包/支付入口或 API 生态的合作方，降低冷启动成本。" },
-      { id: "anchor-stripe", name: "目标伙伴研究：Stripe", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Stripe 的 crypto、x402、agent payment、developer platform 相关入口，判断 AnyToken 是否能作为 API 服务发现/支付分发层补位。" },
-      { id: "anchor-coinbase", name: "目标伙伴研究：Coinbase", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Coinbase Developer Platform、wallet、Base 生态、x402 分发入口，判断是否适合作为钱包终端服务发现和推荐层。" },
-      { id: "anchor-circle", name: "目标伙伴研究：Circle", priority: "Medium", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Circle 的 USDC、钱包、支付基础设施和企业 API 场景，判断 AnyToken 能否围绕高频小额 API 支付建立合作叙事。" },
-      { id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://anytoken.bitslab.xyz/", summary: "结合官网当前叙事：企业级 Token 高质量成本优化引擎，减少低价值 Token 消耗；再判断是否与 x402/API 中转站方向合并或分拆。" },
-      { id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户：AI API 高消耗团队、Web3 agent builder、API 中转站运营方、支付/钱包生态合作方。" },
-      { id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 20, doc: "", summary: "按场景拆竞品：LLM API gateway、FinOps/token optimization、x402 服务目录、Web3 自动化工具、钱包内服务发现。下方拆 OpenRouter、LiteLLM、Portkey、Helicone 深度调研。" },
-      { id: "competitor-openrouter", name: "竞品调研：OpenRouter 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "AI Gateway / 多模型聚合入口。重点看模型聚合、路由、开发者入口、计费抽成、API 分发网络和 AnyToken 可差异化的位置。" },
-      { id: "competitor-litellm", name: "竞品调研：LiteLLM 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "开源 LLM Gateway / Proxy。重点看开源 adoption、proxy 能力、企业部署、成本控制、API key 管理和 AnyToken 是否需要兼容或借势。" },
-      { id: "competitor-portkey", name: "竞品调研：Portkey 深度调研", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "企业级 AI Gateway / Control Plane。重点看 governance、guardrails、observability、routing、团队权限和企业采购叙事。" },
-      { id: "competitor-helicone", name: "竞品调研：Helicone 深度调研", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "LLM Observability / Gateway。重点看日志、监控、成本分析、prompt 追踪、用户路径和 AnyToken 在 token 成本优化上的差异。" },
-      { id: "landing-page", name: "官网 Landing Page 改版假设", priority: "High", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "如果选择 x402/API 支付为入口，首屏需要从单纯 token 成本优化，调整为 API 支付、服务发现和 agentic finance 基础设施。" },
-      { id: "demo-flow", name: "Demo 流程与录屏", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "设计 60-90 秒 demo：用户通过钱包/账户发现 API 服务、授权小额高频支付、查看 token/API 消耗与成本优化结果。" },
-      { id: "calculator-model", name: "Calculator model / ROI 测算器", priority: "High", status: "Not started", tag: "Modeling", owner: "", start: "", due: "", progress: 0, doc: "", summary: "用于把 token/API 成本、节省比例、支付频率、平台抽成、套利年化、风险参数和企业 ROI 转成内部测算/风控/收益模型，后续可产品化为 calculator。" },
-      { id: "pricing", name: "Pricing 与套餐假设", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "分两条线评估：API/payment take rate 或平台费；企业 token optimization SaaS 订阅或用量计费。" },
-      { id: "content-map", name: "内容选题库", priority: "Medium", status: "In progress", tag: "Content", owner: "", start: "", due: "", progress: 20, doc: "", summary: "围绕 x402、agentic finance、API 中转站化、企业 token 成本优化、钱包作为服务发现入口建立内容列表。" },
-      { id: "launch-post", name: "Launch post / Founder story", priority: "High", status: "Not started", tag: "Content", owner: "Yuki", start: "", due: "", progress: 0, doc: "", summary: "写清楚为什么 AnyToken 不是又一个交易或撸毛工具，而是在 AI agent 和 API 经济里解决高频小额支付与成本控制问题。" },
-      { id: "social-setup", name: "社媒账号与基础物料", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备 X/LinkedIn/社群资料、头像、简介、置顶帖和基础视觉，语言围绕 x402、API payments、agentic finance 与 token cost control。" },
-      { id: "channel-plan", name: "分发渠道计划", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "列出 Base/Coinbase 生态、Stripe/crypto dev 圈、x402 社群、Hacker News、Product Hunt、Web3 builder 社区等渠道动作。" },
-      { id: "analytics", name: "数据埋点与转化指标", priority: "High", status: "Not started", tag: "Analytics", owner: "", start: "", due: "", progress: 0, doc: "", summary: "定义访问、注册、API key 创建、支付触发、服务发现点击、留存、GMV/TPV、节省 token 成本等指标。" },
-      { id: "legal", name: "隐私政策、支付与合规说明", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备最小可用 privacy policy、terms、数据使用说明，以及支付、钱包、收益/套利相关风险披露边界。" }
+      { project: "AnyToken", id: "meeting-0422", name: "04-22 会议记录整理", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://api.plaud.cn/file/share/a36f1776869117698", summary: "把 Web3 与 AI 多项目讨论中的关键判断沉淀成 GTM 假设、场景优先级和下一步验证问题。" },
+      { project: "AnyToken", id: "scenario-map", name: "场景端总表：机会池与取舍", priority: "High", status: "In progress", tag: "Scenario", owner: "Yuki", start: "", due: "", progress: 45, doc: "", summary: "汇总 x402 支付、套利、交互、任务市场和交易五类场景；抱大腿不放在场景里，单独进入 Strategy。" },
+      { project: "AnyToken", id: "x402-api-payment", name: "场景：x402 支付 / API 中转站化", priority: "High", status: "In progress", tag: "Scenario", owner: "", start: "", due: "", progress: 30, doc: "", summary: "主场景是 LLM token API key 中转站；延展到 X/Twitter API、爬虫、商业 API、报告等低额高频 API 支付。开发成本低，适合作为最快验证入口。" },
+      { project: "AnyToken", id: "arbitrage-yield", name: "场景：稳定套利产品", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "评估资金费率套利、稳定币 DeFi 收益、liquidity 套利、liquidation 套利等相对稳定场景，目标 6-10% 年化。开发成本高，需明确风控和持续维护边界。" },
+      { project: "AnyToken", id: "web3-interaction", name: "场景：Web3 交互与积分", priority: "Medium", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "为需要交互或撸毛的 Web3 项目提供自动/半自动 DeFi 产品交互、积分获取和用户自主控制方案。开发成本极高，适合后置评估。" },
+      { project: "AnyToken", id: "agent-task-market", name: "场景：Agent 任务市场", priority: "Low", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "观察是否存在面向 agent 的任务市场机会，重点看供给质量、结算方式、任务标准化程度和网络效应。" },
+      { project: "AnyToken", id: "trading-nonfocus", name: "场景：交易方向暂不主推", priority: "Low", status: "Done", tag: "Scenario", owner: "", start: "", due: "", progress: 100, doc: "", summary: "交易竞争过强，且不够 mass adoption；大部分普通用户交易亏损，不作为当前核心 GTM 切入点。" },
+      { project: "AnyToken", id: "anchor-partner-strategy", name: "战略：抱大腿 / Anchor Partner", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 25, doc: "", summary: "这是 GTM 战略，不是场景。目标是找能提供信任背书、分发、钱包/支付入口或 API 生态的合作方，降低冷启动成本。" },
+      { project: "AnyToken", id: "anchor-stripe", name: "目标伙伴研究：Stripe", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Stripe 的 crypto、x402、agent payment、developer platform 相关入口，判断 AnyToken 是否能作为 API 服务发现/支付分发层补位。" },
+      { project: "AnyToken", id: "anchor-coinbase", name: "目标伙伴研究：Coinbase", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Coinbase Developer Platform、wallet、Base 生态、x402 分发入口，判断是否适合作为钱包终端服务发现和推荐层。" },
+      { project: "AnyToken", id: "anchor-circle", name: "目标伙伴研究：Circle", priority: "Medium", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Circle 的 USDC、钱包、支付基础设施和企业 API 场景，判断 AnyToken 能否围绕高频小额 API 支付建立合作叙事。" },
+      { project: "AnyToken", id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://anytoken.bitslab.xyz/", summary: "结合官网当前叙事：企业级 Token 高质量成本优化引擎，减少低价值 Token 消耗；再判断是否与 x402/API 中转站方向合并或分拆。" },
+      { project: "AnyToken", id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户：AI API 高消耗团队、Web3 agent builder、API 中转站运营方、支付/钱包生态合作方。" },
+      { project: "AnyToken", id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 20, doc: "", summary: "按场景拆竞品：LLM API gateway、FinOps/token optimization、x402 服务目录、Web3 自动化工具、钱包内服务发现。下方拆 OpenRouter、LiteLLM、Portkey、Helicone 深度调研。" },
+      { project: "AnyToken", id: "competitor-openrouter", name: "竞品调研：OpenRouter 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "https://yukiyuki.ai/anytoken/reports/openrouter.html", summary: "AI Gateway / 多模型聚合入口。重点看模型聚合、路由、开发者入口、计费抽成、API 分发网络和 AnyToken 可差异化的位置。" },
+      { project: "AnyToken", id: "competitor-litellm", name: "竞品调研：LiteLLM 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "https://yukiyuki.ai/anytoken/reports/litellm.html", summary: "开源 LLM Gateway / Proxy。重点看开源 adoption、proxy 能力、企业部署、成本控制、API key 管理和 AnyToken 是否需要兼容或借势。" },
+      { project: "AnyToken", id: "competitor-portkey", name: "竞品调研：Portkey 深度调研", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "https://yukiyuki.ai/anytoken/reports/portkey.html", summary: "企业级 AI Gateway / Control Plane。重点看 governance、guardrails、observability、routing、团队权限和企业采购叙事。" },
+      { project: "AnyToken", id: "competitor-helicone", name: "竞品调研：Helicone 深度调研", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "https://yukiyuki.ai/anytoken/reports/helicone.html", summary: "LLM Observability / Gateway。重点看日志、监控、成本分析、prompt 追踪、用户路径和 AnyToken 在 token 成本优化上的差异。" },
+      { project: "AnyToken", id: "landing-page", name: "官网 Landing Page 改版假设", priority: "High", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "如果选择 x402/API 支付为入口，首屏需要从单纯 token 成本优化，调整为 API 支付、服务发现和 agentic finance 基础设施。" },
+      { project: "AnyToken", id: "demo-flow", name: "Demo 流程与录屏", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "设计 60-90 秒 demo：用户通过钱包/账户发现 API 服务、授权小额高频支付、查看 token/API 消耗与成本优化结果。" },
+      { project: "AnyToken", id: "calculator-model", name: "Calculator model / ROI 测算器", priority: "High", status: "Not started", tag: "Modeling", owner: "", start: "", due: "", progress: 0, doc: "", summary: "用于把 token/API 成本、节省比例、支付频率、平台抽成、套利年化、风险参数和企业 ROI 转成内部测算/风控/收益模型，后续可产品化为 calculator。" },
+      { project: "AnyToken", id: "pricing", name: "Pricing 与套餐假设", priority: "Medium", status: "Not started", tag: "Product", owner: "", start: "", due: "", progress: 0, doc: "", summary: "分两条线评估：API/payment take rate 或平台费；企业 token optimization SaaS 订阅或用量计费。" },
+      { project: "AnyToken", id: "content-map", name: "内容选题库", priority: "Medium", status: "In progress", tag: "Content", owner: "", start: "", due: "", progress: 20, doc: "", summary: "围绕 x402、agentic finance、API 中转站化、企业 token 成本优化、钱包作为服务发现入口建立内容列表。" },
+      { project: "AnyToken", id: "launch-post", name: "Launch post / Founder story", priority: "High", status: "Not started", tag: "Content", owner: "Yuki", start: "", due: "", progress: 0, doc: "", summary: "写清楚为什么 AnyToken 不是又一个交易或撸毛工具，而是在 AI agent 和 API 经济里解决高频小额支付与成本控制问题。" },
+      { project: "AnyToken", id: "social-setup", name: "社媒账号与基础物料", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备 X/LinkedIn/社群资料、头像、简介、置顶帖和基础视觉，语言围绕 x402、API payments、agentic finance 与 token cost control。" },
+      { project: "AnyToken", id: "channel-plan", name: "分发渠道计划", priority: "Medium", status: "Not started", tag: "Distribution", owner: "", start: "", due: "", progress: 0, doc: "", summary: "列出 Base/Coinbase 生态、Stripe/crypto dev 圈、x402 社群、Hacker News、Product Hunt、Web3 builder 社区等渠道动作。" },
+      { project: "AnyToken", id: "analytics", name: "数据埋点与转化指标", priority: "High", status: "Not started", tag: "Analytics", owner: "", start: "", due: "", progress: 0, doc: "", summary: "定义访问、注册、API key 创建、支付触发、服务发现点击、留存、GMV/TPV、节省 token 成本等指标。" },
+      { project: "AnyToken", id: "legal", name: "隐私政策、支付与合规说明", priority: "", status: "Not started", tag: "Legal", owner: "", start: "", due: "", progress: 0, doc: "", summary: "准备最小可用 privacy policy、terms、数据使用说明，以及支付、钱包、收益/套利相关风险披露边界。" },
+      { project: "Clawwallet", id: "clawwallet-site-review", name: "Clawwallet 官网与产品叙事梳理", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 25, doc: "", summary: "把 Clawwallet 官网作为项目上下文，梳理当前定位、功能边界、目标用户和与 AnyToken 的关系。官网是项目资料，不是抱大腿任务链接。" },
+      { project: "Clawwallet", id: "clawwallet-anchor-partners", name: "Clawwallet 战略合作 / 抱大腿清单", priority: "High", status: "Not started", tag: "Strategy", owner: "", start: "", due: "", progress: 0, doc: "", summary: "寻找能给 Clawwallet 带来钱包入口、支付网络、链生态、开发者分发或信任背书的合作方；不要把官网链接当作任务链接。" },
+      { project: "Clawwallet", id: "clawwallet-gtm-scenarios", name: "Clawwallet GTM 场景端拆解", priority: "High", status: "Not started", tag: "Scenario", owner: "", start: "", due: "", progress: 0, doc: "", summary: "拆解 Clawwallet 的主场景：钱包终端、服务发现、x402 分发层、agent 支付入口、Web3 用户交互等，确定优先验证路径。" },
+      { project: "Clawwallet", id: "clawwallet-icp", name: "Clawwallet ICP 与早期用户", priority: "Medium", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "", summary: "定义 Clawwallet 的早期用户画像、使用触发器、替代方案和第一批可访谈对象。" }
     ];
 
     let projects = loadProjects();
@@ -921,6 +953,7 @@
 
     const board = document.querySelector("#board");
     const viewButtons = document.querySelectorAll("[data-view]");
+    const projectFilter = document.querySelector("#projectFilter");
     const tagFilter = document.querySelector("#tagFilter");
     const priorityFilter = document.querySelector("#priorityFilter");
     const searchInput = document.querySelector("#searchInput");
@@ -933,9 +966,13 @@
     }
 
     function mergeSeedProjects(saved) {
-      const knownIds = new Set(saved.map((project) => project.id));
+      const normalized = saved.map((project) => ({
+        project: project.project || defaultProject,
+        ...project
+      }));
+      const knownIds = new Set(normalized.map((project) => project.id));
       const missing = seededProjects.filter((project) => !knownIds.has(project.id));
-      return [...saved, ...cloneProjects(missing)];
+      return [...normalized, ...cloneProjects(missing)];
     }
 
     function loadProjects() {
@@ -993,15 +1030,17 @@
     }
 
     function visibleProjects() {
+      const projectName = projectFilter.value;
       const tag = tagFilter.value;
       const priority = priorityFilter.value;
       const query = searchInput.value.trim().toLowerCase();
 
       return projects.filter((project) => {
+        const projectMatch = projectName === "All" || (project.project || defaultProject) === projectName;
         const tagMatch = tag === "All" || project.tag === tag;
         const priorityMatch = priority === "All" || project.priority === priority;
-        const text = `${project.name} ${project.status} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
-        return tagMatch && priorityMatch && (!query || text.includes(query));
+        const text = `${project.name} ${project.project || defaultProject} ${project.status} ${project.tag} ${project.owner} ${project.summary}`.toLowerCase();
+        return projectMatch && tagMatch && priorityMatch && (!query || text.includes(query));
       });
     }
 
@@ -1029,8 +1068,12 @@
     }
 
     function renderFilters() {
+      const currentProject = projectFilter.value || "All";
       const current = tagFilter.value || "All";
       const tags = [...new Set(projects.map((project) => project.tag).filter(Boolean))].sort();
+      const projectsList = [...new Set([...projectOptions, ...projects.map((project) => project.project || defaultProject)])];
+      projectFilter.innerHTML = '<option value="All">All</option>' + projectsList.map((project) => `<option>${escapeHtml(project)}</option>`).join("");
+      projectFilter.value = projectsList.includes(currentProject) ? currentProject : "All";
       tagFilter.innerHTML = '<option value="All">All</option>' + tags.map((tag) => `<option>${escapeHtml(tag)}</option>`).join("");
       tagFilter.value = tags.includes(current) ? current : "All";
     }
@@ -1051,9 +1094,10 @@
           </div>
           <div class="pills">
             ${pill(project.tag)}
+            ${pill(project.project || defaultProject)}
             ${pill(project.priority, priorityClass(project.priority))}
             ${pill(project.status, statusClass(project.status))}
-            ${project.doc ? pill("Doc", "done") : ""}
+            ${project.doc ? `<a class="pill done" href="${escapeHtml(project.doc)}" target="_blank" rel="noopener">Doc</a>` : ""}
           </div>
           ${project.summary ? `<p class="card-summary">${escapeHtml(project.summary)}</p>` : ""}
           <div class="mini-progress" aria-label="Progress ${project.progress}%">
@@ -1152,6 +1196,7 @@
       document.querySelector("#modalTitle").textContent = "Edit project";
       document.querySelector("#taskId").value = project.id;
       document.querySelector("#taskName").value = project.name;
+      document.querySelector("#taskProject").value = project.project || defaultProject;
       document.querySelector("#taskStatus").value = project.status;
       document.querySelector("#taskPriority").value = project.priority;
       document.querySelector("#taskTag").value = project.tag;
@@ -1172,6 +1217,7 @@
       form.reset();
       document.querySelector("#modalTitle").textContent = "New project";
       document.querySelector("#taskStatus").value = "Not started";
+      document.querySelector("#taskProject").value = projectFilter.value !== "All" ? projectFilter.value : defaultProject;
       document.querySelector("#taskTag").value = tagFilter.value !== "All" ? tagFilter.value : "Distribution";
       document.querySelector("#taskProgress").value = 0;
       document.querySelector("#deleteTaskButton").style.visibility = "hidden";
@@ -1190,6 +1236,7 @@
       return {
         id: document.querySelector("#taskId").value || `project-${Date.now()}`,
         name: document.querySelector("#taskName").value.trim(),
+        project: document.querySelector("#taskProject").value,
         status: document.querySelector("#taskStatus").value,
         priority: document.querySelector("#taskPriority").value,
         tag: document.querySelector("#taskTag").value,
@@ -1242,7 +1289,7 @@
       if (event.target === modal) closeEditor();
     });
 
-    [tagFilter, priorityFilter, searchInput].forEach((control) => {
+    [projectFilter, tagFilter, priorityFilter, searchInput].forEach((control) => {
       control.addEventListener("input", renderAll);
     });
 

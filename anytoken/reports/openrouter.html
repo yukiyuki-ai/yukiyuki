@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenRouter 深度调研 | AnyToken GTM</title>
+  <style>
+    :root { --text:#1f2329; --muted:#646a73; --line:#dee0e3; --soft:#f7f8fa; --blue:#3370ff; --green:#1f8f5f; --radius:10px; --sans:"Aptos","Avenir Next","PingFang SC","Microsoft YaHei",sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--text); font-family:var(--sans); background:#fff; line-height:1.65; }
+    main { width:min(100% - 32px, 1080px); margin:0 auto; padding:28px 0 48px; }
+    a { color:var(--blue); text-decoration:none; }
+    .crumb { color:var(--muted); font-size:13px; }
+    h1 { margin:10px 0 8px; font-size:34px; line-height:1.18; font-weight:650; }
+    h2 { margin:30px 0 10px; font-size:21px; font-weight:650; }
+    h3 { margin:22px 0 8px; font-size:17px; font-weight:650; }
+    p { margin:8px 0; }
+    .summary { margin:18px 0; padding:16px; border:1px solid var(--line); border-radius:var(--radius); background:var(--soft); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:14px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; }
+    .label { color:var(--muted); font-size:12px; }
+    ul { padding-left:22px; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:10px; vertical-align:top; }
+    th { background:var(--soft); text-align:left; font-weight:600; }
+    .callout { border-left:4px solid var(--green); padding:8px 14px; background:#f3faf6; }
+    @media (max-width:720px){ .grid{grid-template-columns:1fr;} h1{font-size:28px;} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="crumb"><a href="/anytoken/gtm">AnyToken GTM</a> / Competitor Research</div>
+    <h1>OpenRouter 深度调研｜AI Gateway / 多模型聚合入口</h1>
+    <p class="label">Notion 源文档：<a href="https://www.notion.so/341382cc9e83815c8279e0739a9de115">OpenRouter 深度调研</a> · 数据截止：2026-04-13</p>
+
+    <section class="summary">
+      <p><strong>核心判断：</strong>OpenRouter 的 PMF 本质，是把“多模型接入与切换”这个原本分散在工程层的问题，产品化为一个统一入口。它先用极低接入门槛占领开发者入口，再沿 routing、billing、治理向企业场景扩张。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card"><div class="label">产品名称</div><p>OpenRouter</p></article>
+      <article class="card"><div class="label">赛道</div><p>AI Gateway / Multi-model Routing / LLM Marketplace</p></article>
+      <article class="card"><div class="label">创始人</div><p>Alex Atallah、Louis Vichy</p></article>
+      <article class="card"><div class="label">成立时间</div><p>2023</p></article>
+    </section>
+
+    <h2>PMF 阶段</h2>
+    <table>
+      <tr><th>阶段</th><th>目标用户</th><th>核心 JTBD</th><th>PMF 定义</th></tr>
+      <tr><td>2023-2024 H1</td><td>想快速接入多个模型的开发者、AI builder</td><td>用一个 OpenAI-compatible API 访问多个 provider / model</td><td>为“多模型探索和切换”提供最低接入摩擦。</td></tr>
+      <tr><td>2024 H2-2025</td><td>已有真实 AI 流量、关心稳定性与成本的团队</td><td>provider routing、fallback、BYOK、区域路由、统一 billing</td><td>从“多模型访问入口”升级为“统一推理底座”。</td></tr>
+      <tr><td>2025 至今</td><td>中大型企业、AI-native 团队</td><td>管理多环境、多 key、多 provider、多地区的生产请求</td><td>成为企业统一访问、统一计费、统一治理的低摩擦方案。</td></tr>
+    </table>
+
+    <h2>产品机制</h2>
+    <ul>
+      <li>统一 API + 模型目录：把模型发现、试用、切换前置成标准化目录体验。</li>
+      <li>Provider Routing + Fallback：把便利性扩展成生产可靠性，提升留存。</li>
+      <li>Aha Moment：用户只改 base_url 或切一个模型名，就能从单模型调用切到多模型访问和路由。</li>
+    </ul>
+
+    <h2>GTM 飞轮</h2>
+    <div class="callout">更多模型 / provider 接入 → 更多开发者先从 OpenRouter 开始试模型 → 更多真实生产流量经过平台 → 平台在价格 / 可靠性 / routing 上更有优势 → 继续吸引更多开发者接入。</div>
+
+    <h2>AnyToken 可借鉴点</h2>
+    <ul>
+      <li>用 OpenAI-compatible 接入降低试用和迁移成本。</li>
+      <li>把 fallback / routing / 可靠性做成用户可感知的产品能力。</li>
+      <li>通过统一目录降低 API 服务发现成本，这与 x402 / API 中转站化方向高度相关。</li>
+    </ul>
+  </main>
+</body>
+</html>

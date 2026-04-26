@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portkey 深度调研 | AnyToken GTM</title>
+  <style>
+    :root { --text:#1f2329; --muted:#646a73; --line:#dee0e3; --soft:#f7f8fa; --blue:#3370ff; --green:#1f8f5f; --radius:10px; --sans:"Aptos","Avenir Next","PingFang SC","Microsoft YaHei",sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--text); font-family:var(--sans); background:#fff; line-height:1.65; }
+    main { width:min(100% - 32px, 1080px); margin:0 auto; padding:28px 0 48px; }
+    a { color:var(--blue); text-decoration:none; }
+    .crumb,.label { color:var(--muted); font-size:13px; }
+    h1 { margin:10px 0 8px; font-size:34px; line-height:1.18; font-weight:650; }
+    h2 { margin:30px 0 10px; font-size:21px; font-weight:650; }
+    .summary { margin:18px 0; padding:16px; border:1px solid var(--line); border-radius:var(--radius); background:var(--soft); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:14px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; }
+    ul { padding-left:22px; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:10px; vertical-align:top; }
+    th { background:var(--soft); text-align:left; font-weight:600; }
+    .callout { border-left:4px solid var(--green); padding:8px 14px; background:#f3faf6; }
+    @media (max-width:720px){ .grid{grid-template-columns:1fr;} h1{font-size:28px;} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="crumb"><a href="/anytoken/gtm">AnyToken GTM</a> / Competitor Research</div>
+    <h1>Portkey 深度调研｜企业级 AI Gateway / Control Plane</h1>
+    <p class="label">Notion 源文档：<a href="https://www.notion.so/341382cc9e838178b790cc107a201f2e">Portkey 深度调研</a> · 数据截止：2026-04-13</p>
+
+    <section class="summary">
+      <p><strong>核心判断：</strong>Portkey 的 PMF 本质，是把“多模型生产运行”从工程拼装变成平台能力。它先用 gateway 切入技术关键路径，再向治理、成本、策略与 agent 运维扩张。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card"><div class="label">产品名称</div><p>Portkey</p></article>
+      <article class="card"><div class="label">赛道</div><p>AI Gateway / LLMOps / Governance / Observability</p></article>
+      <article class="card"><div class="label">创始人</div><p>Ayush Garg、Rohit Agarwal</p></article>
+      <article class="card"><div class="label">成立时间</div><p>2023-03</p></article>
+    </section>
+
+    <h2>PMF 阶段</h2>
+    <table>
+      <tr><th>阶段</th><th>目标用户</th><th>核心 JTBD</th><th>PMF 定义</th></tr>
+      <tr><td>2023</td><td>生产里接多模型、遇到稳定性问题的团队</td><td>统一 API、fallback、retry、load balancing</td><td>解决多模型生产调用不稳定的问题。</td></tr>
+      <tr><td>2024-2025</td><td>需要日志、trace、guardrails、prompt 管理、预算控制的企业</td><td>审计、访问控制、成本治理、提示词和模型运维</td><td>把零散 LLMOps 拼装工作整合成一体化平台。</td></tr>
+      <tr><td>2026 至今</td><td>使用 agent、MCP、复杂工作流的企业团队</td><td>统一治理 LLM 调用和工具 / MCP 调用</td><td>从 LLM gateway 进化为生产 AI 控制平面。</td></tr>
+    </table>
+
+    <h2>产品机制</h2>
+    <ul>
+      <li>Gateway 位于关键路径：直接控制 routing、retries、cache、fallback。</li>
+      <li>治理深度：Guardrails、budget、auth、traces、residency、MCP 控制。</li>
+      <li>Aha Moment：模型接入、日志、策略、预算、MCP 工具调用都能通过一个控制面管理。</li>
+    </ul>
+
+    <h2>GTM 飞轮</h2>
+    <div class="callout">开发者接入 Gateway → 生产流量跑进 Portkey → 团队依赖 observability / budget / guardrails → 安全 / 平台 / 财务加入使用 → 组织扩容并升级 enterprise。</div>
+
+    <h2>AnyToken 可借鉴点</h2>
+    <ul>
+      <li>如果目标是企业 API / token 成本治理，控制面能力比单纯网关更重要。</li>
+      <li>Budget / guardrails / logs 一体化能把“省钱”转成组织级采购理由。</li>
+      <li>开源底层 + 商业上层是值得观察的双层 GTM 结构。</li>
+    </ul>
+  </main>
+</body>
+</html>

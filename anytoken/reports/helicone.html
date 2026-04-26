@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helicone 深度调研 | AnyToken GTM</title>
+  <style>
+    :root { --text:#1f2329; --muted:#646a73; --line:#dee0e3; --soft:#f7f8fa; --blue:#3370ff; --green:#1f8f5f; --radius:10px; --sans:"Aptos","Avenir Next","PingFang SC","Microsoft YaHei",sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--text); font-family:var(--sans); background:#fff; line-height:1.65; }
+    main { width:min(100% - 32px, 1080px); margin:0 auto; padding:28px 0 48px; }
+    a { color:var(--blue); text-decoration:none; }
+    .crumb,.label { color:var(--muted); font-size:13px; }
+    h1 { margin:10px 0 8px; font-size:34px; line-height:1.18; font-weight:650; }
+    h2 { margin:30px 0 10px; font-size:21px; font-weight:650; }
+    .summary { margin:18px 0; padding:16px; border:1px solid var(--line); border-radius:var(--radius); background:var(--soft); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:14px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; }
+    ul { padding-left:22px; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:10px; vertical-align:top; }
+    th { background:var(--soft); text-align:left; font-weight:600; }
+    .callout { border-left:4px solid var(--green); padding:8px 14px; background:#f3faf6; }
+    @media (max-width:720px){ .grid{grid-template-columns:1fr;} h1{font-size:28px;} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="crumb"><a href="/anytoken/gtm">AnyToken GTM</a> / Competitor Research</div>
+    <h1>Helicone 深度调研｜LLM Observability / Gateway</h1>
+    <p class="label">Notion 源文档：<a href="https://www.notion.so/341382cc9e8381bd9c06cc11420252a1">Helicone 深度调研</a> · 数据截止：2026-04-13</p>
+
+    <section class="summary">
+      <p><strong>核心判断：</strong>Helicone 的 PMF 本质，是先帮团队看清楚 LLM 应用，再顺势接管更多开发和调用基础设施。它从 debug / cost 这种明确痛点切入，以极低门槛接入驱动 PLG。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card"><div class="label">产品名称</div><p>Helicone</p></article>
+      <article class="card"><div class="label">赛道</div><p>LLM Observability / AI Gateway / Prompt Ops</p></article>
+      <article class="card"><div class="label">创始人</div><p>Justin Torre、Scott Nguyen、Cole Gottdank</p></article>
+      <article class="card"><div class="label">成立时间</div><p>2023</p></article>
+    </section>
+
+    <h2>PMF 阶段</h2>
+    <table>
+      <tr><th>阶段</th><th>目标用户</th><th>核心 JTBD</th><th>PMF 定义</th></tr>
+      <tr><td>2023</td><td>已有 LLM 请求，但看不清成本、错误和链路的团队</td><td>记录请求、调试响应、看成本与错误</td><td>用极低接入成本解决 LLM 应用“不可见”的问题。</td></tr>
+      <tr><td>2024-2025 H1</td><td>持续迭代 prompt 和工作流的团队</td><td>Prompt 管理、experiments、feedback、session 分析</td><td>从“观察”走向“持续优化 LLM 产品开发流程”。</td></tr>
+      <tr><td>2025 H2 至今</td><td>想同时解决路由、fallback、rate limit 与 observability 的团队</td><td>通过统一 gateway 访问多模型，同时自动获得可观测性</td><td>把“调用”和“观测”合并在一条链路里。</td></tr>
+    </table>
+
+    <h2>产品机制</h2>
+    <ul>
+      <li>超低门槛接入的可观测性：低改动接入后即可拿到完整请求数据。</li>
+      <li>Session / Workflow 级调试：不只看单请求，还看 session 和调用链。</li>
+      <li>Aha Moment：在 UI 里准确定位哪次请求、哪个 prompt、哪个 session 出错并花了多少钱。</li>
+    </ul>
+
+    <h2>GTM 飞轮</h2>
+    <div class="callout">团队遇到成本 / 错误 / 调试问题 → 接入 Helicone 看到完整请求数据 → 依赖 session / workflow 分析 → 更多应用与成员接入 → 平台向 gateway 和 lifecycle 扩张。</div>
+
+    <h2>AnyToken 可借鉴点</h2>
+    <ul>
+      <li>先切一个高频痛点，比一开始做“大而全平台”更容易获得早期用户。</li>
+      <li>成本透明、请求追踪、session 级分析都能强化 AnyToken 的 ROI 叙事。</li>
+      <li>如果 AnyToken 做 calculator/modeling，Helicone 的 cost/debug wedge 很值得参考。</li>
+    </ul>
+  </main>
+</body>
+</html>
