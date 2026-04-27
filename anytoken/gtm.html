@@ -805,7 +805,7 @@
         <div>
           <div class="eyebrow">Editable kanban</div>
           <h1>AnyToken GTM 看板</h1>
-          <p class="intro">白底可编辑看板。先用 Scenario 判断切入场景，再用 Strategy 处理抱大腿、合作伙伴和分发策略；拖拽卡片改变状态，点击卡片编辑细节。</p>
+          <p class="intro">可编辑 GTM 看板。先用 Scenario 判断切入场景，再用 Strategy 处理抱大腿、合作伙伴和分发策略；拖拽卡片改变状态，点击卡片编辑细节。</p>
         </div>
 
         <aside class="metrics" aria-label="Board metrics">
@@ -1061,6 +1061,10 @@
       "agent-task-market",
       "trading-nonfocus"
     ]);
+    const mergedPositioningIds = new Set([
+      "positioning-paul-intro",
+      "positioning-luis-intro"
+    ]);
     const seededProjects = [
       { project: "AnyToken", id: "meeting-0422", name: "04-22 会议记录整理", priority: "High", status: "In progress", tag: "Strategy", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://api.plaud.cn/file/share/a36f1776869117698", summary: "把 Web3 与 AI 多项目讨论中的关键判断沉淀成 GTM 假设、场景优先级和下一步验证问题。" },
       { project: "Clawwallet", id: "scenario-map", name: "场景端总表：机会池与取舍", priority: "High", status: "In progress", tag: "Scenario", owner: "Yuki", start: "", due: "", progress: 45, doc: "", summary: "汇总 x402 支付、套利、交互、任务市场和交易五类场景；抱大腿不放在场景里，单独进入 Strategy。" },
@@ -1073,8 +1077,8 @@
       { project: "AnyToken", id: "anchor-stripe", name: "目标伙伴研究：Stripe", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Stripe 的 crypto、x402、agent payment、developer platform 相关入口，判断 AnyToken 是否能作为 API 服务发现/支付分发层补位。" },
       { project: "AnyToken", id: "anchor-coinbase", name: "目标伙伴研究：Coinbase", priority: "High", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Coinbase Developer Platform、wallet、Base 生态、x402 分发入口，判断是否适合作为钱包终端服务发现和推荐层。" },
       { project: "AnyToken", id: "anchor-circle", name: "目标伙伴研究：Circle", priority: "Medium", status: "Not started", tag: "Partnership", owner: "", start: "", due: "", progress: 0, doc: "", summary: "研究 Circle 的 USDC、钱包、支付基础设施和企业 API 场景，判断 AnyToken 能否围绕高频小额 API 支付建立合作叙事。" },
-      { project: "AnyToken", id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 35, doc: "https://anytoken.bitslab.xyz/", summary: "结合官网当前叙事：企业级 Token 高质量成本优化引擎，减少低价值 Token 消耗；再判断是否与 x402/API 中转站方向合并或分拆。" },
-      { project: "AnyToken", id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 25, doc: "", summary: "定义第一批最容易被 AnyToken 打动的用户：AI API 高消耗团队、Web3 agent builder、API 中转站运营方、支付/钱包生态合作方。" },
+      { project: "AnyToken", id: "positioning", name: "AnyToken 产品定位", priority: "High", status: "In progress", tag: "Positioning", owner: "Yuki", start: "", due: "", progress: 45, doc: "https://anytoken.bitslab.xyz/", summary: "待确认最终版。Paul 版本：产品定位是企业级 Token 高质量成本优化引擎；通过精细化智能精简、动态路由最优模型及全链路数据洞察，让每一分 Token 支出都转化为最大业务价值。目标用户是 Token 月消耗 5000 美金以上的中重度消耗企业/用户；场景是持续优化 Token 成本并达成高质量结果；付费理由是 Token 成本持续增加、结果质量像黑洞，用户愿意为高质量低成本付费，目前会用调度等方式节省费用。Luis 版本：一句话是优化每美元的 Token 投入产出，在每个 LLM 请求下节约 xx%；产品是端到端完成 LLM 请求路由，优化模型输入输出，为 AI 降本增效提供端到端解决方案；目标用户是大量购买 API token、任务多样且月消耗 2000 人民币以上的公司；场景是在不影响工作效果的情况下降低 token 成本；付费理由是可以按节约成本付费，已有开源方法但没有大规模采用。" },
+      { project: "AnyToken", id: "icp", name: "ICP 与早期用户画像", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 35, doc: "", summary: "服务中重度 Token 消耗，且有高质量低成本需求的企业和用户；优先关注 API token 月消耗 5000 美金以上、任务类型多样、希望持续优化 Token 成本但不能牺牲结果质量的团队。" },
       { project: "AnyToken", id: "competitors", name: "竞品与替代方案整理", priority: "High", status: "In progress", tag: "Positioning", owner: "", start: "", due: "", progress: 20, doc: "", summary: "按场景拆竞品：LLM API gateway、FinOps/token optimization、x402 服务目录、Web3 自动化工具、钱包内服务发现。下方拆 OpenRouter、LiteLLM、Portkey、Helicone 深度调研。" },
       { project: "AnyToken", id: "competitor-openrouter", name: "竞品调研：OpenRouter 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "https://yukiyuki.ai/anytoken/reports/openrouter.html", summary: "AI Gateway / 多模型聚合入口。重点看模型聚合、路由、开发者入口、计费抽成、API 分发网络和 AnyToken 可差异化的位置。" },
       { project: "AnyToken", id: "competitor-litellm", name: "竞品调研：LiteLLM 深度调研", priority: "High", status: "Not started", tag: "Positioning", owner: "", start: "", due: "", progress: 0, doc: "https://yukiyuki.ai/anytoken/reports/litellm.html", summary: "开源 LLM Gateway / Proxy。重点看开源 adoption、proxy 能力、企业部署、成本控制、API key 管理和 AnyToken 是否需要兼容或借势。" },
@@ -1155,8 +1159,21 @@
     }
 
     function mergeSeedProjects(saved) {
-      const normalized = saved.map((project) => {
+      const normalized = saved.filter((project) => !mergedPositioningIds.has(project.id)).map((project) => {
         const projectName = project.project || defaultProject;
+        const seeded = seededProjects.find((item) => item.id === project.id);
+        if (project.id === "positioning" && seeded) {
+          return {
+            ...project,
+            project: seeded.project,
+            priority: seeded.priority,
+            tag: seeded.tag,
+            owner: seeded.owner,
+            progress: Math.max(Number(project.progress) || 0, seeded.progress),
+            doc: project.doc || seeded.doc,
+            summary: seeded.summary
+          };
+        }
         return {
           ...project,
           project: clawwalletScenarioIds.has(project.id) ? "Clawwallet" : projectName
