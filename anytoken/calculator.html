@@ -137,7 +137,8 @@
         text-transform: uppercase;
       }
 
-      .hero h1 {
+      .hero h1,
+      .hero-copy h1 {
         max-width: 14ch;
         margin-top: 12px;
         font-size: clamp(2.25rem, 4vw, 4.2rem);
@@ -245,6 +246,42 @@
         display: grid;
         gap: 18px;
         align-content: start;
+      }
+
+      .section-block {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 4px;
+      }
+
+      .section-title h2 {
+        font-size: 1.55rem;
+        letter-spacing: 0;
+      }
+
+      .section-title p {
+        max-width: 760px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .section-stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .forecast-strip {
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 16px;
       }
 
       .panel {
@@ -456,7 +493,8 @@
 
       @media (max-width: 1160px) {
         .hero,
-        .grid {
+        .grid,
+        .forecast-strip {
           grid-template-columns: 1fr;
         }
       }
@@ -500,76 +538,28 @@
     <div class="app">
       <main class="main">
         <div class="content">
-          <section class="hero">
-            <div class="hero-copy">
-              <p class="eyebrow">AnyTokn Operating Calculator</p>
-              <h1>企业 AI 网关经营计算器</h1>
-              <p>
-                面向企业端 OpenRouter 类型产品：把 API 调用收入、模型供应商成本、缓存节省、企业平台费、私有化交付和团队固定成本放在同一个经营口径里，快速判断毛利、保本客户数和现金消耗。
-              </p>
-              <div class="button-row">
-                <button class="button green" id="resetDefaults" type="button">恢复默认参数</button>
-                <button class="button" id="downloadJson" type="button">导出配置</button>
-                <button class="button" id="importJson" type="button">导入配置</button>
-              </div>
+          <header class="hero-copy">
+            <p class="eyebrow">AnyTokn Operating Calculator</p>
+            <h1>企业 AI 网关经营计算器</h1>
+            <p>
+              面向企业端 OpenRouter 类型产品：先设定收入模型，再计算成本结构，最后查看经营预测和保本线。
+            </p>
+            <div class="button-row">
+              <button class="button green" id="resetDefaults" type="button">恢复默认参数</button>
+              <button class="button" id="downloadJson" type="button">导出配置</button>
+              <button class="button" id="importJson" type="button">导入配置</button>
             </div>
+          </header>
 
-            <div class="hero-board">
-              <div class="metric-panel">
-                <span class="label">月度净利润</span>
-                <strong id="heroProfit">¥0</strong>
+          <section class="section-block" aria-labelledby="revenueModelTitle">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2 id="revenueModelTitle">收入模型预测</h2>
               </div>
-              <div class="mini-grid">
-                <div class="mini-stat">
-                  <span>月收入</span>
-                  <b id="miniRevenue">¥0</b>
-                </div>
-                <div class="mini-stat">
-                  <span>毛利率</span>
-                  <b id="miniGrossMargin">0%</b>
-                </div>
-                <div class="mini-stat">
-                  <span>保本企业数</span>
-                  <b id="miniBreakeven">0</b>
-                </div>
-              </div>
+              <p>先填企业套餐、承诺用量、超额用量和模型调用路由，建立月度收入预测的基础。</p>
             </div>
-          </section>
-
-          <section class="grid">
-            <div class="stack">
-              <article class="panel">
-                <div class="panel-head">
-                  <div>
-                    <h2>基础参数</h2>
-                    <p>用于统一人民币经营口径、税费、缓存命中和目标利润率。</p>
-                  </div>
-                  <span class="chip">月度视角</span>
-                </div>
-                <div class="fields">
-                  <div class="field">
-                    <label for="usdCny">美元兑人民币</label>
-                    <input id="usdCny" data-scalar="usdCny" type="number" min="0" step="0.01" />
-                  </div>
-                  <div class="field">
-                    <label for="taxRate">支付/税费率</label>
-                    <input id="taxRate" data-scalar="taxRate" type="number" min="0" step="0.001" />
-                  </div>
-                  <div class="field">
-                    <label for="cacheHitRate">缓存命中率</label>
-                    <input id="cacheHitRate" data-scalar="cacheHitRate" type="number" min="0" max="0.95" step="0.01" />
-                  </div>
-                  <div class="field">
-                    <label for="targetNetMargin">目标净利率</label>
-                    <input id="targetNetMargin" data-scalar="targetNetMargin" type="number" min="0" max="0.9" step="0.01" />
-                  </div>
-                  <div class="field">
-                    <label for="contribBaseCap">社保公积金基数上限</label>
-                    <input id="contribBaseCap" data-scalar="contribBaseCap" type="number" min="0" step="1" />
-                  </div>
-                </div>
-              </article>
-
+            <div class="section-stack">
               <article class="panel">
                 <div class="panel-head">
                   <div>
@@ -602,8 +592,8 @@
               <article class="panel">
                 <div class="panel-head">
                   <div>
-                    <h2>模型路由与成本</h2>
-                    <p>按每 1M tokens 计价。收入单价是卖给企业的结算价，供应商单价是底层模型采购成本。</p>
+                    <h2>模型路由与收入单价</h2>
+                    <p>按每 1M tokens 计价。收入单价是卖给企业的结算价，供应商单价会在成本部分进入毛利计算。</p>
                   </div>
                   <span class="chip">Token GMV</span>
                 </div>
@@ -627,6 +617,49 @@
                 </div>
                 <div class="table-actions">
                   <button class="button" id="addModel" type="button">新增模型</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="costTitle">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2 id="costTitle">成本计算</h2>
+              </div>
+              <p>再填全局参数、人力、额外成本和分摊规则，把经营成本统一折算到月度口径。</p>
+            </div>
+            <div class="section-stack">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>基础参数</h2>
+                    <p>用于统一人民币经营口径、税费、缓存命中、社保公积金和目标利润率。</p>
+                  </div>
+                  <span class="chip">月度视角</span>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label for="usdCny">美元兑人民币</label>
+                    <input id="usdCny" data-scalar="usdCny" type="number" min="0" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label for="taxRate">支付/税费率</label>
+                    <input id="taxRate" data-scalar="taxRate" type="number" min="0" step="0.001" />
+                  </div>
+                  <div class="field">
+                    <label for="cacheHitRate">缓存命中率</label>
+                    <input id="cacheHitRate" data-scalar="cacheHitRate" type="number" min="0" max="0.95" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label for="targetNetMargin">目标净利率</label>
+                    <input id="targetNetMargin" data-scalar="targetNetMargin" type="number" min="0" max="0.9" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label for="contribBaseCap">社保公积金基数上限</label>
+                    <input id="contribBaseCap" data-scalar="contribBaseCap" type="number" min="0" step="1" />
+                  </div>
                 </div>
               </article>
 
@@ -668,18 +701,6 @@
                 <div class="table-actions">
                   <button class="button" id="addPerson" type="button">新增人员</button>
                 </div>
-              </article>
-            </div>
-
-            <div class="stack">
-              <article class="panel">
-                <div class="panel-head">
-                  <div>
-                    <h2>经营总览</h2>
-                    <p>实时汇总收入、模型成本、固定成本、净利润和利润率。</p>
-                  </div>
-                </div>
-                <div class="summary-grid" id="summaryCards"></div>
               </article>
 
               <article class="panel">
@@ -735,40 +756,90 @@
                   </table>
                 </div>
               </article>
+            </div>
+          </section>
 
+          <section class="section-block" aria-labelledby="forecastTitle">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Step 3</p>
+                <h2 id="forecastTitle">收入预测</h2>
+              </div>
+              <p>最后看月收入、成本、净利润、保本客户数和达到目标利润率需要的收入。</p>
+            </div>
+            <div class="forecast-strip">
+              <div class="hero-board">
+                <div class="metric-panel">
+                  <span class="label">月度净利润</span>
+                  <strong id="heroProfit">¥0</strong>
+                </div>
+                <div class="mini-grid">
+                  <div class="mini-stat">
+                    <span>月收入</span>
+                    <b id="miniRevenue">¥0</b>
+                  </div>
+                  <div class="mini-stat">
+                    <span>毛利率</span>
+                    <b id="miniGrossMargin">0%</b>
+                  </div>
+                  <div class="mini-stat">
+                    <span>保本企业数</span>
+                    <b id="miniBreakeven">0</b>
+                  </div>
+                </div>
+              </div>
               <article class="panel">
                 <div class="panel-head">
                   <div>
-                    <h2>保本反推</h2>
-                    <p>把当前成本结构反推成企业客户数、Token 毛利和收入目标。</p>
+                    <h2>经营总览</h2>
+                    <p>实时汇总收入、模型成本、固定成本、净利润和利润率。</p>
                   </div>
                 </div>
-                <div class="formula-list" id="breakevenList"></div>
-              </article>
-
-              <article class="panel">
-                <div class="panel-head">
-                  <div>
-                    <h2>计算口径</h2>
-                    <p>适合和团队快速讨论商业模型，后续可再扩展权责发生制、合同负债和渠道分佣。</p>
-                  </div>
-                </div>
-                <div class="formula-list">
-                  <div class="formula-card">
-                    <span>企业月收入</span>
-                    <code>企业数 × (平台费 + 承诺用量 + 超额消费) + 模型按量收入</code>
-                  </div>
-                  <div class="formula-card">
-                    <span>模型成本</span>
-                    <code>月用量 × 供应商单价 × (1 - 缓存命中率 × 缓存可省比例)</code>
-                  </div>
-                  <div class="formula-card">
-                    <span>净利润</span>
-                    <code>月总收入 - 模型成本 - 支付/税费 - 团队成本 - 其他成本</code>
-                  </div>
-                </div>
+                <div class="summary-grid" id="summaryCards"></div>
               </article>
             </div>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>保本反推</h2>
+                  <p>把当前成本结构反推成企业客户数、Token 毛利和收入目标。</p>
+                </div>
+              </div>
+              <div class="formula-list" id="breakevenList"></div>
+            </article>
+          </section>
+
+          <section class="section-block" aria-labelledby="notesTitle">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Step 4</p>
+                <h2 id="notesTitle">说明</h2>
+              </div>
+              <p>这里保留计算口径，方便和团队或客户讨论时统一理解。</p>
+            </div>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>计算口径</h2>
+                  <p>适合和团队快速讨论商业模型，后续可再扩展权责发生制、合同负债和渠道分佣。</p>
+                </div>
+              </div>
+              <div class="formula-list">
+                <div class="formula-card">
+                  <span>企业月收入</span>
+                  <code>企业数 × (平台费 + 承诺用量 + 超额消费) + 模型按量收入</code>
+                </div>
+                <div class="formula-card">
+                  <span>模型成本</span>
+                  <code>月用量 × 供应商单价 × (1 - 缓存命中率 × 缓存可省比例)</code>
+                </div>
+                <div class="formula-card">
+                  <span>净利润</span>
+                  <code>月总收入 - 模型成本 - 支付/税费 - 团队成本 - 其他成本</code>
+                </div>
+              </div>
+            </article>
           </section>
         </div>
       </main>
