@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnyTokn 企业 AI 网关经营计算器</title>
+    <style>
+      :root {
+        --bg: #f7f8f8;
+        --panel: #ffffff;
+        --panel-soft: #f3f6f5;
+        --ink: #151819;
+        --muted: #6f7679;
+        --line: #e1e6e4;
+        --line-strong: #c8d2ce;
+        --green: #00c889;
+        --green-dark: #008a64;
+        --blue: #3973ff;
+        --amber: #d79615;
+        --red: #cc4747;
+        --shadow: 0 20px 48px rgba(18, 24, 24, 0.08);
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --container: 1440px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, #fbfcfc 0%, var(--bg) 100%);
+      }
+
+      input,
+      button,
+      select {
+        font: inherit;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 26px 22px;
+        border-right: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 34px;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        color: #fff;
+        background: #050707;
+        font-weight: 900;
+        font-size: 1.35rem;
+        box-shadow: inset -7px 0 0 rgba(0, 200, 137, 0.92);
+      }
+
+      .brand span {
+        font-size: 1.55rem;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+
+      .nav-section {
+        margin-top: 26px;
+      }
+
+      .nav-title {
+        margin: 0 0 10px;
+        color: #a0a6a8;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 10px;
+        color: #4d5356;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .nav-item.active {
+        color: var(--ink);
+        background: #f0f2f2;
+        font-weight: 800;
+      }
+
+      .main {
+        min-width: 0;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        padding: 0 32px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(16px);
+      }
+
+      .topbar-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .icon-button {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: #3f4446;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .content {
+        width: min(calc(100% - 48px), var(--container));
+        margin: 0 auto;
+        padding: 30px 0 72px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 18px;
+        align-items: stretch;
+        margin-bottom: 18px;
+      }
+
+      .hero-copy {
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        color: var(--green-dark);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        max-width: 14ch;
+        margin-top: 12px;
+        font-size: clamp(2.25rem, 4vw, 4.2rem);
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .hero-copy p {
+        max-width: 68ch;
+        margin-top: 16px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--ink);
+        background: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button.primary {
+        border-color: #050707;
+        color: #fff;
+        background: #050707;
+      }
+
+      .button.green {
+        border-color: var(--green);
+        color: #06251c;
+        background: var(--green);
+      }
+
+      .hero-board {
+        display: grid;
+        gap: 12px;
+      }
+
+      .metric-panel {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .metric-panel .label {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .metric-panel strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 2.15rem;
+        letter-spacing: 0;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mini-stat {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--panel-soft);
+      }
+
+      .mini-stat span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .mini-stat b {
+        display: block;
+        margin-top: 8px;
+        font-size: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(390px, 0.92fr);
+        gap: 18px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 18px;
+        align-content: start;
+      }
+
+      .panel {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--panel);
+        box-shadow: 0 12px 30px rgba(18, 24, 24, 0.05);
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .panel h2 {
+        font-size: 1.18rem;
+      }
+
+      .panel-head p,
+      .note {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.6;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #4d5356;
+        background: #fff;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--ink);
+        background: #fff;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(0, 200, 137, 0.12);
+      }
+
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      table {
+        width: 100%;
+        min-width: 820px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 11px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      th {
+        color: #60676a;
+        background: #f4f6f5;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .table-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .mini-button {
+        min-height: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .mini-button.danger {
+        color: var(--red);
+        border-color: rgba(204, 71, 71, 0.24);
+        background: rgba(204, 71, 71, 0.06);
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .summary-card,
+      .formula-card {
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: #fbfcfc;
+      }
+
+      .summary-card span,
+      .formula-card span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .summary-card strong {
+        display: block;
+        margin-top: 9px;
+        font-size: 1.35rem;
+      }
+
+      .summary-card.good {
+        border-color: rgba(0, 200, 137, 0.28);
+        background: linear-gradient(180deg, rgba(0, 200, 137, 0.08), #fff);
+      }
+
+      .summary-card.warn {
+        border-color: rgba(215, 150, 21, 0.28);
+        background: linear-gradient(180deg, rgba(215, 150, 21, 0.08), #fff);
+      }
+
+      .summary-card.bad {
+        border-color: rgba(204, 71, 71, 0.26);
+        background: linear-gradient(180deg, rgba(204, 71, 71, 0.08), #fff);
+      }
+
+      .formula-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .formula-card code {
+        display: block;
+        margin-top: 8px;
+        color: var(--green-dark);
+        white-space: pre-wrap;
+      }
+
+      .allocation-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-width: 260px;
+      }
+
+      .allocation-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: #4d5356;
+        font-size: 0.76rem;
+        white-space: nowrap;
+      }
+
+      .allocation-chip input,
+      td > input[type="checkbox"] {
+        width: auto;
+      }
+
+      @media (max-width: 1160px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: static;
+          height: auto;
+          padding: 18px 22px;
+        }
+
+        .nav-section {
+          display: none;
+        }
+
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .topbar {
+          padding: 0 16px;
+        }
+
+        .content {
+          width: min(calc(100% - 22px), var(--container));
+          padding-top: 18px;
+        }
+
+        .hero-copy,
+        .panel,
+        .metric-panel {
+          padding: 16px;
+        }
+
+        .fields,
+        .summary-grid,
+        .mini-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">7</div>
+          <span>AnyTokn</span>
+        </div>
+        <div class="nav-section">
+          <p class="nav-title">概览</p>
+          <button class="nav-item active" type="button">经营计算器</button>
+        </div>
+        <div class="nav-section">
+          <p class="nav-title">API 管理</p>
+          <button class="nav-item" type="button">API Keys</button>
+          <button class="nav-item" type="button">大模型库</button>
+          <button class="nav-item" type="button">充值管理</button>
+        </div>
+        <div class="nav-section">
+          <p class="nav-title">数据分析</p>
+          <button class="nav-item" type="button">使用统计</button>
+          <button class="nav-item" type="button">分析报告</button>
+        </div>
+        <div class="nav-section">
+          <p class="nav-title">成本中心</p>
+          <button class="nav-item" type="button">模型成本</button>
+          <button class="nav-item" type="button">企业合同</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">企业 AI 成本概览 / OpenRouter 型业务模型</div>
+          <div class="topbar-actions">
+            <button class="icon-button" title="语言" type="button">EN</button>
+            <button class="icon-button" title="通知" type="button">!</button>
+            <button class="icon-button" title="用户" type="button">U</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">AnyTokn Operating Calculator</p>
+              <h1>企业 AI 网关经营计算器</h1>
+              <p>
+                面向企业端 OpenRouter 类型产品：把 API 调用收入、模型供应商成本、缓存节省、企业平台费、私有化交付和团队固定成本放在同一个经营口径里，快速判断毛利、保本客户数和现金消耗。
+              </p>
+              <div class="button-row">
+                <button class="button green" id="resetDefaults" type="button">恢复默认参数</button>
+                <button class="button" id="downloadJson" type="button">导出配置</button>
+                <button class="button" id="importJson" type="button">导入配置</button>
+              </div>
+            </div>
+
+            <div class="hero-board">
+              <div class="metric-panel">
+                <span class="label">月度净利润</span>
+                <strong id="heroProfit">¥0</strong>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-stat">
+                  <span>月收入</span>
+                  <b id="miniRevenue">¥0</b>
+                </div>
+                <div class="mini-stat">
+                  <span>毛利率</span>
+                  <b id="miniGrossMargin">0%</b>
+                </div>
+                <div class="mini-stat">
+                  <span>保本企业数</span>
+                  <b id="miniBreakeven">0</b>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid">
+            <div class="stack">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>基础参数</h2>
+                    <p>用于统一人民币经营口径、税费、缓存命中和目标利润率。</p>
+                  </div>
+                  <span class="chip">月度视角</span>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label for="usdCny">美元兑人民币</label>
+                    <input id="usdCny" data-scalar="usdCny" type="number" min="0" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label for="taxRate">支付/税费率</label>
+                    <input id="taxRate" data-scalar="taxRate" type="number" min="0" step="0.001" />
+                  </div>
+                  <div class="field">
+                    <label for="cacheHitRate">缓存命中率</label>
+                    <input id="cacheHitRate" data-scalar="cacheHitRate" type="number" min="0" max="0.95" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label for="targetNetMargin">目标净利率</label>
+                    <input id="targetNetMargin" data-scalar="targetNetMargin" type="number" min="0" max="0.9" step="0.01" />
+                  </div>
+                  <div class="field">
+                    <label for="contribBaseCap">社保公积金基数上限</label>
+                    <input id="contribBaseCap" data-scalar="contribBaseCap" type="number" min="0" step="1" />
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>企业收入模型</h2>
+                    <p>平台费适合企业账号/API 管理/审计看板；承诺用量代表企业预付或月度最低消费。</p>
+                  </div>
+                  <span class="chip">Enterprise ARR</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="plansTable">
+                    <thead>
+                      <tr>
+                        <th>套餐</th>
+                        <th>企业数</th>
+                        <th>平台费/月</th>
+                        <th>承诺用量/月</th>
+                        <th>超额消费/月</th>
+                        <th>月收入</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-actions">
+                  <button class="button" id="addPlan" type="button">新增收入项</button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>模型路由与成本</h2>
+                    <p>按每 1M tokens 计价。收入单价是卖给企业的结算价，供应商单价是底层模型采购成本。</p>
+                  </div>
+                  <span class="chip">Token GMV</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="modelsTable">
+                    <thead>
+                      <tr>
+                        <th>模型/路由</th>
+                        <th>月用量</th>
+                        <th>收入单价</th>
+                        <th>供应商单价</th>
+                        <th>缓存可省比例</th>
+                        <th>收入</th>
+                        <th>成本</th>
+                        <th>毛利</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-actions">
+                  <button class="button" id="addModel" type="button">新增模型</button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>团队成本</h2>
+                    <p>按逐人明细计算，单位承担五险一金 = min(月薪, 缴费基数上限) × 单位费率。</p>
+                  </div>
+                  <span class="chip">Fully loaded</span>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label for="employerRate">雇主附加率</label>
+                    <input id="employerRate" data-scalar="employerRate" type="number" min="0" step="0.001" />
+                  </div>
+                  <div class="field">
+                    <label for="workDays">每月工作日</label>
+                    <input id="workDays" data-scalar="workDays" type="number" min="1" step="0.25" />
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table id="teamTable">
+                    <thead>
+                      <tr>
+                        <th>姓名</th>
+                        <th>岗位</th>
+                        <th>税前月薪</th>
+                        <th>五险一金/月</th>
+                        <th>直接月成本</th>
+                        <th>可计费人天</th>
+                        <th>备注</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-actions">
+                  <button class="button" id="addPerson" type="button">新增人员</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="stack">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>经营总览</h2>
+                    <p>实时汇总收入、模型成本、固定成本、净利润和利润率。</p>
+                  </div>
+                </div>
+                <div class="summary-grid" id="summaryCards"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>其他成本</h2>
+                    <p>网关产品常见的云资源、日志、私有化支持、销售和合规成本。</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table id="costsTable">
+                    <thead>
+                      <tr>
+                        <th>成本项</th>
+                        <th>类型</th>
+                        <th>月金额</th>
+                        <th>计入总成本</th>
+                        <th>参与分摊</th>
+                        <th>定义</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-actions">
+                  <button class="button" id="addCost" type="button">新增成本项</button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>成本分摊与实际人天单价</h2>
+                    <p>每个成本项可分摊给不同人员，由勾选该项的人平均分摊，再除以个人可计费人天。</p>
+                  </div>
+                  <span class="chip">报价口径</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="allocationTable">
+                    <thead>
+                      <tr>
+                        <th>人员</th>
+                        <th>岗位</th>
+                        <th>直接月成本</th>
+                        <th>分摊成本项</th>
+                        <th>月分摊额</th>
+                        <th>可计费人天</th>
+                        <th>实际人天单价</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>保本反推</h2>
+                    <p>把当前成本结构反推成企业客户数、Token 毛利和收入目标。</p>
+                  </div>
+                </div>
+                <div class="formula-list" id="breakevenList"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>计算口径</h2>
+                    <p>适合和团队快速讨论商业模型，后续可再扩展权责发生制、合同负债和渠道分佣。</p>
+                  </div>
+                </div>
+                <div class="formula-list">
+                  <div class="formula-card">
+                    <span>企业月收入</span>
+                    <code>企业数 × (平台费 + 承诺用量 + 超额消费) + 模型按量收入</code>
+                  </div>
+                  <div class="formula-card">
+                    <span>模型成本</span>
+                    <code>月用量 × 供应商单价 × (1 - 缓存命中率 × 缓存可省比例)</code>
+                  </div>
+                  <div class="formula-card">
+                    <span>净利润</span>
+                    <code>月总收入 - 模型成本 - 支付/税费 - 团队成本 - 其他成本</code>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "anytokn-enterprise-router-calculator-v1";
+
+      const defaults = {
+        usdCny: 7.2,
+        taxRate: 0.06,
+        cacheHitRate: 0.18,
+        targetNetMargin: 0.25,
+        contribBaseCap: 35811,
+        employerRate: 0.3,
+        workDays: 21.75,
+        plans: [
+          { name: "Team API", customers: 8, platformFee: 3000, committedSpend: 12000, overageSpend: 4000 },
+          { name: "Business", customers: 5, platformFee: 12000, committedSpend: 45000, overageSpend: 15000 },
+          { name: "Enterprise", customers: 2, platformFee: 50000, committedSpend: 180000, overageSpend: 60000 }
+        ],
+        models: [
+          { name: "Fast routing / Small", usageM: 1200, revenuePerM: 7.2, supplierPerMUsd: 0.55, cacheSavings: 0.35 },
+          { name: "Reasoning / Premium", usageM: 260, revenuePerM: 72, supplierPerMUsd: 5.2, cacheSavings: 0.18 },
+          { name: "Embedding / RAG", usageM: 900, revenuePerM: 2.8, supplierPerMUsd: 0.12, cacheSavings: 0.55 }
+        ],
+        people: [
+          { id: "person-a", name: "A", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-b", name: "B", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-c", name: "C", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-d", name: "D", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-e", name: "E", role: "解决方案/交付", salary: 32000, billableDays: 16, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "legal", "saas"] },
+          { id: "person-f", name: "F", role: "解决方案/交付", salary: 32000, billableDays: 16, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "legal", "saas"] },
+          { id: "person-g", name: "G", role: "产品", salary: 35000, billableDays: 14, note: "", selectedCostIds: ["logs", "legal", "saas"] },
+          { id: "person-h", name: "H", role: "销售/客户成功", salary: 30000, billableDays: 15, note: "", selectedCostIds: ["marketing", "legal", "saas"] },
+          { id: "person-i", name: "I", role: "销售/客户成功", salary: 30000, billableDays: 15, note: "", selectedCostIds: ["marketing", "legal", "saas"] },
+          { id: "person-j", name: "J", role: "运营/财务", salary: 22000, billableDays: 12, note: "", selectedCostIds: ["legal", "saas"] }
+        ],
+        costs: [
+          { id: "cloud", name: "云资源与网关基础设施", type: "variable", amount: 48000, include: true, allocate: true, definition: "API 网关、队列、数据库、缓存、带宽、存储和高可用基础设施。" },
+          { id: "logs", name: "日志、监控、审计留存", type: "fixed", amount: 18000, include: true, allocate: true, definition: "企业侧调用日志、审计记录、告警、可观测性和数据留存。" },
+          { id: "supplier-prepay", name: "模型供应商保证金/预付摊销", type: "variable", amount: 30000, include: true, allocate: true, definition: "上游模型平台的预充值、最低消费、专属额度或保证金摊销。" },
+          { id: "marketing", name: "销售获客与渠道费用", type: "variable", amount: 60000, include: true, allocate: true, definition: "企业销售线索、渠道合作、内容获客、活动和商务拓展。" },
+          { id: "legal", name: "法务、合规、安全认证", type: "fixed", amount: 22000, include: true, allocate: true, definition: "合同、DPA、等保/安全评估、供应商审查和合规材料。" },
+          { id: "saas", name: "办公室与 SaaS 工具", type: "fixed", amount: 35000, include: true, allocate: true, definition: "办公室、协作软件、CRM、知识库、开发与设计工具。" }
+        ]
+      };
+
+      let state = clone(defaults);
+
+      const money = (value, currency = "CNY") =>
+        new Intl.NumberFormat(currency === "CNY" ? "zh-CN" : "en-US", {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0
+        }).format(Number(value) || 0);
+
+      const pct = (value) =>
+        new Intl.NumberFormat("zh-CN", {
+          style: "percent",
+          maximumFractionDigits: 1
+        }).format(Number.isFinite(value) ? value : 0);
+
+      const num = (value, digits = 0) =>
+        new Intl.NumberFormat("zh-CN", {
+          maximumFractionDigits: digits
+        }).format(Number(value) || 0);
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function toNumber(value, fallback = 0) {
+        const n = Number(value);
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          state = normalizeState({ ...clone(defaults), ...JSON.parse(raw) });
+        } catch (error) {
+          console.warn("load failed", error);
+        }
+      }
+
+      function makeId(prefix) {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function normalizeState(input) {
+        const next = { ...clone(defaults), ...input };
+        next.costs = (next.costs || []).map((cost, index) => ({
+          id: cost.id || makeId("cost"),
+          name: cost.name || `成本项 ${index + 1}`,
+          type: cost.type === "variable" ? "variable" : "fixed",
+          amount: Math.max(0, toNumber(cost.amount)),
+          include: cost.include !== false,
+          allocate: cost.allocate !== false,
+          definition: cost.definition || ""
+        }));
+
+        if (!Array.isArray(next.people) && Array.isArray(next.team)) {
+          const people = [];
+          next.team.forEach((row) => {
+            const headcount = Math.max(0, Math.floor(toNumber(row.headcount)));
+            for (let i = 0; i < headcount; i += 1) {
+              people.push({
+                id: makeId("person"),
+                name: String.fromCharCode(65 + (people.length % 26)),
+                role: row.role || "岗位",
+                salary: toNumber(row.salary),
+                billableDays: next.workDays,
+                note: "",
+                selectedCostIds: next.costs.filter((cost) => cost.allocate).map((cost) => cost.id)
+              });
+            }
+          });
+          next.people = people.length ? people : clone(defaults.people);
+        }
+
+        const costIds = new Set(next.costs.map((cost) => cost.id));
+        next.people = (next.people || []).map((person, index) => ({
+          id: person.id || makeId("person"),
+          name: person.name || String.fromCharCode(65 + (index % 26)),
+          role: person.role || "岗位",
+          salary: Math.max(0, toNumber(person.salary)),
+          billableDays: Math.max(0.01, toNumber(person.billableDays, next.workDays)),
+          note: person.note || "",
+          selectedCostIds: Array.isArray(person.selectedCostIds)
+            ? person.selectedCostIds.filter((id) => costIds.has(id))
+            : next.costs.filter((cost) => cost.allocate).map((cost) => cost.id)
+        }));
+
+        return next;
+      }
+
+      function bindScalarInputs() {
+        document.querySelectorAll("[data-scalar]").forEach((input) => {
+          const key = input.dataset.scalar;
+          input.value = state[key];
+          input.oninput = () => {
+            state[key] = toNumber(input.value);
+            save();
+            render();
+          };
+        });
+      }
+
+      function tableInput(type, index, field, value, inputType = "number", step = "1") {
+        return `<input data-type="${type}" data-index="${index}" data-field="${field}" type="${inputType}" step="${step}" value="${escapeHtml(value)}" />`;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char]));
+      }
+
+      function planRevenue(row) {
+        return row.customers * (row.platformFee + row.committedSpend + row.overageSpend);
+      }
+
+      function modelRevenue(row) {
+        return row.usageM * row.revenuePerM;
+      }
+
+      function modelCost(row) {
+        const cacheMultiplier = 1 - state.cacheHitRate * row.cacheSavings;
+        return row.usageM * row.supplierPerMUsd * state.usdCny * Math.max(0, cacheMultiplier);
+      }
+
+      function employerContribution(person) {
+        return Math.min(toNumber(person.salary), toNumber(state.contribBaseCap)) * toNumber(state.employerRate);
+      }
+
+      function personDirectCost(person) {
+        return toNumber(person.salary) + employerContribution(person);
+      }
+
+      function costShareCounts() {
+        const counts = new Map(state.costs.map((cost) => [cost.id, 0]));
+        state.people.forEach((person) => {
+          (person.selectedCostIds || []).forEach((costId) => {
+            if (counts.has(costId)) counts.set(costId, counts.get(costId) + 1);
+          });
+        });
+        return counts;
+      }
+
+      function allocatedCost(person, counts = costShareCounts()) {
+        return state.costs.reduce((sum, cost) => {
+          if (!cost.allocate || !person.selectedCostIds?.includes(cost.id)) return sum;
+          const shareCount = counts.get(cost.id) || 0;
+          return shareCount > 0 ? sum + toNumber(cost.amount) / shareCount : sum;
+        }, 0);
+      }
+
+      function personDayRate(person, counts) {
+        return (personDirectCost(person) + allocatedCost(person, counts)) / Math.max(0.01, toNumber(person.billableDays, state.workDays));
+      }
+
+      function compute() {
+        const planRevenueTotal = state.plans.reduce((sum, row) => sum + planRevenue(row), 0);
+        const usageRevenue = state.models.reduce((sum, row) => sum + modelRevenue(row), 0);
+        const revenue = planRevenueTotal + usageRevenue;
+        const modelCostTotal = state.models.reduce((sum, row) => sum + modelCost(row), 0);
+        const taxCost = revenue * state.taxRate;
+        const teamCostTotal = state.people.reduce((sum, row) => sum + personDirectCost(row), 0);
+        const otherCost = state.costs.reduce((sum, row) => (row.include ? sum + row.amount : sum), 0);
+        const fixedCost = state.costs.reduce((sum, row) => (row.include && row.type === "fixed" ? sum + row.amount : sum), 0);
+        const variableCost = state.costs.reduce((sum, row) => (row.include && row.type === "variable" ? sum + row.amount : sum), 0);
+        const totalCost = modelCostTotal + taxCost + teamCostTotal + otherCost;
+        const grossProfit = revenue - modelCostTotal - taxCost;
+        const netProfit = revenue - totalCost;
+        const grossMargin = revenue ? grossProfit / revenue : 0;
+        const netMargin = revenue ? netProfit / revenue : 0;
+        const avgEnterpriseRevenue = state.plans.reduce((sum, row) => sum + row.customers, 0)
+          ? planRevenueTotal / state.plans.reduce((sum, row) => sum + row.customers, 0)
+          : 0;
+        const fixedBurn = teamCostTotal + otherCost;
+        const breakevenCustomers = avgEnterpriseRevenue ? Math.ceil(fixedBurn / avgEnterpriseRevenue) : 0;
+        const targetRevenue = state.targetNetMargin < 1 ? totalCost / (1 - state.targetNetMargin) : totalCost;
+
+        return {
+          planRevenueTotal,
+          usageRevenue,
+          revenue,
+          modelCostTotal,
+          taxCost,
+          teamCostTotal,
+          otherCost,
+          fixedCost,
+          variableCost,
+          totalCost,
+          grossProfit,
+          netProfit,
+          grossMargin,
+          netMargin,
+          avgEnterpriseRevenue,
+          fixedBurn,
+          breakevenCustomers,
+          targetRevenue
+        };
+      }
+
+      function renderPlans() {
+        const tbody = document.querySelector("#plansTable tbody");
+        tbody.innerHTML = state.plans.map((row, index) => `
+          <tr>
+            <td>${tableInput("plan", index, "name", row.name, "text")}</td>
+            <td>${tableInput("plan", index, "customers", row.customers)}</td>
+            <td>${tableInput("plan", index, "platformFee", row.platformFee)}</td>
+            <td>${tableInput("plan", index, "committedSpend", row.committedSpend)}</td>
+            <td>${tableInput("plan", index, "overageSpend", row.overageSpend)}</td>
+            <td>${money(planRevenue(row))}</td>
+            <td><button class="mini-button danger" data-action="delete-plan" data-index="${index}" type="button">删除</button></td>
+          </tr>
+        `).join("");
+      }
+
+      function renderModels() {
+        const tbody = document.querySelector("#modelsTable tbody");
+        tbody.innerHTML = state.models.map((row, index) => {
+          const revenue = modelRevenue(row);
+          const cost = modelCost(row);
+          return `
+            <tr>
+              <td>${tableInput("model", index, "name", row.name, "text")}</td>
+              <td>${tableInput("model", index, "usageM", row.usageM, "number", "10")}</td>
+              <td>${tableInput("model", index, "revenuePerM", row.revenuePerM, "number", "0.1")}</td>
+              <td>${tableInput("model", index, "supplierPerMUsd", row.supplierPerMUsd, "number", "0.01")}</td>
+              <td>${tableInput("model", index, "cacheSavings", row.cacheSavings, "number", "0.01")}</td>
+              <td>${money(revenue)}</td>
+              <td>${money(cost)}</td>
+              <td>${money(revenue - cost)}</td>
+              <td><button class="mini-button danger" data-action="delete-model" data-index="${index}" type="button">删除</button></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderTeam() {
+        const tbody = document.querySelector("#teamTable tbody");
+        tbody.innerHTML = state.people.map((person, index) => `
+          <tr>
+            <td>${tableInput("person", index, "name", person.name, "text")}</td>
+            <td>${tableInput("person", index, "role", person.role, "text")}</td>
+            <td>${tableInput("person", index, "salary", person.salary)}</td>
+            <td>${money(employerContribution(person))}</td>
+            <td>${money(personDirectCost(person))}</td>
+            <td>${tableInput("person", index, "billableDays", person.billableDays, "number", "0.25")}</td>
+            <td>${tableInput("person", index, "note", person.note, "text")}</td>
+            <td><button class="mini-button danger" data-action="delete-person" data-index="${index}" type="button">删除</button></td>
+          </tr>
+        `).join("");
+      }
+
+      function renderCosts() {
+        const tbody = document.querySelector("#costsTable tbody");
+        tbody.innerHTML = state.costs.map((row, index) => `
+          <tr>
+            <td>${tableInput("cost", index, "name", row.name, "text")}</td>
+            <td>
+              <select data-type="cost-type" data-index="${index}">
+                <option value="fixed" ${row.type === "fixed" ? "selected" : ""}>固定</option>
+                <option value="variable" ${row.type === "variable" ? "selected" : ""}>可变</option>
+              </select>
+            </td>
+            <td>${tableInput("cost", index, "amount", row.amount)}</td>
+            <td><input data-type="cost-include" data-index="${index}" type="checkbox" ${row.include ? "checked" : ""} /></td>
+            <td><input data-type="cost-allocate" data-index="${index}" type="checkbox" ${row.allocate ? "checked" : ""} /></td>
+            <td>${tableInput("cost", index, "definition", row.definition, "text")}</td>
+            <td><button class="mini-button danger" data-action="delete-cost" data-index="${index}" type="button">删除</button></td>
+          </tr>
+        `).join("");
+      }
+
+      function renderAllocation() {
+        const tbody = document.querySelector("#allocationTable tbody");
+        const counts = costShareCounts();
+        tbody.innerHTML = state.people.map((person) => {
+          const chips = state.costs.filter((cost) => cost.allocate).map((cost) => `
+            <label class="allocation-chip">
+              <input data-type="person-cost-toggle" data-person-id="${person.id}" data-cost-id="${cost.id}" type="checkbox" ${person.selectedCostIds?.includes(cost.id) ? "checked" : ""} />
+              ${escapeHtml(cost.name)}
+            </label>
+          `).join("");
+          const allocated = allocatedCost(person, counts);
+          return `
+            <tr>
+              <td>${escapeHtml(person.name)}</td>
+              <td>${escapeHtml(person.role)}</td>
+              <td>${money(personDirectCost(person))}</td>
+              <td><div class="allocation-list">${chips || "暂无参与分摊的成本项"}</div></td>
+              <td>${money(allocated)}</td>
+              <td>${num(person.billableDays, 2)}</td>
+              <td>${money(personDayRate(person, counts))}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderSummary(metrics) {
+        document.getElementById("heroProfit").textContent = money(metrics.netProfit);
+        document.getElementById("miniRevenue").textContent = money(metrics.revenue);
+        document.getElementById("miniGrossMargin").textContent = pct(metrics.grossMargin);
+        document.getElementById("miniBreakeven").textContent = `${metrics.breakevenCustomers} 家`;
+
+        const cards = [
+          ["月总收入", money(metrics.revenue), "good"],
+          ["企业套餐收入", money(metrics.planRevenueTotal), "good"],
+          ["按量调用收入", money(metrics.usageRevenue), "good"],
+          ["模型供应商成本", money(metrics.modelCostTotal), "warn"],
+          ["团队月成本", money(metrics.teamCostTotal), "warn"],
+          ["其他月成本", money(metrics.otherCost), "warn"],
+          ["固定成本总额", money(metrics.fixedCost), "warn"],
+          ["可变成本总额", money(metrics.variableCost + metrics.modelCostTotal), "warn"],
+          ["毛利率", pct(metrics.grossMargin), metrics.grossMargin >= 0.45 ? "good" : "warn"],
+          ["净利率", pct(metrics.netMargin), metrics.netProfit >= 0 ? "good" : "bad"],
+          ["月度净利润", money(metrics.netProfit), metrics.netProfit >= 0 ? "good" : "bad"],
+          ["目标月收入", money(metrics.targetRevenue), "warn"]
+        ];
+
+        document.getElementById("summaryCards").innerHTML = cards.map(([label, value, kind]) => `
+          <div class="summary-card ${kind}">
+            <span>${label}</span>
+            <strong>${value}</strong>
+          </div>
+        `).join("");
+      }
+
+      function renderBreakeven(metrics) {
+        const premiumModel = state.models.find((row) => row.name.includes("Premium")) || state.models[0];
+        const premiumSpread = premiumModel ? premiumModel.revenuePerM - modelCost(premiumModel) / Math.max(1, premiumModel.usageM) : 0;
+        const tokenVolumeNeeded = premiumSpread > 0 ? Math.ceil(metrics.fixedBurn / premiumSpread) : 0;
+        document.getElementById("breakevenList").innerHTML = `
+          <div class="formula-card">
+            <span>按当前平均企业收入保本</span>
+            <code>${metrics.breakevenCustomers} 家企业客户</code>
+          </div>
+          <div class="formula-card">
+            <span>固定成本消耗</span>
+            <code>${money(metrics.fixedBurn)} / 月，需要先由平台费、承诺用量或 Token 毛利覆盖</code>
+          </div>
+          <div class="formula-card">
+            <span>只靠高价模型 Token 毛利保本</span>
+            <code>${num(tokenVolumeNeeded)} M tokens / 月</code>
+          </div>
+          <div class="formula-card">
+            <span>达到目标净利率所需收入</span>
+            <code>${money(metrics.targetRevenue)} / 月，当前差距 ${money(Math.max(0, metrics.targetRevenue - metrics.revenue))}</code>
+          </div>
+        `;
+      }
+
+      function bindDynamicInputs() {
+        document.querySelectorAll("[data-type]").forEach((element) => {
+          const eventName = element.type === "checkbox" || element.tagName === "SELECT" ? "change" : "input";
+          element.addEventListener(eventName, () => {
+            const index = Number(element.dataset.index);
+            const field = element.dataset.field;
+            const type = element.dataset.type;
+            const value = element.type === "text" ? element.value : toNumber(element.value);
+
+            if (type === "plan") state.plans[index][field] = value;
+            if (type === "model") state.models[index][field] = value;
+            if (type === "person") state.people[index][field] = value;
+            if (type === "cost") state.costs[index][field] = value;
+            if (type === "cost-type") state.costs[index].type = element.value;
+            if (type === "cost-include") state.costs[index].include = element.checked;
+            if (type === "cost-allocate") state.costs[index].allocate = element.checked;
+            if (type === "person-cost-toggle") {
+              const person = state.people.find((item) => item.id === element.dataset.personId);
+              if (person) {
+                const selected = new Set(person.selectedCostIds || []);
+                if (element.checked) selected.add(element.dataset.costId);
+                else selected.delete(element.dataset.costId);
+                person.selectedCostIds = [...selected];
+              }
+            }
+
+            save();
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-action]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const index = Number(button.dataset.index);
+            if (button.dataset.action === "delete-plan") state.plans.splice(index, 1);
+            if (button.dataset.action === "delete-model") state.models.splice(index, 1);
+            if (button.dataset.action === "delete-person") state.people.splice(index, 1);
+            if (button.dataset.action === "delete-cost") state.costs.splice(index, 1);
+            save();
+            render();
+          });
+        });
+      }
+
+      function addModel() {
+        state.models.push({ name: "New model route", usageM: 0, revenuePerM: 0, supplierPerMUsd: 0, cacheSavings: 0 });
+        save();
+        render();
+      }
+
+      function addPlan() {
+        state.plans.push({ name: "新收入项", customers: 0, platformFee: 0, committedSpend: 0, overageSpend: 0 });
+        save();
+        render();
+      }
+
+      function nextPersonName() {
+        const used = new Set(state.people.map((person) => String(person.name).trim().toUpperCase()));
+        let index = 0;
+        while (used.has(String.fromCharCode(65 + (index % 26)))) index += 1;
+        return String.fromCharCode(65 + (index % 26));
+      }
+
+      function addPerson() {
+        state.people.push({
+          id: makeId("person"),
+          name: nextPersonName(),
+          role: "新岗位",
+          salary: 0,
+          billableDays: state.workDays,
+          note: "",
+          selectedCostIds: state.costs.filter((cost) => cost.allocate).map((cost) => cost.id)
+        });
+        save();
+        render();
+      }
+
+      function addCost() {
+        const cost = { id: makeId("cost"), name: "新成本项", type: "fixed", amount: 0, include: true, allocate: true, definition: "" };
+        state.costs.push(cost);
+        state.people.forEach((person) => {
+          person.selectedCostIds = Array.from(new Set([...(person.selectedCostIds || []), cost.id]));
+        });
+        save();
+        render();
+      }
+
+      function exportState() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "anytokn-operating-calculator-config.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importState() {
+        const picker = document.createElement("input");
+        picker.type = "file";
+        picker.accept = "application/json";
+        picker.addEventListener("change", async () => {
+          const file = picker.files?.[0];
+          if (!file) return;
+          try {
+            state = normalizeState({ ...clone(defaults), ...JSON.parse(await file.text()) });
+            save();
+            bindScalarInputs();
+            render();
+          } catch (error) {
+            alert("导入失败，请确认 JSON 文件格式正确。");
+          }
+        });
+        picker.click();
+      }
+
+      function restoreDefaults() {
+        state = clone(defaults);
+        save();
+        bindScalarInputs();
+        render();
+      }
+
+      function render() {
+        renderPlans();
+        renderModels();
+        renderTeam();
+        renderCosts();
+        renderAllocation();
+        const metrics = compute();
+        renderSummary(metrics);
+        renderBreakeven(metrics);
+        bindDynamicInputs();
+      }
+
+      load();
+      bindScalarInputs();
+      document.getElementById("downloadJson").addEventListener("click", exportState);
+      document.getElementById("importJson").addEventListener("click", importState);
+      document.getElementById("resetDefaults").addEventListener("click", restoreDefaults);
+      document.getElementById("addPlan").addEventListener("click", addPlan);
+      document.getElementById("addModel").addEventListener("click", addModel);
+      document.getElementById("addPerson").addEventListener("click", addPerson);
+      document.getElementById("addCost").addEventListener("click", addCost);
+      render();
+    </script>
+  </body>
+</html>

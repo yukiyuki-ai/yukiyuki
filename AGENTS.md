@@ -17,6 +17,7 @@
 | `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
 | `vibeknow/calculator.html` | `https://yukiyuki.ai/vibeknow/calculator` | Vibeknow 计算器 |
 | `vibeknow/reddit.html` | `https://yukiyuki.ai/vibeknow/reddit` | Vibeknow Reddit 分析 |
+| `anytoken/calculator.html` | `https://yukiyuki.ai/anytoken/calculator` | Anytoken 计算器 |
 | `anytoken/reddit.html` | `https://yukiyuki.ai/anytoken/reddit` | Anytoken Reddit 分析 |
 
 ### 命名约定
