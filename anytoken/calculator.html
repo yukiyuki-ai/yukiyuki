@@ -36,10 +36,59 @@
         background: linear-gradient(180deg, #fbfcfc 0%, var(--bg) 100%);
       }
 
+      body.is-locked .app {
+        display: none;
+      }
+
       input,
       button,
       select {
         font: inherit;
+      }
+
+      .login-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background: linear-gradient(180deg, #fbfcfc 0%, var(--bg) 100%);
+      }
+
+      body.is-locked .login-gate {
+        display: grid;
+      }
+
+      .login-card {
+        width: min(100%, 420px);
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .login-card h1 {
+        font-size: 1.45rem;
+      }
+
+      .login-card p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .login-form {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .login-error {
+        min-height: 20px;
+        color: var(--red);
+        font-size: 0.88rem;
       }
 
       h1,
@@ -560,7 +609,22 @@
       }
     </style>
   </head>
-  <body>
+  <body class="is-locked">
+    <section class="login-gate" aria-label="访问验证">
+      <form class="login-card" id="loginForm">
+        <h1>AnyTokn 经营计算器</h1>
+        <p>请输入访问密码后继续。</p>
+        <div class="login-form">
+          <div class="field">
+            <label for="accessPassword">访问密码</label>
+            <input id="accessPassword" type="password" autocomplete="current-password" />
+          </div>
+          <button class="button primary" type="submit">进入计算器</button>
+          <div class="login-error" id="loginError" role="alert"></div>
+        </div>
+      </form>
+    </section>
+
     <div class="app">
       <aside class="sidebar">
         <div class="brand">
@@ -876,6 +940,48 @@
 
     <script>
       const STORAGE_KEY = "anytokn-enterprise-router-calculator-v1";
+      const AUTH_STORAGE_KEY = "anytokn-enterprise-router-calculator-auth-v1";
+      const ACCESS_PASSWORD_HASH = "83fc6021979d7";
+
+      function hashAccessCode(value, seed = 0) {
+        let h1 = 0xdeadbeef ^ seed;
+        let h2 = 0x41c6ce57 ^ seed;
+        for (let i = 0, ch; i < value.length; i++) {
+          ch = value.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      }
+
+      function unlockCalculator() {
+        document.body.classList.remove("is-locked");
+      }
+
+      function setupAuth() {
+        if (sessionStorage.getItem(AUTH_STORAGE_KEY) === "1") {
+          unlockCalculator();
+          return;
+        }
+
+        const form = document.getElementById("loginForm");
+        const input = document.getElementById("accessPassword");
+        const error = document.getElementById("loginError");
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (hashAccessCode(input.value.trim()) === ACCESS_PASSWORD_HASH) {
+            sessionStorage.setItem(AUTH_STORAGE_KEY, "1");
+            error.textContent = "";
+            unlockCalculator();
+          } else {
+            error.textContent = "密码不正确，请再试一次。";
+            input.select();
+          }
+        });
+      }
 
       const defaults = {
         usdCny: 7.2,
@@ -1410,6 +1516,7 @@
       }
 
       load();
+      setupAuth();
       bindScalarInputs();
       document.getElementById("downloadJson").addEventListener("click", exportState);
       document.getElementById("importJson").addEventListener("click", importState);
