@@ -99,128 +99,18 @@
       }
 
       .app {
-        display: grid;
-        grid-template-columns: 280px minmax(0, 1fr);
+        display: block;
         min-height: 100vh;
-      }
-
-      .sidebar {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        padding: 26px 22px;
-        border-right: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.86);
-        backdrop-filter: blur(16px);
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 34px;
-      }
-
-      .brand-mark {
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        color: #fff;
-        background: #050707;
-        font-weight: 900;
-        font-size: 1.35rem;
-        box-shadow: inset -7px 0 0 rgba(0, 200, 137, 0.92);
-      }
-
-      .brand span {
-        font-size: 1.55rem;
-        font-weight: 900;
-        letter-spacing: 0;
-      }
-
-      .nav-section {
-        margin-top: 26px;
-      }
-
-      .nav-title {
-        margin: 0 0 10px;
-        color: #a0a6a8;
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-      }
-
-      .nav-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        min-height: 44px;
-        padding: 0 12px;
-        border: 0;
-        border-radius: 10px;
-        color: #4d5356;
-        background: transparent;
-        text-align: left;
-        cursor: pointer;
-      }
-
-      .nav-item.active {
-        color: var(--ink);
-        background: #f0f2f2;
-        font-weight: 800;
       }
 
       .main {
         min-width: 0;
       }
 
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 72px;
-        padding: 0 32px;
-        border-bottom: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(16px);
-      }
-
-      .topbar-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .topbar-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .icon-button {
-        display: grid;
-        place-items: center;
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        color: #3f4446;
-        background: #fff;
-        cursor: pointer;
-      }
-
       .content {
         width: min(calc(100% - 48px), var(--container));
         margin: 0 auto;
-        padding: 30px 0 72px;
+        padding: 32px 0 72px;
       }
 
       .hero {
@@ -565,20 +455,6 @@
       }
 
       @media (max-width: 1160px) {
-        .app {
-          grid-template-columns: 1fr;
-        }
-
-        .sidebar {
-          position: static;
-          height: auto;
-          padding: 18px 22px;
-        }
-
-        .nav-section {
-          display: none;
-        }
-
         .hero,
         .grid {
           grid-template-columns: 1fr;
@@ -586,10 +462,6 @@
       }
 
       @media (max-width: 760px) {
-        .topbar {
-          padding: 0 16px;
-        }
-
         .content {
           width: min(calc(100% - 22px), var(--container));
           padding-top: 18px;
@@ -626,43 +498,7 @@
     </section>
 
     <div class="app">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="brand-mark">7</div>
-          <span>AnyTokn</span>
-        </div>
-        <div class="nav-section">
-          <p class="nav-title">概览</p>
-          <button class="nav-item active" type="button">经营计算器</button>
-        </div>
-        <div class="nav-section">
-          <p class="nav-title">API 管理</p>
-          <button class="nav-item" type="button">API Keys</button>
-          <button class="nav-item" type="button">大模型库</button>
-          <button class="nav-item" type="button">充值管理</button>
-        </div>
-        <div class="nav-section">
-          <p class="nav-title">数据分析</p>
-          <button class="nav-item" type="button">使用统计</button>
-          <button class="nav-item" type="button">分析报告</button>
-        </div>
-        <div class="nav-section">
-          <p class="nav-title">成本中心</p>
-          <button class="nav-item" type="button">模型成本</button>
-          <button class="nav-item" type="button">企业合同</button>
-        </div>
-      </aside>
-
       <main class="main">
-        <header class="topbar">
-          <div class="topbar-title">企业 AI 成本概览 / OpenRouter 型业务模型</div>
-          <div class="topbar-actions">
-            <button class="icon-button" title="语言" type="button">EN</button>
-            <button class="icon-button" title="通知" type="button">!</button>
-            <button class="icon-button" title="用户" type="button">U</button>
-          </div>
-        </header>
-
         <div class="content">
           <section class="hero">
             <div class="hero-copy">
