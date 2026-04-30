@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AnyTokn 企业 AI 网关经营计算器</title>
+    <title>AnyToken 企业 AI 网关经营计算器</title>
     <style>
       :root {
         --bg: #f7f8f8;
@@ -312,6 +312,17 @@
         line-height: 1.6;
       }
 
+      .note-box {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        border: 1px solid rgba(0, 200, 137, 0.22);
+        border-radius: var(--radius-md);
+        color: #205047;
+        background: rgba(0, 200, 137, 0.08);
+        font-size: 0.86rem;
+        line-height: 1.55;
+      }
+
       .chip {
         display: inline-flex;
         align-items: center;
@@ -342,6 +353,13 @@
         font-size: 0.8rem;
       }
 
+      .field-help {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.45;
+      }
+
       input,
       select {
         width: 100%;
@@ -370,6 +388,10 @@
         width: 100%;
         min-width: 820px;
         border-collapse: collapse;
+      }
+
+      #modelsTable {
+        min-width: 1460px;
       }
 
       th,
@@ -459,11 +481,30 @@
         gap: 10px;
       }
 
+      .tier-guide {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 14px;
+      }
+
       .formula-card code {
         display: block;
         margin-top: 8px;
         color: var(--green-dark);
         white-space: pre-wrap;
+      }
+
+      .scenario-controls {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .scenario-controls label {
+        display: grid;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 0.76rem;
       }
 
       .allocation-list {
@@ -522,7 +563,7 @@
   <body class="is-locked">
     <section class="login-gate" aria-label="访问验证">
       <form class="login-card" id="loginForm">
-        <h1>AnyTokn 经营计算器</h1>
+        <h1>AnyToken 经营计算器</h1>
         <p>请输入访问密码后继续。</p>
         <div class="login-form">
           <div class="field">
@@ -539,10 +580,10 @@
       <main class="main">
         <div class="content">
           <header class="hero-copy">
-            <p class="eyebrow">AnyTokn Operating Calculator</p>
+            <p class="eyebrow">AnyToken Operating Calculator</p>
             <h1>企业 AI 网关经营计算器</h1>
             <p>
-              面向企业端 OpenRouter 类型产品：先设定收入模型，再计算成本结构，最后查看经营预测和保本线。
+              面向企业端 OpenRouter 类型产品：先算成本底盘，再设定充值收入情景，最后查看利润、保本线和模型成本余量。
             </p>
             <div class="button-row">
               <button class="button green" id="resetDefaults" type="button">恢复默认参数</button>
@@ -551,91 +592,20 @@
             </div>
           </header>
 
-          <section class="section-block" aria-labelledby="revenueModelTitle">
-            <div class="section-title">
-              <div>
-                <p class="eyebrow">Step 1</p>
-                <h2 id="revenueModelTitle">收入模型预测</h2>
-              </div>
-              <p>先填企业套餐、承诺用量、超额用量和模型调用路由，建立月度收入预测的基础。</p>
-            </div>
-            <div class="section-stack">
-              <article class="panel">
-                <div class="panel-head">
-                  <div>
-                    <h2>企业收入模型</h2>
-                    <p>平台费适合企业账号/API 管理/审计看板；承诺用量代表企业预付或月度最低消费。</p>
-                  </div>
-                  <span class="chip">Enterprise ARR</span>
-                </div>
-                <div class="table-wrap">
-                  <table id="plansTable">
-                    <thead>
-                      <tr>
-                        <th>套餐</th>
-                        <th>企业数</th>
-                        <th>平台费/月</th>
-                        <th>承诺用量/月</th>
-                        <th>超额消费/月</th>
-                        <th>月收入</th>
-                        <th>操作</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-                <div class="table-actions">
-                  <button class="button" id="addPlan" type="button">新增收入项</button>
-                </div>
-              </article>
-
-              <article class="panel">
-                <div class="panel-head">
-                  <div>
-                    <h2>模型路由与收入单价</h2>
-                    <p>按每 1M tokens 计价。收入单价是卖给企业的结算价，供应商单价会在成本部分进入毛利计算。</p>
-                  </div>
-                  <span class="chip">Token GMV</span>
-                </div>
-                <div class="table-wrap">
-                  <table id="modelsTable">
-                    <thead>
-                      <tr>
-                        <th>模型/路由</th>
-                        <th>月用量</th>
-                        <th>收入单价</th>
-                        <th>供应商单价</th>
-                        <th>缓存可省比例</th>
-                        <th>收入</th>
-                        <th>成本</th>
-                        <th>毛利</th>
-                        <th>操作</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-                <div class="table-actions">
-                  <button class="button" id="addModel" type="button">新增模型</button>
-                </div>
-              </article>
-            </div>
-          </section>
-
           <section class="section-block" aria-labelledby="costTitle">
             <div class="section-title">
               <div>
-                <p class="eyebrow">Step 2</p>
-                <h2 id="costTitle">成本计算</h2>
+                <p class="eyebrow">Step 1</p>
+                <h2 id="costTitle">成本底盘</h2>
               </div>
-              <p>再填全局参数、人力、额外成本和分摊规则，把经营成本统一折算到月度口径。</p>
+              <p>先确认汇率、税费、团队、其他成本和分摊规则，把 AnyToken 的月度固定成本算清楚。</p>
             </div>
             <div class="section-stack">
               <article class="panel">
                 <div class="panel-head">
                   <div>
                     <h2>基础参数</h2>
-                    <p>用于统一人民币经营口径、税费、缓存命中、社保公积金和目标利润率。</p>
+                    <p>用于统一国内人民币和海外美元收入口径、税费、缓存命中、社保公积金和目标利润率。</p>
                   </div>
                   <span class="chip">月度视角</span>
                 </div>
@@ -647,10 +617,12 @@
                   <div class="field">
                     <label for="taxRate">支付/税费率</label>
                     <input id="taxRate" data-scalar="taxRate" type="number" min="0" step="0.001" />
+                    <p class="field-help">从企业充值收入中扣除的支付通道费、税点、开票和结算损耗。</p>
                   </div>
                   <div class="field">
                     <label for="cacheHitRate">缓存命中率</label>
                     <input id="cacheHitRate" data-scalar="cacheHitRate" type="number" min="0" max="0.95" step="0.01" />
+                    <p class="field-help">可复用历史结果或中间结果的请求比例，用于估算上游模型成本节省。</p>
                   </div>
                   <div class="field">
                     <label for="targetNetMargin">目标净利率</label>
@@ -661,13 +633,16 @@
                     <input id="contribBaseCap" data-scalar="contribBaseCap" type="number" min="0" step="1" />
                   </div>
                 </div>
+                <div class="note-box">
+                  计价口径：企业充值按所选币种录入，模型价格按美元 / 1M tokens 录入，团队和其他成本按人民币录入；经营总览统一折算成人民币。
+                </div>
               </article>
 
               <article class="panel">
                 <div class="panel-head">
                   <div>
                     <h2>团队成本</h2>
-                    <p>按逐人明细计算，单位承担五险一金 = min(月薪, 缴费基数上限) × 单位费率。</p>
+                    <p>只列 AnyToken 项目团队成员；跨项目成员按工时占比计入。HR、财务等若已在其他成本中摊销，这里不要重复列。</p>
                   </div>
                   <span class="chip">Fully loaded</span>
                 </div>
@@ -689,7 +664,8 @@
                         <th>岗位</th>
                         <th>税前月薪</th>
                         <th>五险一金/月</th>
-                        <th>直接月成本</th>
+                        <th>AnyToken 工时占比</th>
+                        <th>计入月成本</th>
                         <th>可计费人天</th>
                         <th>备注</th>
                         <th>操作</th>
@@ -735,7 +711,7 @@
                 <div class="panel-head">
                   <div>
                     <h2>成本分摊与实际人天单价</h2>
-                    <p>每个成本项可分摊给不同人员，由勾选该项的人平均分摊，再除以个人可计费人天。</p>
+                    <p>沿用上方 AnyToken 团队名单，把已摊销到项目的办公、法务、SaaS 等成本分摊到相关人员，再除以个人可计费人天。</p>
                   </div>
                   <span class="chip">报价口径</span>
                 </div>
@@ -745,7 +721,7 @@
                       <tr>
                         <th>人员</th>
                         <th>岗位</th>
-                        <th>直接月成本</th>
+                        <th>计入月成本</th>
                         <th>分摊成本项</th>
                         <th>月分摊额</th>
                         <th>可计费人天</th>
@@ -759,13 +735,108 @@
             </div>
           </section>
 
+          <section class="section-block" aria-labelledby="revenueModelTitle">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2 id="revenueModelTitle">充值收入预测</h2>
+              </div>
+              <p>再填企业层级、客户数量和固定充值金额；模型调用结构作为独立情景，用于估算真实上游成本。</p>
+            </div>
+            <div class="section-stack">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>企业充值与目标毛利</h2>
+                    <p>按月度 Token 充值/消耗金额分层：Team &lt; ¥50,000，Business ¥50,000-¥300,000，Enterprise &gt; ¥300,000。</p>
+                  </div>
+                  <span class="chip">Recharge</span>
+                </div>
+                <div class="note-box">
+                  企业充值金额是收入假设：默认值可直接作为基准情景，也可以在表格里按客户情况调整。
+                </div>
+                <div class="formula-list tier-guide">
+                  <div class="formula-card">
+                    <span>Team</span>
+                    <code>&lt; ¥50,000/月，默认 ¥30,000/月，目标毛利 8%-10%</code>
+                  </div>
+                  <div class="formula-card">
+                    <span>Business</span>
+                    <code>¥50,000-¥300,000/月，默认 ¥120,000/月，目标毛利约 5%</code>
+                  </div>
+                  <div class="formula-card">
+                    <span>Enterprise</span>
+                    <code>&gt; ¥300,000/月，默认 ¥500,000/月，目标毛利 2%-3%；复杂服务也按 Enterprise</code>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table id="plansTable">
+                    <thead>
+                      <tr>
+                        <th>客户层级</th>
+                        <th>企业数</th>
+                        <th>结算币种</th>
+                        <th>单企业月充值金额（原币）</th>
+                        <th>目标毛利率</th>
+                        <th>阶梯折扣说明</th>
+                        <th>企业充值收入/月（人民币）</th>
+                        <th>目标可承载模型成本（人民币）</th>
+                        <th>目标毛利/月（人民币）</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-actions">
+                  <button class="button" id="addPlan" type="button">新增收入项</button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>模型调用成本情景</h2>
+                    <p>模型选择因客户和团队而异，这里只做整体调用组合情景，用来和充值收入可承载成本对比。</p>
+                  </div>
+                  <span class="chip">Scenario</span>
+                </div>
+                <div class="table-wrap">
+                  <table id="modelsTable">
+                    <thead>
+                      <tr>
+                        <th>模型/路由</th>
+                        <th>上下文</th>
+                        <th>月用量</th>
+                        <th>输出占比</th>
+                        <th>收入单价</th>
+                        <th>输入价 $/1M</th>
+                        <th>输出价 $/1M</th>
+                        <th>缓存输入 $/1M</th>
+                        <th>缓存输出 $/1M</th>
+                        <th>收入（人民币）</th>
+                        <th>成本（人民币）</th>
+                        <th>毛利（人民币）</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-actions">
+                  <button class="button" id="addModel" type="button">新增模型</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
           <section class="section-block" aria-labelledby="forecastTitle">
             <div class="section-title">
               <div>
                 <p class="eyebrow">Step 3</p>
-                <h2 id="forecastTitle">收入预测</h2>
+                <h2 id="forecastTitle">利润预测</h2>
               </div>
-              <p>最后看月收入、成本、净利润、保本客户数和达到目标利润率需要的收入。</p>
+              <p>最后看充值收入、真实模型成本情景、净利润，以及按客户层级拆开的保本客户数。</p>
             </div>
             <div class="forecast-strip">
               <div class="hero-board">
@@ -779,11 +850,11 @@
                     <b id="miniRevenue">¥0</b>
                   </div>
                   <div class="mini-stat">
-                    <span>毛利率</span>
+                    <span>实际情景毛利率</span>
                     <b id="miniGrossMargin">0%</b>
                   </div>
                   <div class="mini-stat">
-                    <span>保本企业数</span>
+                    <span>组合保本企业数</span>
                     <b id="miniBreakeven">0</b>
                   </div>
                 </div>
@@ -792,7 +863,7 @@
                 <div class="panel-head">
                   <div>
                     <h2>经营总览</h2>
-                    <p>实时汇总收入、模型成本、固定成本、净利润和利润率。</p>
+                    <p>经营总览统一折算为人民币，用于看模型成本余量、固定成本、净利润和利润率。</p>
                   </div>
                 </div>
                 <div class="summary-grid" id="summaryCards"></div>
@@ -803,8 +874,11 @@
               <div class="panel-head">
                 <div>
                   <h2>保本反推</h2>
-                  <p>把当前成本结构反推成企业客户数、Token 毛利和收入目标。</p>
+                  <p>这些保本企业数是自动计算结果；调整上方单企业月充值金额、目标毛利率、团队成本或其他成本后会同步变化。</p>
                 </div>
+              </div>
+              <div class="note-box">
+                “只靠 Team / Business / Enterprise 保本”不是固定配置，而是假设只卖这一类客户时，需要多少家才能覆盖当前固定成本。
               </div>
               <div class="formula-list" id="breakevenList"></div>
             </article>
@@ -828,15 +902,31 @@
               <div class="formula-list">
                 <div class="formula-card">
                   <span>企业月收入</span>
-                  <code>企业数 × (平台费 + 承诺用量 + 超额消费) + 模型按量收入</code>
+                  <code>企业数 × 单企业月充值金额 + 可选按量收入</code>
                 </div>
                 <div class="formula-card">
-                  <span>模型成本</span>
-                  <code>月用量 × 供应商单价 × (1 - 缓存命中率 × 缓存可省比例)</code>
+                  <span>分层毛利</span>
+                  <code>Team &lt; ¥50,000/月，Business ¥50,000-¥300,000/月，Enterprise &gt; ¥300,000/月；按实际运营成本动态调整</code>
+                </div>
+                <div class="formula-card">
+                  <span>目标可承载模型成本</span>
+                  <code>企业充值收入 × (1 - 目标毛利率)，用于判断真实调用成本是否超预算</code>
+                </div>
+                <div class="formula-card">
+                  <span>毛利口径</span>
+                  <code>充值时只能算目标毛利；实际毛利 = 充值收入 - 真实调用模型成本，需要按调用日志回看</code>
+                </div>
+                <div class="formula-card">
+                  <span>真实模型成本</span>
+                  <code>输入/输出用量 × 普通价格 + 缓存命中用量 × 缓存价格，再按美元兑人民币折算</code>
+                </div>
+                <div class="formula-card">
+                  <span>共享团队成本</span>
+                  <code>个人全口径月成本 × AnyToken 工时占比，再叠加参与分摊的办公、法务、SaaS 等成本</code>
                 </div>
                 <div class="formula-card">
                   <span>净利润</span>
-                  <code>月总收入 - 模型成本 - 支付/税费 - 团队成本 - 其他成本</code>
+                  <code>月总收入 - 真实模型成本 - 支付/税费 - 团队成本 - 其他成本</code>
                 </div>
               </div>
             </article>
@@ -891,34 +981,43 @@
       }
 
       const defaults = {
-        usdCny: 7.2,
-        taxRate: 0.06,
+        usdCny: 6.8,
+        taxRate: 0.068,
         cacheHitRate: 0.18,
         targetNetMargin: 0.25,
         contribBaseCap: 35811,
         employerRate: 0.3,
         workDays: 21.75,
         plans: [
-          { name: "Team API", customers: 8, platformFee: 3000, committedSpend: 12000, overageSpend: 4000 },
-          { name: "Business", customers: 5, platformFee: 12000, committedSpend: 45000, overageSpend: 15000 },
-          { name: "Enterprise", customers: 2, platformFee: 50000, committedSpend: 180000, overageSpend: 60000 }
+          { name: "Team", customers: 8, currency: "CNY", rechargePerCustomer: 30000, targetGrossMargin: 0.09, discountNote: "< ¥50,000/月，保留 8%-10% 毛利" },
+          { name: "Business", customers: 5, currency: "CNY", rechargePerCustomer: 120000, targetGrossMargin: 0.05, discountNote: "¥50,000-¥300,000/月，目标毛利约 5%" },
+          { name: "Enterprise", customers: 2, currency: "CNY", rechargePerCustomer: 500000, targetGrossMargin: 0.025, discountNote: "> ¥300,000/月或复杂服务，目标毛利 2%-3%" }
         ],
         models: [
-          { name: "Fast routing / Small", usageM: 1200, revenuePerM: 7.2, supplierPerMUsd: 0.55, cacheSavings: 0.35 },
-          { name: "Reasoning / Premium", usageM: 260, revenuePerM: 72, supplierPerMUsd: 5.2, cacheSavings: 0.18 },
-          { name: "Embedding / RAG", usageM: 900, revenuePerM: 2.8, supplierPerMUsd: 0.12, cacheSavings: 0.55 }
+          { name: "OpenAI GPT-5.4 Nano", contextLength: "400K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.2, outputPerMUsd: 1.25, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.02 },
+          { name: "Google Gemini 3.1 Flash-Lite", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.25, outputPerMUsd: 1.5, cachedInputPerMUsd: 1, cachedOutputPerMUsd: 0.025 },
+          { name: "MiniMax M2.7", contextLength: "205K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.3, outputPerMUsd: 1.2, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.06 },
+          { name: "Anthropic Claude Haiku 4.5", contextLength: "200K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 1, outputPerMUsd: 5, cachedInputPerMUsd: 1.25, cachedOutputPerMUsd: 0.1 },
+          { name: "OpenAI GPT-5.4 Mini", contextLength: "400K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.75, outputPerMUsd: 4.5, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.075 },
+          { name: "OpenAI GPT-5.3 Codex", contextLength: "400K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 1.75, outputPerMUsd: 14, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.175 },
+          { name: "Zhipu GLM-5.1", contextLength: "205K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 1.4, outputPerMUsd: 4.4, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.26 },
+          { name: "Moonshot Kimi K2.5", contextLength: "262K", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.66, outputPerMUsd: 3.3, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.11 },
+          { name: "Anthropic Claude Sonnet 4.6", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 3, outputPerMUsd: 15, cachedInputPerMUsd: 3.75, cachedOutputPerMUsd: 0.3 },
+          { name: "OpenAI GPT-5.4", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 2.5, outputPerMUsd: 15, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.25 },
+          { name: "Anthropic Claude Opus 4.6", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 5, outputPerMUsd: 25, cachedInputPerMUsd: 6.25, cachedOutputPerMUsd: 0.5 },
+          { name: "Anthropic Claude Opus 4.7", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 5, outputPerMUsd: 25, cachedInputPerMUsd: 6.25, cachedOutputPerMUsd: 0.5 },
+          { name: "DeepSeek V4 Flash", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.14, outputPerMUsd: 0.28, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.028 },
+          { name: "DeepSeek V4 Pro", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 0.435, outputPerMUsd: 0.87, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.003625 },
+          { name: "OpenAI GPT-5.5", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 5, outputPerMUsd: 30, cachedInputPerMUsd: null, cachedOutputPerMUsd: 0.5 },
+          { name: "Google Gemini 3.1 Pro Preview", contextLength: "1M", usageM: 0, outputShare: 0.25, revenuePerM: 0, inputPerMUsd: 2, outputPerMUsd: 12, cachedInputPerMUsd: 0.375, cachedOutputPerMUsd: 0.2 }
         ],
         people: [
-          { id: "person-a", name: "A", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
-          { id: "person-b", name: "B", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
-          { id: "person-c", name: "C", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
-          { id: "person-d", name: "D", role: "工程师", salary: 42000, billableDays: 18, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
-          { id: "person-e", name: "E", role: "解决方案/交付", salary: 32000, billableDays: 16, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "legal", "saas"] },
-          { id: "person-f", name: "F", role: "解决方案/交付", salary: 32000, billableDays: 16, note: "", selectedCostIds: ["cloud", "logs", "supplier-prepay", "legal", "saas"] },
-          { id: "person-g", name: "G", role: "产品", salary: 35000, billableDays: 14, note: "", selectedCostIds: ["logs", "legal", "saas"] },
-          { id: "person-h", name: "H", role: "销售/客户成功", salary: 30000, billableDays: 15, note: "", selectedCostIds: ["marketing", "legal", "saas"] },
-          { id: "person-i", name: "I", role: "销售/客户成功", salary: 30000, billableDays: 15, note: "", selectedCostIds: ["marketing", "legal", "saas"] },
-          { id: "person-j", name: "J", role: "运营/财务", salary: 22000, billableDays: 12, note: "", selectedCostIds: ["legal", "saas"] }
+          { id: "person-a", name: "应用开发 A", role: "前后端开发", salary: 42000, allocationRate: 1, billableDays: 18, note: "AnyToken 专职", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-b", name: "应用开发 B", role: "前后端开发", salary: 42000, allocationRate: 1, billableDays: 18, note: "AnyToken 专职", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-c", name: "Joro", role: "前后端开发", salary: 42000, allocationRate: 0.5, billableDays: 9, note: "同时支持 Core Wallet", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-d", name: "算法 A", role: "算法优化", salary: 46000, allocationRate: 1, billableDays: 18, note: "模型路由与成本优化", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-e", name: "算法 B", role: "算法优化", salary: 46000, allocationRate: 0.8, billableDays: 14.4, note: "部分共享", selectedCostIds: ["cloud", "logs", "supplier-prepay", "saas"] },
+          { id: "person-f", name: "产品经理", role: "产品", salary: 35000, allocationRate: 1, billableDays: 16, note: "需补 AI Native 工作流", selectedCostIds: ["logs", "legal", "saas"] }
         ],
         costs: [
           { id: "cloud", name: "云资源与网关基础设施", type: "variable", amount: 48000, include: true, allocate: true, definition: "API 网关、队列、数据库、缓存、带宽、存储和高可用基础设施。" },
@@ -979,6 +1078,8 @@
 
       function normalizeState(input) {
         const next = { ...clone(defaults), ...input };
+        if (toNumber(next.usdCny) === 7.2) next.usdCny = defaults.usdCny;
+        if (toNumber(next.taxRate) === 0.06) next.taxRate = defaults.taxRate;
         next.costs = (next.costs || []).map((cost, index) => ({
           id: cost.id || makeId("cost"),
           name: cost.name || `成本项 ${index + 1}`,
@@ -1008,13 +1109,51 @@
           next.people = people.length ? people : clone(defaults.people);
         }
 
+        next.plans = (next.plans || []).map((plan, index) => {
+          const name = plan.name || `客户层级 ${index + 1}`;
+          const targetGrossMargin = Math.min(0.95, Math.max(0, toNumber(plan.targetGrossMargin, tierDefaultMargin(name))));
+          const legacySpend = toNumber(plan.platformFee) + toNumber(plan.committedSpend) + toNumber(plan.overageSpend);
+          const legacyRecharge = toNumber(plan.tokenCostPerCustomer) > 0
+            ? toNumber(plan.tokenCostPerCustomer) / (1 - targetGrossMargin)
+            : legacySpend;
+          return {
+            name,
+            customers: Math.max(0, toNumber(plan.customers)),
+            currency: plan.currency === "USD" ? "USD" : "CNY",
+            rechargePerCustomer: Math.max(0, toNumber(plan.rechargePerCustomer, legacyRecharge)),
+            targetGrossMargin,
+            discountNote: plan.discountNote || ""
+          };
+        });
+
+        const oldDefaultModelNames = new Set(["Fast routing / Small", "Reasoning / Premium", "Embedding / RAG"]);
+        if ((next.models || []).length && next.models.every((model) => oldDefaultModelNames.has(model.name))) {
+          next.models = clone(defaults.models);
+        }
+
+        next.models = (next.models || []).map((model, index) => {
+          const legacySupplier = toNumber(model.supplierPerMUsd);
+          return {
+            name: model.name || `模型 ${index + 1}`,
+            contextLength: model.contextLength || "",
+            usageM: Math.max(0, toNumber(model.usageM)),
+            outputShare: Math.min(1, Math.max(0, toNumber(model.outputShare, 0.25))),
+            revenuePerM: Math.max(0, toNumber(model.revenuePerM)),
+            inputPerMUsd: Math.max(0, toNumber(model.inputPerMUsd, legacySupplier)),
+            outputPerMUsd: Math.max(0, toNumber(model.outputPerMUsd, legacySupplier)),
+            cachedInputPerMUsd: model.cachedInputPerMUsd === null || model.cachedInputPerMUsd === "" || model.cachedInputPerMUsd === undefined ? null : Math.max(0, toNumber(model.cachedInputPerMUsd)),
+            cachedOutputPerMUsd: model.cachedOutputPerMUsd === null || model.cachedOutputPerMUsd === "" || model.cachedOutputPerMUsd === undefined ? null : Math.max(0, toNumber(model.cachedOutputPerMUsd))
+          };
+        });
+
         const costIds = new Set(next.costs.map((cost) => cost.id));
         next.people = (next.people || []).map((person, index) => ({
           id: person.id || makeId("person"),
           name: person.name || String.fromCharCode(65 + (index % 26)),
           role: person.role || "岗位",
           salary: Math.max(0, toNumber(person.salary)),
-          billableDays: Math.max(0.01, toNumber(person.billableDays, next.workDays)),
+          allocationRate: Math.min(1, Math.max(0, toNumber(person.allocationRate, 1))),
+          billableDays: Math.max(0.01, toNumber(person.billableDays, next.workDays * Math.min(1, Math.max(0, toNumber(person.allocationRate, 1))))),
           note: person.note || "",
           selectedCostIds: Array.isArray(person.selectedCostIds)
             ? person.selectedCostIds.filter((id) => costIds.has(id))
@@ -1022,6 +1161,13 @@
         }));
 
         return next;
+      }
+
+      function tierDefaultMargin(name) {
+        const normalized = String(name || "").toLowerCase();
+        if (normalized.includes("enterprise")) return 0.025;
+        if (normalized.includes("business")) return 0.05;
+        return 0.09;
       }
 
       function bindScalarInputs() {
@@ -1050,17 +1196,58 @@
         }[char]));
       }
 
+      function currencyMultiplier(currency) {
+        return currency === "USD" ? state.usdCny : 1;
+      }
+
       function planRevenue(row) {
-        return row.customers * (row.platformFee + row.committedSpend + row.overageSpend);
+        return row.customers * row.rechargePerCustomer * currencyMultiplier(row.currency);
+      }
+
+      function planTargetModelCost(row) {
+        const margin = Math.min(0.95, Math.max(0, toNumber(row.targetGrossMargin)));
+        return planRevenue(row) * (1 - margin);
+      }
+
+      function planTargetGrossProfit(row) {
+        return planRevenue(row) - planTargetModelCost(row);
+      }
+
+      function planContributionPerCustomer(row) {
+        return row.customers ? planTargetGrossProfit(row) / row.customers : row.rechargePerCustomer * currencyMultiplier(row.currency) * toNumber(row.targetGrossMargin);
+      }
+
+      function tierBreakeven(row, fixedBurn) {
+        const contribution = planContributionPerCustomer(row);
+        return {
+          name: row.name,
+          contribution,
+          customers: contribution > 0 ? Math.ceil(fixedBurn / contribution) : 0
+        };
       }
 
       function modelRevenue(row) {
         return row.usageM * row.revenuePerM;
       }
 
+      function cachedPrice(row, field, fallbackField) {
+        return row[field] === null || row[field] === undefined || row[field] === "" ? toNumber(row[fallbackField]) : toNumber(row[field]);
+      }
+
       function modelCost(row) {
-        const cacheMultiplier = 1 - state.cacheHitRate * row.cacheSavings;
-        return row.usageM * row.supplierPerMUsd * state.usdCny * Math.max(0, cacheMultiplier);
+        const outputUsageM = toNumber(row.usageM) * Math.min(1, Math.max(0, toNumber(row.outputShare, 0.25)));
+        const inputUsageM = Math.max(0, toNumber(row.usageM) - outputUsageM);
+        const cacheHitRate = Math.min(0.95, Math.max(0, toNumber(state.cacheHitRate)));
+        const cachedInputUsageM = inputUsageM * cacheHitRate;
+        const cachedOutputUsageM = outputUsageM * cacheHitRate;
+        const normalInputUsageM = inputUsageM - cachedInputUsageM;
+        const normalOutputUsageM = outputUsageM - cachedOutputUsageM;
+        const usdCost =
+          normalInputUsageM * toNumber(row.inputPerMUsd) +
+          normalOutputUsageM * toNumber(row.outputPerMUsd) +
+          cachedInputUsageM * cachedPrice(row, "cachedInputPerMUsd", "inputPerMUsd") +
+          cachedOutputUsageM * cachedPrice(row, "cachedOutputPerMUsd", "outputPerMUsd");
+        return usdCost * state.usdCny;
       }
 
       function employerContribution(person) {
@@ -1069,6 +1256,10 @@
 
       function personDirectCost(person) {
         return toNumber(person.salary) + employerContribution(person);
+      }
+
+      function personProjectCost(person) {
+        return personDirectCost(person) * Math.min(1, Math.max(0, toNumber(person.allocationRate, 1)));
       }
 
       function costShareCounts() {
@@ -1090,16 +1281,19 @@
       }
 
       function personDayRate(person, counts) {
-        return (personDirectCost(person) + allocatedCost(person, counts)) / Math.max(0.01, toNumber(person.billableDays, state.workDays));
+        return (personProjectCost(person) + allocatedCost(person, counts)) / Math.max(0.01, toNumber(person.billableDays, state.workDays));
       }
 
       function compute() {
         const planRevenueTotal = state.plans.reduce((sum, row) => sum + planRevenue(row), 0);
+        const targetModelCostTotal = state.plans.reduce((sum, row) => sum + planTargetModelCost(row), 0);
+        const targetGrossProfitTotal = planRevenueTotal - targetModelCostTotal;
         const usageRevenue = state.models.reduce((sum, row) => sum + modelRevenue(row), 0);
         const revenue = planRevenueTotal + usageRevenue;
         const modelCostTotal = state.models.reduce((sum, row) => sum + modelCost(row), 0);
+        const modelCostVariance = targetModelCostTotal - modelCostTotal;
         const taxCost = revenue * state.taxRate;
-        const teamCostTotal = state.people.reduce((sum, row) => sum + personDirectCost(row), 0);
+        const teamCostTotal = state.people.reduce((sum, row) => sum + personProjectCost(row), 0);
         const otherCost = state.costs.reduce((sum, row) => (row.include ? sum + row.amount : sum), 0);
         const fixedCost = state.costs.reduce((sum, row) => (row.include && row.type === "fixed" ? sum + row.amount : sum), 0);
         const variableCost = state.costs.reduce((sum, row) => (row.include && row.type === "variable" ? sum + row.amount : sum), 0);
@@ -1108,18 +1302,24 @@
         const netProfit = revenue - totalCost;
         const grossMargin = revenue ? grossProfit / revenue : 0;
         const netMargin = revenue ? netProfit / revenue : 0;
-        const avgEnterpriseRevenue = state.plans.reduce((sum, row) => sum + row.customers, 0)
-          ? planRevenueTotal / state.plans.reduce((sum, row) => sum + row.customers, 0)
+        const customerTotal = state.plans.reduce((sum, row) => sum + row.customers, 0);
+        const avgEnterpriseRevenue = customerTotal
+          ? planRevenueTotal / customerTotal
           : 0;
+        const avgContribution = customerTotal ? targetGrossProfitTotal / customerTotal : 0;
         const fixedBurn = teamCostTotal + otherCost;
-        const breakevenCustomers = avgEnterpriseRevenue ? Math.ceil(fixedBurn / avgEnterpriseRevenue) : 0;
+        const breakevenCustomers = avgContribution > 0 ? Math.ceil(fixedBurn / avgContribution) : 0;
+        const tierBreakevens = state.plans.map((row) => tierBreakeven(row, fixedBurn));
         const targetRevenue = state.targetNetMargin < 1 ? totalCost / (1 - state.targetNetMargin) : totalCost;
 
         return {
           planRevenueTotal,
+          targetModelCostTotal,
+          targetGrossProfitTotal,
           usageRevenue,
           revenue,
           modelCostTotal,
+          modelCostVariance,
           taxCost,
           teamCostTotal,
           otherCost,
@@ -1131,8 +1331,10 @@
           grossMargin,
           netMargin,
           avgEnterpriseRevenue,
+          avgContribution,
           fixedBurn,
           breakevenCustomers,
+          tierBreakevens,
           targetRevenue
         };
       }
@@ -1143,10 +1345,18 @@
           <tr>
             <td>${tableInput("plan", index, "name", row.name, "text")}</td>
             <td>${tableInput("plan", index, "customers", row.customers)}</td>
-            <td>${tableInput("plan", index, "platformFee", row.platformFee)}</td>
-            <td>${tableInput("plan", index, "committedSpend", row.committedSpend)}</td>
-            <td>${tableInput("plan", index, "overageSpend", row.overageSpend)}</td>
+            <td>
+              <select data-type="plan-currency" data-index="${index}">
+                <option value="CNY" ${row.currency !== "USD" ? "selected" : ""}>人民币</option>
+                <option value="USD" ${row.currency === "USD" ? "selected" : ""}>美元</option>
+              </select>
+            </td>
+            <td>${tableInput("plan", index, "rechargePerCustomer", row.rechargePerCustomer, "number", "100")}</td>
+            <td>${tableInput("plan", index, "targetGrossMargin", row.targetGrossMargin, "number", "0.001")}</td>
+            <td>${tableInput("plan", index, "discountNote", row.discountNote, "text")}</td>
             <td>${money(planRevenue(row))}</td>
+            <td>${money(planTargetModelCost(row))}</td>
+            <td>${money(planTargetGrossProfit(row))}</td>
             <td><button class="mini-button danger" data-action="delete-plan" data-index="${index}" type="button">删除</button></td>
           </tr>
         `).join("");
@@ -1160,10 +1370,14 @@
           return `
             <tr>
               <td>${tableInput("model", index, "name", row.name, "text")}</td>
+              <td>${tableInput("model", index, "contextLength", row.contextLength, "text")}</td>
               <td>${tableInput("model", index, "usageM", row.usageM, "number", "10")}</td>
+              <td>${tableInput("model", index, "outputShare", row.outputShare, "number", "0.01")}</td>
               <td>${tableInput("model", index, "revenuePerM", row.revenuePerM, "number", "0.1")}</td>
-              <td>${tableInput("model", index, "supplierPerMUsd", row.supplierPerMUsd, "number", "0.01")}</td>
-              <td>${tableInput("model", index, "cacheSavings", row.cacheSavings, "number", "0.01")}</td>
+              <td>${tableInput("model", index, "inputPerMUsd", row.inputPerMUsd, "number", "0.001")}</td>
+              <td>${tableInput("model", index, "outputPerMUsd", row.outputPerMUsd, "number", "0.001")}</td>
+              <td>${tableInput("model", index, "cachedInputPerMUsd", row.cachedInputPerMUsd, "number", "0.001")}</td>
+              <td>${tableInput("model", index, "cachedOutputPerMUsd", row.cachedOutputPerMUsd, "number", "0.001")}</td>
               <td>${money(revenue)}</td>
               <td>${money(cost)}</td>
               <td>${money(revenue - cost)}</td>
@@ -1181,7 +1395,8 @@
             <td>${tableInput("person", index, "role", person.role, "text")}</td>
             <td>${tableInput("person", index, "salary", person.salary)}</td>
             <td>${money(employerContribution(person))}</td>
-            <td>${money(personDirectCost(person))}</td>
+            <td>${tableInput("person", index, "allocationRate", person.allocationRate, "number", "0.05")}</td>
+            <td>${money(personProjectCost(person))}</td>
             <td>${tableInput("person", index, "billableDays", person.billableDays, "number", "0.25")}</td>
             <td>${tableInput("person", index, "note", person.note, "text")}</td>
             <td><button class="mini-button danger" data-action="delete-person" data-index="${index}" type="button">删除</button></td>
@@ -1224,7 +1439,7 @@
             <tr>
               <td>${escapeHtml(person.name)}</td>
               <td>${escapeHtml(person.role)}</td>
-              <td>${money(personDirectCost(person))}</td>
+              <td>${money(personProjectCost(person))}</td>
               <td><div class="allocation-list">${chips || "暂无参与分摊的成本项"}</div></td>
               <td>${money(allocated)}</td>
               <td>${num(person.billableDays, 2)}</td>
@@ -1242,14 +1457,17 @@
 
         const cards = [
           ["月总收入", money(metrics.revenue), "good"],
-          ["企业套餐收入", money(metrics.planRevenueTotal), "good"],
-          ["按量调用收入", money(metrics.usageRevenue), "good"],
-          ["模型供应商成本", money(metrics.modelCostTotal), "warn"],
+          ["企业充值收入", money(metrics.planRevenueTotal), "good"],
+          ["可选按量收入", money(metrics.usageRevenue), "good"],
+          ["目标可承载模型成本", money(metrics.targetModelCostTotal), "warn"],
+          ["真实模型成本情景", money(metrics.modelCostTotal), "warn"],
+          ["模型成本余量", money(metrics.modelCostVariance), metrics.modelCostVariance >= 0 ? "good" : "bad"],
+          ["目标模型差价毛利率", pct(metrics.planRevenueTotal ? metrics.targetGrossProfitTotal / metrics.planRevenueTotal : 0), "good"],
           ["团队月成本", money(metrics.teamCostTotal), "warn"],
           ["其他月成本", money(metrics.otherCost), "warn"],
           ["固定成本总额", money(metrics.fixedCost), "warn"],
           ["可变成本总额", money(metrics.variableCost + metrics.modelCostTotal), "warn"],
-          ["毛利率", pct(metrics.grossMargin), metrics.grossMargin >= 0.45 ? "good" : "warn"],
+          ["实际情景毛利率", pct(metrics.grossMargin), metrics.grossMargin >= 0.05 ? "good" : "warn"],
           ["净利率", pct(metrics.netMargin), metrics.netProfit >= 0 ? "good" : "bad"],
           ["月度净利润", money(metrics.netProfit), metrics.netProfit >= 0 ? "good" : "bad"],
           ["目标月收入", money(metrics.targetRevenue), "warn"]
@@ -1264,21 +1482,42 @@
       }
 
       function renderBreakeven(metrics) {
-        const premiumModel = state.models.find((row) => row.name.includes("Premium")) || state.models[0];
-        const premiumSpread = premiumModel ? premiumModel.revenuePerM - modelCost(premiumModel) / Math.max(1, premiumModel.usageM) : 0;
-        const tokenVolumeNeeded = premiumSpread > 0 ? Math.ceil(metrics.fixedBurn / premiumSpread) : 0;
+        const tierCards = state.plans.map((plan, index) => {
+          const tier = tierBreakeven(plan, metrics.fixedBurn);
+          return `
+            <div class="formula-card">
+              <span>只靠 ${escapeHtml(tier.name)} 保本</span>
+              <code>${tier.customers ? `${tier.customers} 家` : "无法计算"}，单企目标模型差价毛利 ${money(tier.contribution)}</code>
+              <div class="scenario-controls">
+                <label>
+                  当前组合企业数
+                  ${tableInput("plan", index, "customers", plan.customers, "number", "1")}
+                </label>
+                <label>
+                  单企业月充值金额（原币）
+                  ${tableInput("plan", index, "rechargePerCustomer", plan.rechargePerCustomer, "number", "100")}
+                </label>
+                <label>
+                  目标毛利率
+                  ${tableInput("plan", index, "targetGrossMargin", plan.targetGrossMargin, "number", "0.001")}
+                </label>
+              </div>
+            </div>
+          `;
+        }).join("");
         document.getElementById("breakevenList").innerHTML = `
           <div class="formula-card">
-            <span>按当前平均企业收入保本</span>
-            <code>${metrics.breakevenCustomers} 家企业客户</code>
+            <span>按当前客户组合保本</span>
+            <code>${metrics.breakevenCustomers} 家平均客户，平均单企目标模型差价毛利 ${money(metrics.avgContribution)}</code>
           </div>
+          ${tierCards}
           <div class="formula-card">
             <span>固定成本消耗</span>
-            <code>${money(metrics.fixedBurn)} / 月，需要先由平台费、承诺用量或 Token 毛利覆盖</code>
+            <code>${money(metrics.fixedBurn)} / 月，需要先由企业充值毛利、按量调用毛利或其他收入覆盖</code>
           </div>
           <div class="formula-card">
-            <span>只靠高价模型 Token 毛利保本</span>
-            <code>${num(tokenVolumeNeeded)} M tokens / 月</code>
+            <span>模型成本情景</span>
+            <code>目标可承载 ${money(metrics.targetModelCostTotal)}，真实情景 ${money(metrics.modelCostTotal)}，余量 ${money(metrics.modelCostVariance)}</code>
           </div>
           <div class="formula-card">
             <span>达到目标净利率所需收入</span>
@@ -1294,9 +1533,11 @@
             const index = Number(element.dataset.index);
             const field = element.dataset.field;
             const type = element.dataset.type;
-            const value = element.type === "text" ? element.value : toNumber(element.value);
+            const nullableModelPrice = type === "model" && ["cachedInputPerMUsd", "cachedOutputPerMUsd"].includes(field);
+            const value = element.type === "text" ? element.value : nullableModelPrice && element.value.trim() === "" ? null : toNumber(element.value);
 
             if (type === "plan") state.plans[index][field] = value;
+            if (type === "plan-currency") state.plans[index].currency = element.value;
             if (type === "model") state.models[index][field] = value;
             if (type === "person") state.people[index][field] = value;
             if (type === "cost") state.costs[index][field] = value;
@@ -1332,13 +1573,23 @@
       }
 
       function addModel() {
-        state.models.push({ name: "New model route", usageM: 0, revenuePerM: 0, supplierPerMUsd: 0, cacheSavings: 0 });
+        state.models.push({
+          name: "New model route",
+          contextLength: "",
+          usageM: 0,
+          outputShare: 0.25,
+          revenuePerM: 0,
+          inputPerMUsd: 0,
+          outputPerMUsd: 0,
+          cachedInputPerMUsd: null,
+          cachedOutputPerMUsd: null
+        });
         save();
         render();
       }
 
       function addPlan() {
-        state.plans.push({ name: "新收入项", customers: 0, platformFee: 0, committedSpend: 0, overageSpend: 0 });
+        state.plans.push({ name: "新客户层级", customers: 0, currency: "CNY", rechargePerCustomer: 0, targetGrossMargin: 0.05, discountNote: "" });
         save();
         render();
       }
@@ -1356,6 +1607,7 @@
           name: nextPersonName(),
           role: "新岗位",
           salary: 0,
+          allocationRate: 1,
           billableDays: state.workDays,
           note: "",
           selectedCostIds: state.costs.filter((cost) => cost.allocate).map((cost) => cost.id)
