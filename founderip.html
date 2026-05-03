@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Founder IP | yukiyuki.ai</title>
+  <meta name="description" content="Founder IP 是 yukiyuki.ai 的创始人叙事、个人品牌、内容分发与 launch strategy 独立模块。">
+  <meta name="theme-color" content="#F7F4EC">
+  <style>
+    :root {
+      --paper: #F7F4EC;
+      --ink: #151515;
+      --muted: #625F59;
+      --line: #D8D0C3;
+      --panel: #FFFDF8;
+      --panel-warm: #EFE7DA;
+      --blue: #245BBD;
+      --green: #14795C;
+      --red: #B43B32;
+      --max: 1120px;
+      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(21, 21, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(21, 21, 21, 0.03) 1px, transparent 1px),
+        var(--paper);
+      background-size: 34px 34px;
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .nav a {
+      color: var(--muted);
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible,
+    .card:hover h2,
+    .card:focus-visible h2 {
+      color: var(--blue);
+    }
+
+    .hero {
+      min-height: clamp(520px, 82vh, 720px);
+      display: grid;
+      align-items: center;
+      padding: 36px 0 58px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+      gap: clamp(28px, 6vw, 72px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-family: var(--serif);
+      font-size: clamp(56px, 11vw, 120px);
+      line-height: 0.9;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin-top: 28px;
+      color: #34312D;
+      font-size: clamp(18px, 2.3vw, 23px);
+      line-height: 1.72;
+    }
+
+    .module-note {
+      padding: 18px 20px;
+      border-left: 5px solid var(--green);
+      background: rgba(255, 253, 248, 0.78);
+      color: #2E2B27;
+      font-size: 16px;
+      line-height: 1.76;
+      box-shadow: 10px 10px 0 rgba(21, 21, 21, 0.06);
+    }
+
+    main {
+      padding: 54px 0 76px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2 {
+      max-width: 680px;
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.02;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.72;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: 28px;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      outline: none;
+      border-color: rgba(36, 91, 189, 0.44);
+      transform: translateY(-2px);
+    }
+
+    .card-kicker {
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      max-width: 700px;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      transition: color 160ms ease;
+    }
+
+    .card p {
+      max-width: 760px;
+      margin-top: 16px;
+      color: #34312D;
+      font-size: 17px;
+      line-height: 1.78;
+    }
+
+    .meta {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .meta strong {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .framework {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .framework div {
+      min-height: 128px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.78);
+    }
+
+    .framework strong {
+      display: block;
+      color: var(--green);
+      font-size: 16px;
+    }
+
+    .framework span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .footer {
+      padding: 36px 0 54px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .framework {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(calc(100% - 24px), var(--max));
+      }
+
+      .topbar {
+        align-items: start;
+        display: grid;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: clamp(52px, 18vw, 76px);
+      }
+
+      .framework {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="/">yukiyuki.ai</a>
+    <nav class="nav" aria-label="Founder IP navigation">
+      <a href="#library">内容库</a>
+      <a href="#framework">方法框架</a>
+      <a href="/founderip/a16zguide">a16z Guide</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <div class="eyebrow">Founder IP</div>
+        <h1>创始人 IP</h1>
+        <p class="subtitle">一个独立二级模块，用来整理创始人叙事、个人品牌、内容分发、launch strategy 与 founder-led growth 的方法论。</p>
+      </div>
+      <aside class="module-note">这里不讨论“把创始人包装成网红”，而是研究创始人如何成为公司叙事的第一入口，让正确的人更快理解、相信并传播你在做的事。</aside>
+    </div>
+  </section>
+
+  <main class="shell">
+    <section id="library" aria-label="Founder IP content library">
+      <div class="section-head">
+        <h2>内容库</h2>
+        <p>每一篇内容都围绕一个可复用问题：创始人如何定义心智、组织故事、建立分发，并服务于业务结果。</p>
+      </div>
+
+      <div class="content-grid">
+        <a class="card" href="/founderip/a16zguide">
+          <div>
+            <div class="card-kicker">Research Guide</div>
+            <h2>a16z 创始人 IP 打法地图与方法论总结</h2>
+            <p>基于 a16z 官方公开内容整理：个人品牌、storytelling、New Media、launch、GTM 与 owned distribution，如何共同变成公司的增长资产。</p>
+          </div>
+          <div class="meta">
+            <strong>已上线</strong>
+            <span>路径：/founderip/a16zguide</span>
+            <span>适合创始人、品牌负责人、内容与 GTM 团队阅读。</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="framework" aria-label="Founder IP framework">
+      <div class="section-head">
+        <h2>默认研究框架</h2>
+        <p>Founder IP 模块后续会围绕这四个层次扩展案例、模板和实操清单。</p>
+      </div>
+
+      <div class="framework">
+        <div>
+          <strong>心智定位</strong>
+          <span>创始人代表什么议题、判断和差异化位置。</span>
+        </div>
+        <div>
+          <strong>核心叙事</strong>
+          <span>把履历、洞察、冲突和选择组织成可传播 story。</span>
+        </div>
+        <div>
+          <strong>分发系统</strong>
+          <span>建立 owned channels、内容节奏和 launch 放大机制。</span>
+        </div>
+        <div>
+          <strong>业务结果</strong>
+          <span>把个人表达连接到招聘、融资、获客、合作和品牌信任。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div>Founder IP module by yukiyuki.ai. 这是和 homepage、sharing、GTM 分开的独立二级模块。</div>
+  </footer>
+</body>
+</html>
