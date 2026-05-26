@@ -14,6 +14,7 @@
 | `GTM.html` | `https://yukiyuki.ai/GTM` | GTM 落地页 |
 | `competitiveresearch.html` | `https://yukiyuki.ai/competitiveresearch` | 竞品研究 |
 | `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
+| `founderip/foundercontentos.html` | `https://yukiyuki.ai/founderip/foundercontentos` | Founder Content OS |
 | `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
 | `vibeknow/calculator.html` | `https://yukiyuki.ai/vibeknow/calculator` | Vibeknow 计算器 |
 | `vibeknow/reddit.html` | `https://yukiyuki.ai/vibeknow/reddit` | Vibeknow Reddit 分析 |
