@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Founder AI Coach | yukiyuki.ai</title>
+  <meta name="description" content="A stage-aware Founder AI Coach for diagnosing startup stage, evidence gaps, premature moves, and next validation steps.">
+  <meta name="theme-color" content="#F6F7F9">
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --bg-deep: #EEF0F4;
+      --surface: #FFFFFF;
+      --ink: #11151C;
+      --ink-soft: #3B434E;
+      --muted: #626C7A;
+      --faint: #99A1AD;
+      --line: #E4E7ED;
+      --line-strong: #D2D7E0;
+      --accent: #C98322;
+      --accent-strong: #A5681A;
+      --accent-soft: #F7E9CF;
+      --content: 1080px;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--sans);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { border: 0; font: inherit; color: inherit; cursor: pointer; background: none; }
+    ::selection { background: var(--accent-soft); color: var(--accent-strong); }
+
+    .shell {
+      width: min(calc(100% - 40px), var(--content));
+      margin: 0 auto;
+    }
+
+    .page { padding: 10px 0 80px; }
+
+    /* ---- top bar (sticky) ---- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 247, 249, 0.72);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 220ms ease, background-color 220ms ease;
+    }
+
+    .topbar.is-stuck {
+      border-bottom-color: var(--line);
+      background: rgba(246, 247, 249, 0.88);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 680;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .wordmark .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+    .wordmark .logo-mark {
+      width: 22px; height: 22px; display: inline-flex; color: var(--ink);
+      transition: transform 200ms ease, color 160ms ease;
+    }
+    .wordmark .logo-mark .mark { width: 100%; height: 100%; }
+    .wordmark:hover .logo-mark { transform: rotate(-8deg); color: var(--accent-strong); }
+
+    .topnav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 560;
+      color: var(--muted);
+    }
+
+    .topnav a { transition: color 140ms ease; white-space: nowrap; line-height: 1; }
+    .topnav a:hover,
+    .topnav a:focus-visible { outline: none; color: var(--ink); }
+
+    main { display: block; }
+    section { scroll-margin-top: 84px; }
+
+    .block { padding: 80px 0; border-top: 1px solid var(--line); }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    .eyebrow,
+    .section-kicker {
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 640;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ---- hero ---- */
+    .hero { padding: 24px 0 88px; }
+
+    .hero h1 {
+      max-width: 18ch;
+      margin: 0 0 26px;
+      font-size: clamp(40px, 6.4vw, 78px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 720;
+    }
+
+    .hero .lead {
+      max-width: 54ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.58;
+      font-weight: 460;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 19px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 620;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      outline: none;
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .button.primary:hover,
+    .button.primary:focus-visible { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+
+    /* ---- section heads ---- */
+    .section-head { max-width: 680px; margin-bottom: 38px; }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 680;
+    }
+
+    .section-subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.64;
+      font-weight: 440;
+    }
+
+    /* ---- why ---- */
+    .why-text {
+      max-width: 760px;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(19px, 2.4vw, 26px);
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      font-weight: 480;
+    }
+
+    .why-text .dim { color: var(--faint); }
+
+    /* ---- skills ---- */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      min-height: 168px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .skill-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+
+    .skill-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 640;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      font-weight: 620;
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 440;
+    }
+
+    /* ---- process ---- */
+    .process { display: grid; gap: 0; border-top: 1px solid var(--line); }
+
+    .step {
+      display: grid;
+      grid-template-columns: 56px 200px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 24px;
+      padding: 24px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 640;
+      color: var(--accent);
+    }
+
+    .step h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 440;
+    }
+
+    /* ---- field work ---- */
+    .field-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+
+    .field-entry {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 28px;
+      padding: 24px 8px 24px 4px;
+      border-bottom: 1px solid var(--line);
+      transition: padding 160ms ease;
+    }
+
+    .field-entry:hover,
+    .field-entry:focus-visible { outline: none; padding-left: 16px; }
+
+    .field-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+      transition: color 140ms ease;
+    }
+
+    .field-entry:hover .field-kicker { color: var(--accent); }
+
+    .field-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .field-desc { margin: 7px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; font-weight: 440; }
+
+    .field-arrow {
+      align-self: center;
+      font-size: 17px;
+      color: var(--line-strong);
+      transition: color 140ms ease, transform 160ms ease;
+    }
+
+    .field-entry:hover .field-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+    /* ---- closing ---- */
+    .closing {
+      padding: clamp(30px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .closing h2 {
+      max-width: 22ch;
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      font-weight: 680;
+    }
+
+    .closing p { max-width: 620px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.66; font-weight: 440; }
+
+    .site-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .footer-sign { display: inline-flex; align-items: center; gap: 10px; }
+    .mark { display: block; color: var(--muted); }
+    .mark .ln { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .mark .dot { fill: currentColor; }
+    .mark .cheek { fill: #F0B7C6; }
+    .mark .seed { fill: currentColor; }
+    .footer-sign .mark { width: 26px; height: 26px; transform-origin: 50% 72%; transition: color 160ms ease; }
+    .footer-sign:hover { color: var(--ink); }
+    .footer-sign:hover .mark-pig { animation: pigWiggle 700ms ease-in-out; color: var(--accent); }
+
+    @keyframes pigWiggle {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-8deg); }
+      60% { transform: rotate(8deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 460ms ease, transform 460ms ease;
+    }
+
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- background: dot grid + aurora + cute watermarks ---- */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(31, 42, 68, 0.06) 1.3px, transparent 1.4px);
+      background-size: 22px 22px;
+    }
+
+    .aurora {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 780px;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .aurora .orb { position: absolute; border-radius: 50%; filter: blur(74px); will-change: transform; }
+    .aurora .orb-1 {
+      width: 540px; height: 540px; left: -90px; top: -160px;
+      background: radial-gradient(circle at 50% 50%, rgba(212, 140, 40, 0.30), transparent 68%);
+      animation: auroraDrift1 28s ease-in-out infinite;
+    }
+    .aurora .orb-2 {
+      width: 470px; height: 470px; right: -70px; top: -70px;
+      background: radial-gradient(circle at 50% 50%, rgba(240, 190, 110, 0.24), transparent 70%);
+      animation: auroraDrift2 34s ease-in-out infinite;
+    }
+    .aurora .orb-3 {
+      width: 430px; height: 430px; left: 40%; top: 150px;
+      background: radial-gradient(circle at 50% 50%, rgba(235, 170, 80, 0.16), transparent 72%);
+      animation: auroraDrift3 40s ease-in-out infinite;
+    }
+
+    @keyframes auroraDrift1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(46px, 34px) scale(1.12); } }
+    @keyframes auroraDrift2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-36px, 26px) scale(1.08); } }
+    @keyframes auroraDrift3 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(22px, -26px) scale(1.1); } }
+
+    .bg-marks {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 940px;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-marks .bmark { position: absolute; }
+    .bg-marks .bmark .mark { width: 100%; height: 100%; }
+    .bg-marks .bmark-1 {
+      width: 210px; height: 210px; right: 4%; top: 92px;
+      color: var(--accent); opacity: 0.08;
+      animation: markFloat1 32s ease-in-out infinite;
+    }
+    .bg-marks .bmark-2 {
+      width: 156px; height: 156px; left: 63%; top: 540px;
+      color: #2B3550; opacity: 0.06;
+      animation: markFloat2 40s ease-in-out infinite;
+    }
+    .bg-marks .bmark-3 {
+      width: 124px; height: 124px; left: 2%; top: 624px;
+      color: var(--accent); opacity: 0.07;
+      animation: markFloat3 46s ease-in-out infinite;
+    }
+
+    @keyframes markFloat1 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(24px) rotate(9deg); } }
+    @keyframes markFloat2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(-7deg); } }
+    @keyframes markFloat3 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(18px) rotate(6deg); } }
+
+    /* ---- hero entrance (on load) ---- */
+    .hero > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    body.is-loaded .hero > * { opacity: 1; transform: none; }
+    body.is-loaded .hero h1 { transition-delay: 0.12s; }
+    body.is-loaded .hero .lead { transition-delay: 0.28s; }
+    body.is-loaded .hero .cta-row { transition-delay: 0.42s; }
+
+    /* ---- staggered reveal for cards / steps / entries ---- */
+    .skill-card, .step, .field-entry {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .is-visible .skill-card,
+    .is-visible .step,
+    .is-visible .field-entry { opacity: 1; transform: none; }
+
+    .is-visible .skill-card:nth-child(2),
+    .is-visible .step:nth-child(2),
+    .is-visible .field-entry:nth-child(2) { transition-delay: 0.07s; }
+    .is-visible .skill-card:nth-child(3),
+    .is-visible .step:nth-child(3),
+    .is-visible .field-entry:nth-child(3) { transition-delay: 0.14s; }
+    .is-visible .skill-card:nth-child(4),
+    .is-visible .step:nth-child(4),
+    .is-visible .field-entry:nth-child(4) { transition-delay: 0.21s; }
+    .is-visible .skill-card:nth-child(5),
+    .is-visible .step:nth-child(5),
+    .is-visible .field-entry:nth-child(5) { transition-delay: 0.28s; }
+    .is-visible .skill-card:nth-child(6) { transition-delay: 0.35s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+      .reveal, .reveal.is-visible,
+      .hero > *, .skill-card, .step, .field-entry { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 880px) {
+      .skill-grid { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 40px 1fr; row-gap: 6px; }
+      .step p { grid-column: 2; }
+      .field-entry { grid-template-columns: 1fr auto; gap: 6px 20px; }
+      .field-kicker { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding-top: 20px; }
+      .block { padding: 58px 0; }
+      .hero { padding: 16px 0 60px; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="bg-marks" aria-hidden="true">
+    <span class="bmark bmark-1">
+      <svg class="mark" viewBox="0 0 48 48">
+        <g class="ln">
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(0 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(45 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(90 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(135 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(180 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(225 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(270 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(315 24 24)"/>
+        </g>
+        <circle class="seed" cx="24" cy="24" r="6"/>
+      </svg>
+    </span>
+    <span class="bmark bmark-2">
+      <svg class="mark" viewBox="0 0 64 64">
+        <path class="ln" d="M20 21 C15 10 25 10 27 20 Z"/>
+        <path class="ln" d="M44 21 C49 10 39 10 37 20 Z"/>
+        <ellipse class="ln" cx="32" cy="36" rx="21" ry="18"/>
+        <circle class="dot" cx="25" cy="33" r="2.1"/>
+        <circle class="dot" cx="39" cy="33" r="2.1"/>
+        <ellipse class="ln" cx="32" cy="41" rx="9.5" ry="7"/>
+        <circle class="dot" cx="29" cy="41" r="1.5"/>
+        <circle class="dot" cx="35" cy="41" r="1.5"/>
+      </svg>
+    </span>
+    <span class="bmark bmark-3">
+      <svg class="mark" viewBox="0 0 48 48">
+        <g class="ln">
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(0 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(45 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(90 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(135 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(180 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(225 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(270 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(315 24 24)"/>
+        </g>
+        <circle class="seed" cx="24" cy="24" r="6"/>
+      </svg>
+    </span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="/"><span class="logo-mark" aria-hidden="true"><svg class="mark" viewBox="0 0 64 64"><path class="ln" d="M20 21 C15 10 25 10 27 20 Z"/><path class="ln" d="M44 21 C49 10 39 10 37 20 Z"/><ellipse class="ln" cx="32" cy="36" rx="21" ry="18"/><circle class="cheek" cx="18" cy="41" r="3.4"/><circle class="cheek" cx="46" cy="41" r="3.4"/><circle class="dot" cx="25" cy="33" r="2.1"/><circle class="dot" cx="39" cy="33" r="2.1"/><ellipse class="ln" cx="32" cy="41" rx="9.5" ry="7"/><circle class="dot" cx="29" cy="41" r="1.5"/><circle class="dot" cx="35" cy="41" r="1.5"/></svg></span>yukiyuki.ai</a>
+      <nav class="topnav" aria-label="Founder AI Coach navigation">
+        <a href="#why">Why</a>
+        <a href="#skills">Skills</a>
+        <a href="#process">How it works</a>
+        <a href="#field-notes">Field work</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell page">
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Distilled Yuki</p>
+        <h1>Stage-aware Founder AI Coach</h1>
+        <p class="lead">Diagnose where you are, what evidence is missing, and what to validate next.</p>
+        <div class="cta-row">
+          <a class="button primary" href="#field-notes">Read the field notes<span aria-hidden="true">→</span></a>
+          <a class="button" href="#build">Follow the build</a>
+        </div>
+      </section>
+
+      <section id="why" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker">Why it exists</p>
+          <h2 class="section-title">Founders often do the right work at the wrong stage.</h2>
+        </div>
+        <p class="why-text">Content before a clear promise. Sales before enough evidence. Scaling motions before repeatability. <span class="dim">Founder AI Coach makes stage, evidence, premature moves, and next validation steps explicit — so the work gets matched to the moment.</span></p>
+      </section>
+
+      <section id="skills" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker">Core skills</p>
+          <h2 class="section-title">Not one big agent — a set of small composable skills.</h2>
+          <p class="section-subtitle">Each one can be composed around a founder's current stage.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <span class="skill-idx">01</span>
+            <h3>Stage Diagnosis</h3>
+            <p>Clarify whether the company is in idea, MVP, PMF search, GTM, or scale mode.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-idx">02</span>
+            <h3>Competitive Research</h3>
+            <p>Map alternatives, positioning, user signals, pricing, and strategic gaps.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-idx">03</span>
+            <h3>Reddit Signals</h3>
+            <p>Read raw user conversations to identify pain, frequency, language, and market openings.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-idx">04</span>
+            <h3>Founder Content OS</h3>
+            <p>Turn founder judgment into a repeatable writing and distribution system.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-idx">05</span>
+            <h3>GTM Action Planning</h3>
+            <p>Translate diagnosis into a short list of stage-matched moves.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-idx">06</span>
+            <h3>Review Loop</h3>
+            <p>Review what changed, what evidence arrived, and whether the stage judgment should update.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="process" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker">How it works</p>
+          <h2 class="section-title">A lightweight loop from uncertainty to the next useful action.</h2>
+        </div>
+        <div class="process">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Conversation</h3>
+            <p>Start with the founder's real context, constraints, and current worry.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>Diagnosis</h3>
+            <p>Name the current stage and the strongest competing interpretation.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>Evidence gaps</h3>
+            <p>Separate conviction, anecdotes, market signals, and proof.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <h3>Seven-day actions</h3>
+            <p>Choose small moves that create evidence instead of more planning.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">05</span>
+            <h3>Review loop</h3>
+            <p>Update the stage judgment when new evidence arrives.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="field-notes" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker">Selected field work</p>
+          <h2 class="section-title">Public examples of the skills behind the system.</h2>
+        </div>
+        <div class="field-list">
+          <a class="field-entry" href="stagedistiller">
+            <span class="field-kicker">Stage diagnosis</span>
+            <span>
+              <span class="field-title">Stage Distiller</span>
+              <p class="field-desc">An open-source skill for startup stage diagnosis.</p>
+            </span>
+            <span class="field-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="field-entry" href="competitiveresearch">
+            <span class="field-kicker">Research system</span>
+            <span>
+              <span class="field-title">Competitive Research Architecture</span>
+              <p class="field-desc">A reusable architecture for structured competitor and market research.</p>
+            </span>
+            <span class="field-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="field-entry" href="Vibeknow/reddit">
+            <span class="field-kicker">Market signal</span>
+            <span>
+              <span class="field-title">Vibeknow Reddit Insight Report</span>
+              <p class="field-desc">Reading Reddit demand signals for pain, frequency, and product openings.</p>
+            </span>
+            <span class="field-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="field-entry" href="ClawWallet%26Anytoken/reddit">
+            <span class="field-kicker">Enterprise AI</span>
+            <span>
+              <span class="field-title">Enterprise AI Management Reddit Report</span>
+              <p class="field-desc">Clusters, representative threads, and strategic reads for enterprise AI management.</p>
+            </span>
+            <span class="field-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="field-entry" href="founderip/foundercontentos">
+            <span class="field-kicker">Content OS</span>
+            <span>
+              <span class="field-title">Founder Content OS</span>
+              <p class="field-desc">A Codex-powered content operating system for founder judgment.</p>
+            </span>
+            <span class="field-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="build" class="block reveal">
+        <div class="closing">
+          <p class="section-kicker">Follow the build</p>
+          <h2>Built as part of Yuki's personal operating system.</h2>
+          <p>This is being developed in public as a practical way to connect life, conversations, research, and AI-native founder work.</p>
+          <div class="cta-row">
+            <a class="button primary" href="/">Back to yukiyuki.ai<span aria-hidden="true">→</span></a>
+            <a class="button" href="https://x.com/Yukiiiiiya" target="_blank" rel="noreferrer">Follow on X</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-sign">
+        <svg class="mark mark-pig" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="ln" d="M20 21 C15 10 25 10 27 20 Z"/>
+          <path class="ln" d="M44 21 C49 10 39 10 37 20 Z"/>
+          <ellipse class="ln" cx="32" cy="36" rx="21" ry="18"/>
+          <circle class="cheek" cx="18" cy="41" r="3.4"/>
+          <circle class="cheek" cx="46" cy="41" r="3.4"/>
+          <circle class="dot" cx="25" cy="33" r="2.1"/>
+          <circle class="dot" cx="39" cy="33" r="2.1"/>
+          <ellipse class="ln" cx="32" cy="41" rx="9.5" ry="7"/>
+          <circle class="dot" cx="29" cy="41" r="1.5"/>
+          <circle class="dot" cx="35" cy="41" r="1.5"/>
+        </svg>
+        <svg class="mark mark-sun" viewBox="0 0 48 48" aria-hidden="true">
+          <g class="ln">
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(0 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(45 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(90 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(135 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(180 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(225 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(270 24 24)"/>
+            <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(315 24 24)"/>
+          </g>
+          <circle class="seed" cx="24" cy="24" r="6"/>
+        </svg>
+        <span>Part of Yuki's personal operating system.</span>
+      </span>
+      <span>© 2026 Yuki</span>
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+
+    const topbar = document.getElementById("topbar");
+    const onScroll = () => topbar.classList.toggle("is-stuck", window.scrollY > 4);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const markLoaded = () => document.body.classList.add("is-loaded");
+    requestAnimationFrame(markLoaded);
+    window.setTimeout(markLoaded, 200);
+  </script>
+</body>
+</html>
