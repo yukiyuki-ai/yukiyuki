@@ -134,6 +134,11 @@
 2. **`stagedistiller.html` 仍是早期旧样式**，未跟随新设计；后续可单独重设计成同一套语言。
 3. **路径大小写以 main 为准**：历史上本地分支曾用 `Vibeknow/`、`ClawWallet&Anytoken/` 及大写命名，但线上 `main` 实际为**小写** `vibeknow/`、`anytoken/`。Azure Blob **大小写敏感**，内部链接一律使用 main 的小写路径，避免 404。
 
+### skills/ 目录（Founder AI Coach 内核）
+- `skills/`（competitive-research、stage-distiller）是 Founder AI Coach 背后的可复用 AI skill 源码，由原独立仓库 `yukiyuki-ai/distilled-yuki` 合并而来。
+- 这些是 `.md` / 脚本，**不在部署白名单内，不会作为网页发布**；对外展示页仍是 `founderaicoach.html` / `stagedistiller.html` / `competitiveresearch.html`。如需让 skill 在站点可浏览，需另做 HTML 页。
+- `skills/stage-distiller/.github/` 是嵌套目录，**不会**触发 GitHub Actions（只有仓库根 `.github/workflows/` 会运行）。
+
 ### 维护提示
 - 改首页内容（最近条目、Founder AI Coach 文案/技能、连接频道、二维码弹窗）主要改 `index.html` 内 `<script>` 里的数据数组（`latestItems` / `coachData` / `channelItems` / `translations`），不是改骨架 HTML。
 - 中英文混排的导航需保持 `line-height: 1` + 居中对齐，否则中文项会比英文项略低。
