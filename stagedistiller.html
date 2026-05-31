@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stage Distiller | yukiyuki.ai</title>
+  <meta name="description" content="An open-source skill for startup stage diagnosis: Idea, MVP, PMF, GTM, and scale.">
+  <meta name="theme-color" content="#FAFAF7">
+  <!-- YUKI: Replace the Tally iframe src below with the real form ID, e.g. https://tally.so/embed/YOUR_FORM_ID -->
+  <style>
+    :root {
+      --color-bg: #FAFAF7;
+      --color-bg-elevated: #FFFFFF;
+      --color-text: #1A1A1A;
+      --color-text-muted: #6B6B6B;
+      --color-text-subtle: #9A9A9A;
+      --color-border: #E5E3DC;
+      --color-border-strong: #C8C5BC;
+      --color-accent: #2C3E6B;
+      --color-accent-hover: #1E2C4F;
+      --color-highlight: #F4EFE0;
+      --font-serif: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, "Noto Serif SC", "Source Han Serif SC", serif;
+      --font-sans: -apple-system, "Inter", "Söhne", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+      --text-xs: 13px;
+      --text-sm: 15px;
+      --text-base: 18px;
+      --text-lg: 22px;
+      --text-xl: 28px;
+      --text-2xl: 35px;
+      --text-3xl: 44px;
+      --text-4xl: 56px;
+      --leading-tight: 1.25;
+      --leading-normal: 1.55;
+      --leading-relaxed: 1.75;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+      --space-7: 64px;
+      --space-8: 96px;
+      --space-9: 128px;
+      --reading-width: 680px;
+      --wide-width: 960px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.04);
+      --shadow-md: 0 4px 12px rgba(26, 26, 26, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-serif);
+      font-size: var(--text-base);
+      line-height: var(--leading-relaxed);
+      letter-spacing: 0;
+    }
+
+    body[data-lang="en"] .zh,
+    body[data-lang="zh"] .en {
+      display: none !important;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--color-accent-hover);
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    figure,
+    blockquote {
+      margin: 0;
+    }
+
+    .site {
+      width: min(calc(100% - 32px), var(--wide-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-md);
+      background: var(--color-text);
+      color: var(--color-bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .nav a,
+    .lang-toggle {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible,
+    .lang-toggle:hover,
+    .lang-toggle:focus-visible {
+      color: var(--color-accent);
+      outline: none;
+    }
+
+    main {
+      padding: var(--space-7) 0 var(--space-8);
+    }
+
+    section {
+      margin-top: var(--space-8);
+      scroll-margin-top: var(--space-6);
+    }
+
+    .hero {
+      width: min(100%, 860px);
+      margin-top: var(--space-7);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      color: var(--color-text-subtle);
+      font-size: var(--text-xs);
+      line-height: var(--leading-normal);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-sans);
+      line-height: var(--leading-tight);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 840px;
+      margin-top: var(--space-4);
+      font-size: clamp(var(--text-3xl), 8vw, var(--text-4xl));
+      font-weight: 760;
+    }
+
+    h2 {
+      max-width: var(--reading-width);
+      font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl));
+      font-weight: 720;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: 720;
+    }
+
+    .lede {
+      max-width: var(--reading-width);
+      margin-top: var(--space-5);
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
+      line-height: var(--leading-relaxed);
+    }
+
+    .hero-note {
+      max-width: var(--reading-width);
+      margin-top: var(--space-5);
+      padding: var(--space-4);
+      border-left: 3px solid var(--color-accent);
+      background: var(--color-highlight);
+      color: var(--color-text);
+      font-style: italic;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+      margin-top: var(--space-5);
+      font-family: var(--font-sans);
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 650;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--color-accent-hover);
+      color: #FFFFFF;
+    }
+
+    .text-link {
+      font-size: var(--text-sm);
+      font-weight: 650;
+    }
+
+    .content {
+      width: min(100%, var(--reading-width));
+    }
+
+    .content p {
+      margin-top: var(--space-4);
+    }
+
+    .problem-list {
+      width: min(100%, var(--reading-width));
+      margin-top: var(--space-5);
+      padding: 0;
+      list-style: none;
+    }
+
+    .problem-list li {
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text);
+      font-size: var(--text-lg);
+      line-height: var(--leading-normal);
+    }
+
+    .problem-list li:last-child {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .stage-flow {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+      padding-top: var(--space-5);
+    }
+
+    .stage-flow::before {
+      content: "";
+      position: absolute;
+      top: 39px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--color-border-strong);
+    }
+
+    .stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .stage-dot {
+      width: 14px;
+      height: 14px;
+      margin-bottom: var(--space-4);
+      border: 2px solid var(--color-accent);
+      border-radius: 999px;
+      background: var(--color-bg);
+    }
+
+    .stage small {
+      display: block;
+      color: var(--color-text-subtle);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    .stage strong {
+      display: block;
+      margin-top: var(--space-2);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      line-height: var(--leading-tight);
+    }
+
+    .stage span {
+      display: block;
+      margin-top: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+    }
+
+    .sample {
+      width: min(100%, var(--reading-width));
+      margin-top: var(--space-5);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-elevated);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sample pre {
+      margin: var(--space-4) 0 0;
+      white-space: pre-wrap;
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: var(--leading-relaxed);
+    }
+
+    .steps {
+      width: min(100%, var(--reading-width));
+      margin-top: var(--space-5);
+      counter-reset: step;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      color: var(--color-text-subtle);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    .step p {
+      margin-top: var(--space-2);
+      color: var(--color-text-muted);
+    }
+
+    .signup {
+      width: min(100%, var(--reading-width));
+      margin-top: var(--space-5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-elevated);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .signup iframe {
+      display: block;
+      width: 100%;
+      height: 360px;
+      border: 0;
+      background: var(--color-bg-elevated);
+    }
+
+    .signup-fallback {
+      padding: var(--space-4);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-top: var(--space-9);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 16px;
+      }
+
+      .site {
+        width: min(calc(100% - 32px), var(--wide-width));
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: var(--space-4) 0;
+      }
+
+      main {
+        padding: var(--space-5) 0 var(--space-7);
+      }
+
+      section,
+      .hero {
+        margin-top: var(--space-7);
+      }
+
+      h1 {
+        font-size: clamp(38px, 12vw, 48px);
+      }
+
+      h2 {
+        font-size: clamp(30px, 9vw, 38px);
+      }
+
+      .lede,
+      .problem-list li {
+        font-size: var(--text-base);
+      }
+
+      .stage-flow {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 0;
+      }
+
+      .stage-flow::before {
+        top: 0;
+        bottom: 0;
+        left: 6px;
+        right: auto;
+        width: 1px;
+        height: auto;
+      }
+
+      .stage {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: var(--space-3);
+        padding: var(--space-3) 0;
+      }
+
+      .stage-dot {
+        margin: 5px 0 0;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <div class="site">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Back to yukiyuki.ai">
+        <span class="brand-mark">YS</span>
+        <span>Stage Distiller</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="https://github.com/<OWNER>/stage-distiller">GitHub</a>
+        <a href="#framework"><span class="zh">框架</span><span class="en">Framework</span></a>
+        <a href="#subscribe"><span class="zh">订阅</span><span class="en">Subscribe</span></a>
+        <button class="lang-toggle" type="button" data-lang-toggle>中文 / EN</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="kicker">Open-source Skill for startup stage diagnosis</p>
+        <h1 id="hero-title">
+          <span class="zh">先判断阶段,再决定动作。</span>
+          <span class="en">Stage clarity before GTM.</span>
+        </h1>
+        <p class="lede">
+          <span class="zh">Stage Distiller 是一个开源 Claude Skill。它帮助 AI builder 在自己的工作环境里,通过多轮深度对话判断:我现在在哪个创业阶段、缺什么证据、什么动作过早、下一步该验证什么。</span>
+          <span class="en">Stage Distiller is an open-source Claude Skill that helps AI builders diagnose their actual startup stage, missing evidence, premature actions, and next validation step through multi-turn dialogue inside their existing agent workspace.</span>
+        </p>
+        <!-- YUKI: Hero 副标题终稿请改成你的个人语气。建议包含 8-9 年 B2B / 从 2 到 200 人 / 关停业务追 AI / 把判断开源给更多 builder。 -->
+        <!-- DRAFT, Yuki to refine: 这不是一个增长 checklist,而是一个判断容器。很多团队不是不会做 GTM,而是还没证明自己应该进入 GTM。 -->
+        <blockquote class="hero-note">
+          <span class="zh">GTM 是复制一个已经被证明的购买理由,不是用更多渠道掩盖不确定性。</span>
+          <span class="en">GTM is replication of a proven reason to buy, not noise to mask uncertainty.</span>
+        </blockquote>
+        <div class="actions">
+          <a class="button" href="https://github.com/<OWNER>/stage-distiller">Install the Skill</a>
+          <a class="text-link" href="#subscribe">
+            <span class="zh">Get the framework via email</span>
+            <span class="en">Get the framework via email</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <p class="kicker">About Yuki</p>
+        <h2 id="about-title">
+          <span class="zh">一个把个人判断开源成 Skill 的实验。</span>
+          <span class="en">An experiment in turning founder judgment into a reusable skill.</span>
+        </h2>
+        <div class="content">
+          <!-- YUKI: About Yuki 段。8 行内高密度自我介绍,含 Forbes 30u30、WEF Global Shaper、9 年 B2B、50+ 项目、Talentorg / MetaWork / GetMax 等 keyword。 -->
+          <!-- DRAFT, Yuki to refine: Yuki Liu has spent 9 years around B2B products, GTM, AI, Web3, and payment infrastructure. This project turns that accumulated stage judgment into an open-source skill builders can run inside Claude Code, Cursor, or Codex. -->
+          <p class="zh">这里会放一段 Yuki 亲自改写的简短背景:为什么这个 Skill 来自真实创业判断,而不是一套通用创业模板。</p>
+          <p class="en">This section will carry Yuki’s own short background: why this skill comes from lived startup judgment, not a generic startup template.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="problem-title">
+        <p class="kicker">The problem</p>
+        <h2 id="problem-title">
+          <span class="zh">很多 builder 卡住,不是因为做得少,而是把阶段混在一起。</span>
+          <span class="en">Many builders are stuck because stage boundaries are mixed together.</span>
+        </h2>
+        <ul class="problem-list">
+          <li><span class="zh">你说你在做 GTM。你的 MVP 用户还能数得清。</span><span class="en">You say you are doing GTM. Your MVP users can still be counted by hand.</span></li>
+          <li><span class="zh">你在跑 outbound。还没有人重复地为这个问题付过钱。</span><span class="en">You are running outbound. Nobody has repeatedly paid for the problem yet.</span></li>
+          <li><span class="zh">你刚开始招销售。你自己还没用 ICP 拿下过 3 个客户。</span><span class="en">You are hiring sales. You have not closed three customers through a clear ICP yourself.</span></li>
+          <li><span class="zh">你以为你在 PMF Search。其实你在等一个根本不存在的信号。</span><span class="en">You think you are in PMF Search. You may be waiting for a signal that does not exist.</span></li>
+        </ul>
+        <!-- DRAFT, Yuki to refine: Problem statements are intentionally sharp; tune the tone if needed. -->
+      </section>
+
+      <section id="framework" aria-labelledby="framework-title">
+        <p class="kicker">The six-stage framework</p>
+        <h2 id="framework-title">
+          <span class="zh">每个阶段都有不同的问题和证据门槛。</span>
+          <span class="en">Every stage has a different question and evidence gate.</span>
+        </h2>
+        <div class="stage-flow" aria-label="Stage Distiller framework">
+          <div class="stage"><div class="stage-dot"></div><div><small>01</small><strong>Idea</strong><span class="zh">问题是否真实、具体、值得解决?</span><span class="en">Is the problem real, specific, and worth solving?</span></div></div>
+          <div class="stage"><div class="stage-dot"></div><div><small>02</small><strong>MVP Definition</strong><span class="zh">最小可验证、可交付、可被理解的结果是什么?</span><span class="en">What is the smallest verifiable outcome?</span></div></div>
+          <div class="stage"><div class="stage-dot"></div><div><small>03</small><strong>MVP Validation</strong><span class="zh">有没有人愿意试用、等待、付费或投入时间?</span><span class="en">Will anyone try, wait, pay, or spend time?</span></div></div>
+          <div class="stage"><div class="stage-dot"></div><div><small>04</small><strong>PMF Search</strong><span class="zh">哪个人群、场景和付费理由开始反复成立?</span><span class="en">Which segment and paid reason repeat?</span></div></div>
+          <div class="stage"><div class="stage-dot"></div><div><small>05</small><strong>GTM Test</strong><span class="zh">能不能用一个渠道重复找到相似客户?</span><span class="en">Can one channel repeatedly find similar customers?</span></div></div>
+          <div class="stage"><div class="stage-dot"></div><div><small>06</small><strong>GTM Scale</strong><span class="zh">哪些动作可以被系统化复制和放大?</span><span class="en">Which motion can be systemized and scaled?</span></div></div>
+        </div>
+        <div class="actions">
+          <a class="text-link" href="https://github.com/<OWNER>/stage-distiller/tree/main/framework">
+            <span class="zh">See the full framework on GitHub</span>
+            <span class="en">See the full framework on GitHub</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="sample-title">
+        <p class="kicker">Sample report</p>
+        <h2 id="sample-title">
+          <span class="zh">输出是一份判断型 Snapshot,不是又一张待办清单。</span>
+          <span class="en">The output is a diagnostic Snapshot, not another checklist.</span>
+        </h2>
+        <div class="sample">
+          <!-- YUKI: Sample report 摘录等你填完 samples 后替换。这里先放 Phase B 自测场景的公开样张。 -->
+          <h3>Google Ads misfire test</h3>
+          <pre>Current Stage: MVP Validation (confidence: medium-high)
+
+Evidence Gap:
+- non-friend users
+- paid or prepaid willingness
+- clear ICP and repeated use case
+
+Misfire Risk:
+Premature Google Ads spend before user/payment evidence.
+
+Next validation:
+Find 5-10 independent users and test one narrow MVP promise.</pre>
+        </div>
+        <div class="actions">
+          <a class="text-link" href="https://github.com/<OWNER>/stage-distiller/tree/main/samples">
+            <span class="zh">Read full samples</span>
+            <span class="en">Read full samples</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="works-title">
+        <p class="kicker">How it works</p>
+        <h2 id="works-title">
+          <span class="zh">在你工作的 agent 环境里运行,而不是再开一个网页工具。</span>
+          <span class="en">Run it inside your agent workspace, not another web app.</span>
+        </h2>
+        <div class="steps">
+          <div class="step"><div><h3>Install</h3><p><span class="zh">把 Skill 安装到 Claude Code、Cursor 或 Codex 的本地 skills 目录。</span><span class="en">Install the skill into Claude Code, Cursor, or Codex.</span></p></div></div>
+          <div class="step"><div><h3>Invoke</h3><p><span class="zh">告诉 agent:帮我判断当前创业阶段、PMF、GTM readiness 或验证门槛。</span><span class="en">Ask for stage diagnosis, PMF, GTM readiness, or validation gates.</span></p></div></div>
+          <div class="step"><div><h3>Dialogue</h3><p><span class="zh">Skill 会追问具体用户、已发生行为、证据强度和过早动作。</span><span class="en">The skill probes concrete users, past behavior, evidence strength, and premature actions.</span></p></div></div>
+          <div class="step"><div><h3>Snapshot</h3><p><span class="zh">输出并保存 Stage Snapshot,再选择是否继续完整报告、阶段深挖或 7 天验证动作。</span><span class="en">It saves a Stage Snapshot, then offers a full report, deep dive, or 7-day validation actions.</span></p></div></div>
+        </div>
+      </section>
+
+      <section id="subscribe" aria-labelledby="subscribe-title">
+        <p class="kicker">Get the framework</p>
+        <h2 id="subscribe-title">
+          <span class="zh">留下邮箱,等第一版 framework / workbook / sample report 发出。</span>
+          <span class="en">Leave your email for the first framework, workbook, and sample report.</span>
+        </h2>
+        <div class="signup">
+          <iframe title="Stage Distiller email signup" src="https://tally.so/embed/YOUR_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"></iframe>
+          <div class="signup-fallback">
+            <span class="zh">Tally form ID 还未替换。Yuki 需要把 `YOUR_FORM_ID` 换成真实表单。</span>
+            <span class="en">The Tally form ID is still a placeholder. Replace `YOUR_FORM_ID` with the real form.</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="why-title">
+        <p class="kicker">Why this exists</p>
+        <h2 id="why-title">
+          <span class="zh">把只有少数人能获得的判断,变成更多 builder 能调用的容器。</span>
+          <span class="en">Turning scarce judgment into a container more builders can run.</span>
+        </h2>
+        <div class="content">
+          <!-- YUKI: Why this exists 段。200-300 字,讲 8-9 年 B2B、关停业务追 AI、为什么想把判断蒸馏给更多 builder。 -->
+          <!-- DRAFT, Yuki to refine: The project exists because stage confusion is expensive. Builders often do the right work at the wrong time: ads before validation, sales before ICP, content before a clear promise. Stage Distiller tries to make that judgment reusable. -->
+          <p class="zh">这里会放 Yuki 亲自写的故事:为什么不是再做一个 SaaS,而是先把阶段判断开源成一个 Skill。</p>
+          <p class="en">This section will carry Yuki’s story: why this starts as an open-source skill rather than another SaaS dashboard.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <span class="zh">我每个季度会和少量团队做 1:1 深度工作。目前重点关注 going to the US 的 AI builders。</span>
+        <span class="en">I work 1:1 with a small number of teams each quarter. Currently focused on AI builders going to the US.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/<OWNER>/stage-distiller">GitHub</a>
+        <a href="/">yukiyuki.ai</a>
+        <a href="https://x.com/Yukiiiiiya">Twitter</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const toggle = document.querySelector("[data-lang-toggle]");
+    toggle.addEventListener("click", () => {
+      const next = document.body.dataset.lang === "zh" ? "en" : "zh";
+      document.body.dataset.lang = next;
+      document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+    });
+  </script>
+</body>
+</html>

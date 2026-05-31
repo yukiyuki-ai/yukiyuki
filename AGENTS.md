@@ -13,6 +13,8 @@
 | `index.html` | `https://yukiyuki.ai/` | 首页 |
 | `GTM.html` | `https://yukiyuki.ai/GTM` | GTM 落地页 |
 | `competitiveresearch.html` | `https://yukiyuki.ai/competitiveresearch` | 竞品研究 |
+| `founderaicoach.html` | `https://yukiyuki.ai/founderaicoach` | Founder AI Coach |
+| `stagedistiller.html` | `https://yukiyuki.ai/stagedistiller` | Stage Distiller 阶段诊断（外部开源 skill 展示页） |
 | `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
 | `founderip/foundercontentos.html` | `https://yukiyuki.ai/founderip/foundercontentos` | Founder Content OS |
 | `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
@@ -113,3 +115,25 @@
 
 - 提交信息用简短的中文或英文均可，单行即可，不需要 conventional commits 前缀。
 - 一次提交聚焦一件事，不要把"加新页面"和"调整 workflow"塞在同一个 commit。
+
+---
+
+## 当前状态与遗留问题（更新于 2026-06）
+
+### 已上线
+- **首页 `index.html`** 与 **`founderaicoach.html`** 已重设计上线，二者为协调的一对：
+  - 风格：冷静极简 + **暖金重点色 `#C98322`**（向日葵色）。冷灰底、大留白、sans 为主。
+  - 背景：极淡点阵底纹 + 缓慢漂移的暖色光晕 + 极低透明度的「小猪 / 向日葵」线稿水印（均为原创内联 SVG）。
+  - 动效：首屏入场（transition + `body.is-loaded`，非 keyframe，保证不播放时也可见）、列表/卡片滚动错峰、标题 `building with AI` 流光；全部受 `prefers-reduced-motion` 保护。
+  - 顶部导航：**吸顶 + 毛玻璃**（滚动出现分隔线），左上 wordmark 用线稿小猪 logo。
+  - 首页信息结构：Hero → 最近（含 Money in Motion）→ Founder AI Coach → 连接。**已移除首页旧的 Field Work 区块**（同类成果在 Founder AI Coach 页的 "Selected field work" 保留）。
+- 设计 token（`--accent` 等）与 CSS/JS 全部**内联在各页 `<style>`/`<script>`**，无构建、无框架，继续保持此约定。
+
+### 遗留问题（待办）
+1. **Money in Motion 社媒图未提交**：「连接」区的 Money in Motion 卡片引用 `assets/moneyinmotion-channels.jpg`，该图尚未放入仓库。缺失时弹窗会优雅降级为「文字 + 访问 moneyinmotion.xyz 链接」。把图放进 `assets/` 后即自动显示（如为 PNG 需同步改 `index.html` 里的扩展名）。
+2. **`stagedistiller.html` 仍是早期旧样式**，未跟随新设计；后续可单独重设计成同一套语言。
+3. **路径大小写以 main 为准**：历史上本地分支曾用 `Vibeknow/`、`ClawWallet&Anytoken/` 及大写命名，但线上 `main` 实际为**小写** `vibeknow/`、`anytoken/`。Azure Blob **大小写敏感**，内部链接一律使用 main 的小写路径，避免 404。
+
+### 维护提示
+- 改首页内容（最近条目、Founder AI Coach 文案/技能、连接频道、二维码弹窗）主要改 `index.html` 内 `<script>` 里的数据数组（`latestItems` / `coachData` / `channelItems` / `translations`），不是改骨架 HTML。
+- 中英文混排的导航需保持 `line-height: 1` + 居中对齐，否则中文项会比英文项略低。
