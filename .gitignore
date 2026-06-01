@@ -68,3 +68,14 @@ CLAUDE.md
 # ===== logs =====
 logs/
 *.log
+
+# 防止会话/调试残留再被误提交
+.DS_Store
+session-*.raw.jsonl
+conversation-memory-*.md
+conversation_exports/
+_cleanup_archive/
+cleanup_final_versions.py
+test_cleanup/
+daily_reports/
+.deploy-stale.txt
