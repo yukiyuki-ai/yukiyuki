@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription Recovery Reddit Research</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --panel: #fffdf9;
+      --ink: #20211f;
+      --muted: #696760;
+      --line: #ded8cc;
+      --accent: #c98322;
+      --accent-dark: #8f5a16;
+      --green: #155e4b;
+      --soft: #f3eadb;
+      --soft-green: #e4f0ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(201, 131, 34, 0.13), transparent 30%),
+        linear-gradient(180deg, #fbfaf7 0%, var(--bg) 42%, #f0ece4 100%);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 249, 0.78);
+      color: var(--ink);
+      padding: 8px 13px;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .button.primary {
+      background: var(--ink);
+      color: #fffdf9;
+      border-color: var(--ink);
+    }
+    .button.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .hero {
+      min-height: 360px;
+      display: grid;
+      align-items: end;
+      padding: 48px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(32, 33, 31, 0.92), rgba(32, 33, 31, 0.72)),
+        radial-gradient(circle at 80% 20%, rgba(201, 131, 34, 0.48), transparent 32%),
+        linear-gradient(135deg, #39443d, #191b19);
+      color: #fffaf2;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 760;
+      color: #f4cb8a;
+      margin-bottom: 12px;
+    }
+    h1 {
+      max-width: 850px;
+      margin: 0 0 16px;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+    .hero p {
+      max-width: 790px;
+      margin: 0;
+      color: rgba(255, 250, 242, 0.84);
+      font-size: 18px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 28px;
+    }
+    .metric, .section, .note, .cluster, .competitor {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .metric { padding: 18px; }
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 720;
+    }
+    .metric .value {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 760;
+      color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section { padding: 24px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    p, ul { margin-top: 0; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .callout {
+      margin-top: 18px;
+      padding: 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      border-radius: 8px;
+    }
+    .clusters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .cluster, .competitor {
+      padding: 18px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--soft-green);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 760;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .threads {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      background: #f1ece2;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .signal {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-weight: 740;
+      background: #e5f3e9;
+      color: #166534;
+      white-space: nowrap;
+    }
+    .signal.medium { background: #fff3cd; color: #8a5a00; }
+    .signal.comp { background: #fde7d6; color: #9a3412; }
+    .competitors {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    @media (max-width: 880px) {
+      .hero { padding: 32px 24px; }
+      .meta, .grid, .clusters, .competitors { grid-template-columns: 1fr; }
+      .toolbar { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="toolbar">
+      <a class="button primary" href="/subscriptionrecovery/reddit-assets/subscription_recovery_reddit_research.xlsx" download>Download Excel / 下载 Excel</a>
+      <button class="button active" data-target="en">English</button>
+      <button class="button" data-target="zh">中文</button>
+    </div>
+
+    <div data-lang="en" class="active">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Reddit demand scan</div>
+          <h1>Subscription Recovery and Involuntary Churn</h1>
+          <p>Reddit users are not asking for a broad recurring revenue platform. They are asking why Stripe defaults miss failed payments, how much MRR is leaking through card declines, and whether billing platforms become too expensive or too complex once edge cases appear.</p>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Reddit 需求扫描</div>
+          <h1>订阅恢复与非自愿流失</h1>
+          <p>Reddit 用户并不是在主动寻找一个宏大的 recurring revenue platform。他们反复问的是：Stripe 默认恢复够不够、failed payments 每月漏掉多少 MRR、以及 Chargebee / Recurly 这类 billing 平台在复杂场景下是否太贵或太重。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="meta">
+      <div class="metric"><div class="label">Threads / 帖子</div><div class="value">23</div></div>
+      <div class="metric"><div class="label">Core Pain / 核心痛点</div><div class="value">Failed payments</div></div>
+      <div class="metric"><div class="label">Best Wedge / 最佳切入</div><div class="value">Audit first</div></div>
+      <div class="metric"><div class="label">Feasibility / 可行性</div><div class="value">Medium-high</div></div>
+    </section>
+
+    <div data-lang="en" class="active">
+      <section class="grid">
+        <div class="section">
+          <h2>Executive Read</h2>
+          <p>The strongest opportunity is not to replace Stripe, Chargebee, or Recurly on day one. It is to sit above the billing system as a recovery and audit layer: show founders how much revenue is leaking from failed payments, why those failures happen, and which accounts deserve automated versus manual recovery.</p>
+          <div class="callout">Recommended MVP: a read-only Stripe audit that reports failed MRR, recovered MRR, lost MRR, failure-reason split, and high-value failed accounts. Automation comes after the audit proves ROI.</div>
+        </div>
+        <div class="section">
+          <h2>What Reddit Cares About</h2>
+          <ul>
+            <li>Is 5-10% failed MRR normal, or is something broken?</li>
+            <li>Does Stripe Smart Retries actually solve the problem?</li>
+            <li>Which failed payments are expired cards versus soft declines?</li>
+            <li>Should high-value accounts trigger manual outreach?</li>
+            <li>Why do billing tools charge more as revenue grows?</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="zh">
+      <section class="grid">
+        <div class="section">
+          <h2>执行结论</h2>
+          <p>最强机会不是第一天就替代 Stripe、Chargebee 或 Recurly，而是在现有 billing system 上方做一层恢复和审计：告诉 founder 每月有多少收入因为 failed payments 漏掉、失败原因是什么、哪些账户应该自动恢复、哪些应该人工跟进。</p>
+          <div class="callout">建议 MVP：只读 Stripe audit，输出 failed MRR、recovered MRR、lost MRR、失败原因拆分、高价值失败账户。先证明 ROI，再做自动化。</div>
+        </div>
+        <div class="section">
+          <h2>Reddit 用户真正在意什么</h2>
+          <ul>
+            <li>5-10% failed MRR 到底正不正常？</li>
+            <li>Stripe Smart Retries 是否已经够用？</li>
+            <li>失败是卡过期、余额不足，还是银行软拒？</li>
+            <li>高客单价客户是否应该触发人工跟进？</li>
+            <li>为什么 billing 工具会随着收入增长变得越来越贵？</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang="en" class="active">
+      <section class="clusters">
+        <div class="cluster">
+          <div class="tag">High signal</div>
+          <h3>Failed payment recovery</h3>
+          <p>Users already frame failed payments as lost MRR, not an abstract retention problem. This makes ROI easier to explain than generic churn software.</p>
+        </div>
+        <div class="cluster">
+          <div class="tag">High signal</div>
+          <h3>Involuntary churn taxonomy</h3>
+          <p>The language users use is simple: customers did not quit, their payment failed. A tool that separates voluntary from involuntary churn creates immediate clarity.</p>
+        </div>
+        <div class="cluster">
+          <div class="tag">High signal</div>
+          <h3>Smart dunning workflows</h3>
+          <p>Default retry logic and generic emails are treated as baseline. Stronger workflows segment by reason, plan value, and customer state.</p>
+        </div>
+        <div class="cluster">
+          <div class="tag">Later expansion</div>
+          <h3>Payment orchestration</h3>
+          <p>BIN routing, country routing, and multi-provider retries matter at scale, but they are too heavy for a first MVP unless the initial ICP is already international.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Reddit Link Table</h2>
+        <p>The Excel file includes the full working table with cluster, signal, user concern, and product implication. The table below keeps the most useful scan view.</p>
+      </section>
+
+      <div class="threads">
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Thread</th>
+              <th>Subreddit</th>
+              <th>Observed Pain</th>
+              <th>Signal</th>
+              <th>Product Implication</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Failed payment recovery</td><td><a href="https://www.reddit.com/r/SaaS/comments/1phdlet/23_of_my_churn_was_failed_payments_not/">23% of my churn was failed payments. Not cancellations.</a></td><td>r/SaaS</td><td>Founder discovers churn is failed cards, not real cancellation.</td><td><span class="signal">High</span></td><td>Lead with lost MRR audit and involuntary churn split.</td></tr>
+            <tr><td>Dunning flow</td><td><a href="https://www.reddit.com/r/SaaS/comments/1pfne90/fixed_my_dunning_flow_recovered_2400month_in/">Fixed my dunning flow. Recovered $2,400/month.</a></td><td>r/SaaS</td><td>Stripe default retries are treated as insufficient.</td><td><span class="signal">High</span></td><td>Create recovery playbook and ROI calculator.</td></tr>
+            <tr><td>Hidden churn</td><td><a href="https://www.reddit.com/r/SaaS/comments/1pbi06f/23_of_my_churn_was_just_failed_payments_fixed_it/">23% of my churn was just failed payments.</a></td><td>r/SaaS</td><td>Founder was chasing product churn while cards were expiring.</td><td><span class="signal">High</span></td><td>Message: check payment data before rebuilding retention.</td></tr>
+            <tr><td>Benchmark</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r5uo06/how_bad_are_failed_payments_on_stripe/">How bad are failed payments on Stripe?</a></td><td>r/SaaS</td><td>Founder asks if 5-10% failed MRR is normal.</td><td><span class="signal">High</span></td><td>Benchmark comments and audit checklist.</td></tr>
+            <tr><td>Benchmark</td><td><a href="https://www.reddit.com/r/SaaS/comments/1rhtb1g/failed_payments/">Failed Payments</a></td><td>r/SaaS</td><td>User reports 7% MRR loss and asks if it is abnormal.</td><td><span class="signal">High</span></td><td>Educate on normal ranges and failure reasons.</td></tr>
+            <tr><td>Involuntary churn</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r7fg53/how_much_involuntary_churn_are_you_actually/">How much involuntary churn are you actually seeing?</a></td><td>r/SaaS</td><td>Users want voluntary vs involuntary churn norms.</td><td><span class="signal">High</span></td><td>Build churn taxonomy and reason tagging.</td></tr>
+            <tr><td>Involuntary churn</td><td><a href="https://www.reddit.com/r/SaaS/comments/1rqqq9s/2040_of_all_saas_churn_is_involuntary_the/">20-40% of all SaaS churn is involuntary.</a></td><td>r/SaaS</td><td>Frames payment failure as customers not intending to leave.</td><td><span class="signal medium">Med-high</span></td><td>Good thought-leadership angle; validate numbers before sales use.</td></tr>
+            <tr><td>Tactics</td><td><a href="https://www.reddit.com/r/SaaS/comments/1s9hqqy/churn/">Churn</a></td><td>r/SaaS</td><td>Discussion of retries, emails, in-app notices, and high-value customers.</td><td><span class="signal">High</span></td><td>Add segmented workflows and high-value account alerts.</td></tr>
+            <tr><td>Existing tools</td><td><a href="https://www.reddit.com/r/SaaS/comments/1s4da7u/built_a_stripe_dunning_tool_that_analyzes_failed/">Built a Stripe dunning tool.</a></td><td>r/SaaS</td><td>Indie builders are already pitching this category.</td><td><span class="signal comp">Competition</span></td><td>Differentiate beyond email sequencing.</td></tr>
+            <tr><td>Stripe alternatives</td><td><a href="https://www.reddit.com/r/PaymentProcessing/comments/1tr86ts/alternatives_to_stripe_billing_for_subscription/">Alternatives to Stripe Billing for subscription apps?</a></td><td>r/PaymentProcessing</td><td>Retries, routing, and recovery get complicated after Stripe MVP.</td><td><span class="signal">High</span></td><td>Position as a recovery layer above billing.</td></tr>
+            <tr><td>Payment orchestration</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r2uddg/payment_orchestration_in_subscription/">Payment orchestration in subscription</a></td><td>r/SaaS</td><td>Soft declines, BIN/country routing, and multi-PSP logic.</td><td><span class="signal medium">Later</span></td><td>Future module for higher-volume international teams.</td></tr>
+            <tr><td>Chargebee replacement</td><td><a href="https://www.reddit.com/r/SaaS/comments/1tkgy78/chargebee_alternatives_we_hit_350k_mrr_and_their/">Chargebee alternatives? We hit $350K MRR.</a></td><td>r/SaaS</td><td>Scaling team questions revenue-share billing economics.</td><td><span class="signal">High</span></td><td>Use transparent pricing as differentiation.</td></tr>
+            <tr><td>Global payments</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r76rzm/global_payment_gateway_for_b2c_saas_subscriptions/">Global payment gateway for B2C SaaS subscriptions</a></td><td>r/SaaS</td><td>Stripe/PayPal do not cover every regional subscription case.</td><td><span class="signal medium">Med-high</span></td><td>Separate research lane: MoR, local methods, tax, routing.</td></tr>
+            <tr><td>Ecommerce subscription</td><td><a href="https://www.reddit.com/r/ecommerce/comments/slyrv0/stickyio/">Sticky.io</a></td><td>r/ecommerce</td><td>Store operator asks about recurring subscription checkout.</td><td><span class="signal medium">Medium</span></td><td>sticky.io maps to DTC subscription recovery, not core SaaS MVP.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="competitors">
+        <div class="competitor">
+          <h3>Chargebee</h3>
+          <p>Broad SaaS revenue platform: billing, CPQ, RevRec, smart dunning, gateway integrations. Reddit signal is strong but mixed: mature capability, high cost sensitivity, and usage-billing friction.</p>
+        </div>
+        <div class="competitor">
+          <h3>Recurly</h3>
+          <p>Subscription lifecycle and payment orchestration platform. Less Reddit volume than Chargebee, but closer to retention and recovery language.</p>
+        </div>
+        <div class="competitor">
+          <h3>sticky.io</h3>
+          <p>Ecommerce subscription and revenue optimization platform. Stronger fit for DTC subscription boxes and checkout/funnel recovery than B2B SaaS finance ops.</p>
+        </div>
+        <div class="competitor">
+          <h3>Stax Bill</h3>
+          <p>Recurring billing automation and finance back-office platform. Official capability exists, but Reddit demand signal is weak.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="section">
+          <h2>Feasibility</h2>
+          <p>Medium-high if the product starts as a read-only audit and recovery layer. Medium-low if it starts as a full billing platform. The wedge is attractive because it links directly to cash already earned, but basic dunning automation is crowded.</p>
+        </div>
+        <div class="section">
+          <h2>Validation Plan</h2>
+          <ul>
+            <li>Run 10 free Stripe audits for $5K-$50K MRR founders.</li>
+            <li>Measure surprise around failed MRR, lost MRR, and failure reason split.</li>
+            <li>Test $49, $99, and $199/month for continuous monitoring plus recovery templates.</li>
+            <li>Only add write-access automation after the read-only audit creates trust.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="footer">Evidence levels: Reddit threads are L2 user signals; competitor websites are L1 official positioning; feasibility synthesis is L3 inference. Research snapshot prepared June 2026.</p>
+    </div>
+
+    <div data-lang="zh">
+      <section class="clusters">
+        <div class="cluster">
+          <div class="tag">高信号</div>
+          <h3>Failed payment recovery</h3>
+          <p>用户已经把 failed payments 当成“已经赚到但没收回来的 MRR”，而不是抽象的留存问题。这个角度比泛 churn software 更容易解释 ROI。</p>
+        </div>
+        <div class="cluster">
+          <div class="tag">高信号</div>
+          <h3>非自愿流失拆分</h3>
+          <p>Reddit 里的表达很直接：客户没有主动离开，只是付款失败。能把 voluntary churn 和 involuntary churn 分开的工具，会立刻带来认知清晰度。</p>
+        </div>
+        <div class="cluster">
+          <div class="tag">高信号</div>
+          <h3>智能 dunning 流程</h3>
+          <p>默认 retry 和通用邮件只是 baseline。更强的恢复流程应该按失败原因、套餐价值、客户状态分层处理。</p>
+        </div>
+        <div class="cluster">
+          <div class="tag">后续扩展</div>
+          <h3>Payment orchestration</h3>
+          <p>BIN routing、国家路由、多 PSP 重试在规模化后有价值，但除非一开始就服务国际高交易量客户，否则不适合作为 MVP 第一刀。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Reddit 线索表</h2>
+        <p>Excel 里有完整工作表，包含 cluster、信号强度、用户关注点和产品启发。下面保留最适合快速扫读的一版。</p>
+      </section>
+
+      <div class="threads">
+        <table>
+          <thead>
+            <tr>
+              <th>痛点 Cluster</th>
+              <th>帖子</th>
+              <th>Subreddit</th>
+              <th>观察到的痛点</th>
+              <th>信号</th>
+              <th>产品启发</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>付款失败恢复</td><td><a href="https://www.reddit.com/r/SaaS/comments/1phdlet/23_of_my_churn_was_failed_payments_not/">23% of my churn was failed payments. Not cancellations.</a></td><td>r/SaaS</td><td>创始人发现 churn 其实来自卡失败，不是真正取消。</td><td><span class="signal">高</span></td><td>用 lost MRR audit 和非自愿流失拆分切入。</td></tr>
+            <tr><td>Dunning 流程</td><td><a href="https://www.reddit.com/r/SaaS/comments/1pfne90/fixed_my_dunning_flow_recovered_2400month_in/">Fixed my dunning flow. Recovered $2,400/month.</a></td><td>r/SaaS</td><td>Stripe 默认重试被认为不够，需要更主动的恢复流程。</td><td><span class="signal">高</span></td><td>做 recovery playbook 和 ROI calculator。</td></tr>
+            <tr><td>隐藏流失</td><td><a href="https://www.reddit.com/r/SaaS/comments/1pbi06f/23_of_my_churn_was_just_failed_payments_fixed_it/">23% of my churn was just failed payments.</a></td><td>r/SaaS</td><td>团队在改产品留存，但真实问题是卡过期和付款失败。</td><td><span class="signal">高</span></td><td>表达为：先检查 payment data，再重做 retention。</td></tr>
+            <tr><td>Benchmark</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r5uo06/how_bad_are_failed_payments_on_stripe/">How bad are failed payments on Stripe?</a></td><td>r/SaaS</td><td>创始人问 5-10% failed MRR 是否正常。</td><td><span class="signal">高</span></td><td>适合做 benchmark 回复和 audit checklist。</td></tr>
+            <tr><td>Benchmark</td><td><a href="https://www.reddit.com/r/SaaS/comments/1rhtb1g/failed_payments/">Failed Payments</a></td><td>r/SaaS</td><td>用户报告 7% MRR 损失，想判断是否异常。</td><td><span class="signal">高</span></td><td>教育正常区间、失败原因和恢复路径。</td></tr>
+            <tr><td>非自愿流失</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r7fg53/how_much_involuntary_churn_are_you_actually/">How much involuntary churn are you actually seeing?</a></td><td>r/SaaS</td><td>用户想知道 voluntary vs involuntary churn 的正常比例。</td><td><span class="signal">高</span></td><td>做 churn taxonomy 和失败原因标注。</td></tr>
+            <tr><td>非自愿流失</td><td><a href="https://www.reddit.com/r/SaaS/comments/1rqqq9s/2040_of_all_saas_churn_is_involuntary_the/">20-40% of all SaaS churn is involuntary.</a></td><td>r/SaaS</td><td>把 payment failure 定义成客户并没有想离开。</td><td><span class="signal medium">中高</span></td><td>适合观点内容；销售使用前要再验证数字。</td></tr>
+            <tr><td>恢复策略</td><td><a href="https://www.reddit.com/r/SaaS/comments/1s9hqqy/churn/">Churn</a></td><td>r/SaaS</td><td>讨论 retry、邮件、in-app notice 和高价值客户处理。</td><td><span class="signal">高</span></td><td>加入分层 workflow 和高价值账户提醒。</td></tr>
+            <tr><td>现有工具</td><td><a href="https://www.reddit.com/r/SaaS/comments/1s4da7u/built_a_stripe_dunning_tool_that_analyzes_failed/">Built a Stripe dunning tool.</a></td><td>r/SaaS</td><td>已经有 indie builder 在 pitch 这个方向。</td><td><span class="signal comp">竞争</span></td><td>不能只做自动邮件，需要 audit、分层、透明报告。</td></tr>
+            <tr><td>Stripe 替代</td><td><a href="https://www.reddit.com/r/PaymentProcessing/comments/1tr86ts/alternatives_to_stripe_billing_for_subscription/">Alternatives to Stripe Billing for subscription apps?</a></td><td>r/PaymentProcessing</td><td>Stripe MVP 之后，retry、routing、recovery 会变复杂。</td><td><span class="signal">高</span></td><td>定位成 existing billing 上方的 recovery layer。</td></tr>
+            <tr><td>Payment orchestration</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r2uddg/payment_orchestration_in_subscription/">Payment orchestration in subscription</a></td><td>r/SaaS</td><td>讨论 soft decline、BIN/country routing、多 PSP 逻辑。</td><td><span class="signal medium">后续</span></td><td>未来服务高交易量国际团队时再做。</td></tr>
+            <tr><td>Chargebee 替代</td><td><a href="https://www.reddit.com/r/SaaS/comments/1tkgy78/chargebee_alternatives_we_hit_350k_mrr_and_their/">Chargebee alternatives? We hit $350K MRR.</a></td><td>r/SaaS</td><td>规模化团队质疑 revenue-share billing 的成本。</td><td><span class="signal">高</span></td><td>透明定价、非 revenue tax 是可用差异点。</td></tr>
+            <tr><td>全球支付</td><td><a href="https://www.reddit.com/r/SaaS/comments/1r76rzm/global_payment_gateway_for_b2c_saas_subscriptions/">Global payment gateway for B2C SaaS subscriptions</a></td><td>r/SaaS</td><td>Stripe/PayPal 覆盖不了所有区域订阅场景。</td><td><span class="signal medium">中高</span></td><td>单独作为 MoR、本地支付、税务、routing 研究线。</td></tr>
+            <tr><td>电商订阅</td><td><a href="https://www.reddit.com/r/ecommerce/comments/slyrv0/stickyio/">Sticky.io</a></td><td>r/ecommerce</td><td>店主询问 recurring subscription checkout 怎么做。</td><td><span class="signal medium">中</span></td><td>sticky.io 更适合 DTC 订阅恢复，不是核心 SaaS MVP。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="competitors">
+        <div class="competitor">
+          <h3>Chargebee</h3>
+          <p>大而全的 SaaS revenue platform：billing、CPQ、RevRec、smart dunning、gateway integrations。Reddit 信号强但 mixed：能力成熟，同时用户对成本、support、usage billing 复杂度有抱怨。</p>
+        </div>
+        <div class="competitor">
+          <h3>Recurly</h3>
+          <p>订阅生命周期和 payment orchestration 平台。Reddit 声量低于 Chargebee，但更贴近 retention、recovery、生命周期增长的叙事。</p>
+        </div>
+        <div class="competitor">
+          <h3>sticky.io</h3>
+          <p>电商订阅和 revenue optimization 平台。更适合 DTC subscription box、checkout/funnel recovery，而不是 B2B SaaS finance ops。</p>
+        </div>
+        <div class="competitor">
+          <h3>Stax Bill</h3>
+          <p>Recurring billing automation 和财务 back-office 平台。官方能力存在，但 Reddit 自然需求信号很弱。</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="section">
+          <h2>可行性判断</h2>
+          <p>如果从只读 audit + recovery layer 开始，可行性中高；如果从完整 billing platform 开始，可行性偏低。这个切入点有吸引力，因为它直接绑定“已经赚到但没收回来的钱”，但基础 dunning automation 已经很拥挤。</p>
+        </div>
+        <div class="section">
+          <h2>验证计划</h2>
+          <ul>
+            <li>给 10 个 $5K-$50K MRR 的 Stripe founder 做免费 audit。</li>
+            <li>观察他们对 failed MRR、lost MRR、failure reason split 是否感到意外。</li>
+            <li>测试 $49、$99、$199/month 的持续监控 + recovery templates 付费意愿。</li>
+            <li>只在只读 audit 建立信任后，再加入需要 write access 的自动化。</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="footer">证据等级：Reddit 帖子是 L2 用户信号；竞品官网是 L1 官方定位；可行性判断是 L3 推理。研究快照时间：2026 年 6 月。</p>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-target]");
+    const sections = document.querySelectorAll("[data-lang]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.target;
+        buttons.forEach((item) => item.classList.toggle("active", item === button));
+        sections.forEach((section) => section.classList.toggle("active", section.dataset.lang === target));
+      });
+    });
+  </script>
+</body>
+</html>
