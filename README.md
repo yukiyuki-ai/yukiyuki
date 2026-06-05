@@ -11,8 +11,9 @@ This repo points to the current public surface of my work. It is not a generic p
 | [Founder AI Coach](https://yukiyuki.ai/founderaicoach) | A stage-aware system for founders and operators: diagnosis, evidence gaps, stage-matched action, and review loops |
 | [Founder Content OS](https://yukiyuki.ai/founderip/foundercontentos) | A Codex-powered content operating system for founders who want to turn judgment into repeatable publishing |
 | AI workflows for operators | Competitive research, Reddit signals, content strategy, market signal discovery, and GTM action planning |
-| [Money in Motion](https://moneyinmotion.xyz) | Media and signal around stablecoin payments, on-chain finance, and the AI economy |
-| [Stablehunter.ai](https://stablehunter.ai) | Market intelligence for Web3, AI, payments, stablecoins, and on-chain opportunities |
+| Agentic payment signals | Ongoing research around AI agent wallets, stablecoin payments, HTTP 402/x402, wallet UX, authorization, and settlement |
+| [Money in Motion](https://moneyinmotion.xyz) | Media and signal around stablecoin payments, agentic payment, on-chain finance, and the AI economy |
+| [Stablehunter.ai](https://stablehunter.ai) | Market intelligence for Web3, AI, payments, stablecoins, agentic payment, and on-chain opportunities |
 | [Stablehunter.com](https://stablehunter.com) | Navigation site for stablecoin and on-chain finance resources |
 
 ## What this is for
@@ -22,6 +23,7 @@ I use this GitHub account to make parts of my own operating system public:
 - reusable workflows
 - field-tested research patterns
 - founder-facing AI skills
+- Web3 and agentic payment signal tracking
 - public proof of work
 - experiments that may become tools
 
@@ -30,4 +32,3 @@ I use this GitHub account to make parts of my own operating system public:
 - Personal site: [yukiyuki.ai](https://yukiyuki.ai)
 - GitHub profile: [github.com/yukiyuki-ai](https://github.com/yukiyuki-ai)
 - X: [@Yukiiiiiya](https://x.com/Yukiiiiiya)
-
