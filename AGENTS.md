@@ -15,14 +15,18 @@
 | `competitiveresearch.html` | `https://yukiyuki.ai/competitiveresearch` | 竞品研究 |
 | `founderaicoach.html` | `https://yukiyuki.ai/founderaicoach` | Founder AI Coach |
 | `stagedistiller.html` | `https://yukiyuki.ai/stagedistiller` | Stage Distiller 阶段诊断（外部开源 skill 展示页） |
+| `founderip.html` | `https://yukiyuki.ai/founderip` | Founder IP hub |
 | `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
 | `founderip/foundercontentos.html` | `https://yukiyuki.ai/founderip/foundercontentos` | Founder Content OS |
 | `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
 | `subscriptionrecovery/reddit.html` | `https://yukiyuki.ai/subscriptionrecovery/reddit` | Subscription Recovery Reddit 分析 |
 | `vibeknow/calculator.html` | `https://yukiyuki.ai/vibeknow/calculator` | Vibeknow 计算器 |
-| `vibeknow/reddit.html` | `https://yukiyuki.ai/vibeknow/reddit` | Vibeknow Reddit 分析 |
 | `anytoken/calculator.html` | `https://yukiyuki.ai/anytoken/calculator` | Anytoken 计算器 |
-| `anytoken/reddit.html` | `https://yukiyuki.ai/anytoken/reddit` | Anytoken Reddit 分析 |
+| `anytoken/gtm.html` | `https://yukiyuki.ai/anytoken/gtm` | Anytoken GTM 看板 |
+| `anytoken/reports/helicone.html` | `https://yukiyuki.ai/anytoken/reports/helicone` | Anytoken Helicone 竞品调研 |
+| `anytoken/reports/litellm.html` | `https://yukiyuki.ai/anytoken/reports/litellm` | Anytoken LiteLLM 竞品调研 |
+| `anytoken/reports/openrouter.html` | `https://yukiyuki.ai/anytoken/reports/openrouter` | Anytoken OpenRouter 竞品调研 |
+| `anytoken/reports/portkey.html` | `https://yukiyuki.ai/anytoken/reports/portkey` | Anytoken Portkey 竞品调研 |
 
 ### 命名约定
 

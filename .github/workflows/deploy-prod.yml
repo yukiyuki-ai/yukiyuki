@@ -34,6 +34,7 @@ jobs:
             --include='*.mjs' \
             --include='*.jpg' --include='*.jpeg' --include='*.png' \
             --include='*.gif' --include='*.webp' --include='*.svg' --include='*.ico' \
+            --include='*.xml' --include='*.txt' \
             --include='*.pdf' --include='*.xlsx' --include='*.xls' \
             --include='*.woff' --include='*.woff2' \
             --exclude='*' \
