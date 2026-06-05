@@ -1,22 +1,33 @@
-# Yuki
+# yukiyuki.ai
 
-I distill GTM, research, and founder-facing judgment into AI-native workflows.
+Public index for [yukiyuki.ai](https://yukiyuki.ai): my personal site, Founder AI Coach, and AI-native workflows for founders and operators.
 
-Currently building two tracks:
+This repo points to the current public surface of my work. It is not a generic portfolio and it is not a developer resume. It is a front door for the ideas, tools, and field work I am building around market signal, GTM judgment, content systems, and founder decision-making.
 
-## Distilled Yuki
+## Current public tracks
 
-AI skills and workflows for Founder IP, Competitive Research, Operating Models, and Reddit Insight Mining.
+| Track | What it is |
+| --- | --- |
+| [Founder AI Coach](https://yukiyuki.ai/founderaicoach) | A stage-aware system for founders and operators: diagnosis, evidence gaps, stage-matched action, and review loops |
+| [Founder Content OS](https://yukiyuki.ai/founderip/foundercontentos) | A Codex-powered content operating system for founders who want to turn judgment into repeatable publishing |
+| AI workflows for operators | Competitive research, Reddit signals, content strategy, market signal discovery, and GTM action planning |
+| [Money in Motion](https://moneyinmotion.xyz) | Media and signal around stablecoin payments, on-chain finance, and the AI economy |
+| [Stablehunter.ai](https://stablehunter.ai) | Market intelligence for Web3, AI, payments, stablecoins, and on-chain opportunities |
+| [Stablehunter.com](https://stablehunter.com) | Navigation site for stablecoin and on-chain finance resources |
 
-This is where messy market judgment gets turned into reusable tools.
+## What this is for
 
-## StableHunter Signal
+I use this GitHub account to make parts of my own operating system public:
 
-AI × Web3 × Payment signals from StableHunter.ai.
+- reusable workflows
+- field-tested research patterns
+- founder-facing AI skills
+- public proof of work
+- experiments that may become tools
 
-Tracking where AI agents, stablecoins, payment rails, and financial infrastructure begin to converge.
+## Links
 
----
+- Personal site: [yukiyuki.ai](https://yukiyuki.ai)
+- GitHub profile: [github.com/yukiyuki-ai](https://github.com/yukiyuki-ai)
+- X: [@Yukiiiiiya](https://x.com/Yukiiiiiya)
 
-Website: https://yukiyuki.ai  
-StableHunter: https://stablehunter.ai
