@@ -3,687 +3,1404 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Founder Content OS for Codex | yukiyuki.ai</title>
-  <meta name="description" content="用 Codex 搭一套属于你的 Founder Content OS：30 分钟完成定位、受众、内容支柱和第一组选题。">
-  <meta name="theme-color" content="#F6F2E8">
+  <title>Founder Content OS Skill | yukiyuki.ai</title>
+  <meta name="description" content="Founder Content OS 是一套给 Codex 用的 Founder IP skill，帮助 founder 做定位、选题、共写、复用和发布前质量检查。">
+  <meta name="theme-color" content="#F6F7F9">
   <style>
     :root {
-      --paper: #f6f2e8;
-      --ink: #151515;
-      --muted: #66615a;
-      --line: #d8d0c2;
-      --panel: #fffdf7;
-      --warm: #ece2d1;
-      --blue: #245bbd;
-      --green: #16745c;
-      --red: #b43b32;
-      --max: 1120px;
-      --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+      --bg: #F6F7F9;
+      --bg-deep: #EEF0F4;
+      --surface: #FFFFFF;
+      --ink: #11151C;
+      --ink-soft: #3B434E;
+      --muted: #626C7A;
+      --faint: #99A1AD;
+      --line: #E4E7ED;
+      --line-strong: #D2D7E0;
+      --accent: #C98322;
+      --accent-strong: #A5681A;
+      --accent-soft: #F7E9CF;
+      --content: 1080px;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
+      min-height: 100vh;
       color: var(--ink);
-      background:
-        linear-gradient(90deg, rgba(21, 21, 21, 0.035) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(21, 21, 21, 0.03) 1px, transparent 1px),
-        var(--paper);
-      background-size: 34px 34px;
       font-family: var(--sans);
+      background: var(--bg);
       letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: var(--blue);
-      text-decoration: none;
-      text-underline-offset: 3px;
-    }
-
-    a:hover { text-decoration: underline; }
+    a { color: inherit; text-decoration: none; }
+    button { border: 0; font: inherit; color: inherit; cursor: pointer; background: none; }
+    h1, h2, h3, p { margin-top: 0; }
+    ::selection { background: var(--accent-soft); color: var(--accent-strong); }
 
     .shell {
-      width: min(calc(100% - 32px), var(--max));
+      width: min(calc(100% - 40px), var(--content));
       margin: 0 auto;
     }
 
+    .page { padding: 10px 0 80px; }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(31, 42, 68, 0.06) 1.3px, transparent 1.4px);
+      background-size: 22px 22px;
+    }
+
+    .aurora {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 760px;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .aurora .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(74px);
+      will-change: transform;
+    }
+
+    .glow-1 {
+      width: 540px;
+      height: 540px;
+      left: -90px;
+      top: -160px;
+      background: radial-gradient(circle at 50% 50%, rgba(212, 140, 40, 0.30), transparent 68%);
+      animation: driftOne 28s ease-in-out infinite;
+    }
+
+    .glow-2 {
+      width: 470px;
+      height: 470px;
+      right: -70px;
+      top: -70px;
+      background: radial-gradient(circle at 50% 50%, rgba(240, 190, 110, 0.24), transparent 70%);
+      animation: driftTwo 34s ease-in-out infinite;
+    }
+
+    .glow-3 {
+      width: 430px;
+      height: 430px;
+      left: 40%;
+      top: 150px;
+      background: radial-gradient(circle at 50% 50%, rgba(235, 170, 80, 0.16), transparent 72%);
+      animation: driftThree 40s ease-in-out infinite;
+    }
+
+    @keyframes driftOne {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(46px, 34px) scale(1.12); }
+    }
+
+    @keyframes driftTwo {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-36px, 26px) scale(1.08); }
+    }
+
+    @keyframes driftThree {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -26px) scale(1.1); }
+    }
+
+    .bg-marks {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 940px;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bmark {
+      position: absolute;
+      color: var(--accent);
+      opacity: 0.08;
+    }
+
+    .bmark .mark { width: 100%; height: 100%; }
+    .bmark-1 { width: 210px; height: 210px; right: 4%; top: 92px; animation: markFloatOne 32s ease-in-out infinite; }
+    .bmark-2 { width: 156px; height: 156px; left: 63%; top: 540px; color: #2B3550; opacity: 0.06; animation: markFloatTwo 40s ease-in-out infinite; }
+    .bmark-3 { width: 124px; height: 124px; left: 2%; top: 624px; animation: markFloatThree 46s ease-in-out infinite; }
+
+    @keyframes markFloatOne {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(24px) rotate(9deg); }
+    }
+
+    @keyframes markFloatTwo {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(-7deg); }
+    }
+
+    @keyframes markFloatThree {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(18px) rotate(6deg); }
+    }
+
+    .mark { display: block; color: currentColor; }
+    .mark .ln { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .mark .dot, .mark .seed { fill: currentColor; }
+    .mark .cheek { fill: #F0B7C6; }
+
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 247, 249, 0.72);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 220ms ease, background-color 220ms ease;
+    }
+
+    .topbar.is-stuck {
+      border-bottom-color: var(--line);
+      background: rgba(246, 247, 249, 0.88);
+    }
+
+    .topbar-inner {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 20px 0;
-      color: var(--muted);
-      font-size: 14px;
+      gap: 20px;
+      padding: 15px 0;
     }
 
-    .brand {
-      color: var(--ink);
-      font-weight: 800;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 14px;
-    }
-
-    .nav a { color: var(--muted); }
-
-    .hero {
-      min-height: clamp(580px, 84vh, 780px);
-      display: grid;
-      align-items: center;
-      padding: 36px 0 62px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 420px);
-      gap: clamp(32px, 6vw, 72px);
-      align-items: center;
-    }
-
-    .eyebrow {
+    .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 680;
+      color: var(--ink);
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      background: var(--red);
+    .wordmark .logo-mark {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      color: var(--ink);
+      transition: transform 200ms ease, color 160ms ease;
     }
 
-    h1, h2, h3, p { margin-top: 0; }
+    .wordmark .logo-mark .mark { width: 100%; height: 100%; }
+    .wordmark:hover .logo-mark { transform: rotate(-8deg); color: var(--accent-strong); }
 
-    h1 {
-      max-width: 850px;
-      margin-bottom: 24px;
-      font-family: var(--serif);
-      font-size: clamp(42px, 7vw, 82px);
+    .topnav {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 560;
+      color: var(--muted);
+    }
+
+    .topnav a { transition: color 140ms ease; white-space: nowrap; line-height: 1; }
+    .topnav a:hover,
+    .topnav a:focus-visible { outline: none; color: var(--ink); }
+
+    .nav-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+      color: var(--faint);
+    }
+
+    .lang-button {
+      color: var(--faint);
+      font-weight: 560;
       line-height: 1;
-      font-weight: 700;
+      transition: color 140ms ease;
+    }
+
+    .lang-button:hover,
+    .lang-button:focus-visible { outline: none; color: var(--ink); }
+    .lang-button.is-active { color: var(--accent); font-weight: 700; }
+
+    main { display: block; }
+    section { scroll-margin-top: 84px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.52fr);
+      gap: clamp(34px, 6vw, 72px);
+      align-items: end;
+      padding: 34px 0 92px;
+    }
+
+    .eyebrow,
+    .section-kicker,
+    .label {
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 640;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      max-width: 14ch;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1.04;
       letter-spacing: 0;
+      font-weight: 720;
+      color: var(--ink);
     }
 
-    h2 {
-      margin-bottom: 16px;
-      font-family: var(--serif);
-      font-size: clamp(30px, 4.2vw, 52px);
-      line-height: 1.08;
-      letter-spacing: 0;
+    .hero h1 .accent {
+      color: var(--accent);
+      background: linear-gradient(100deg, var(--accent) 0%, #E9B25A 42%, var(--accent) 78%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      animation: accentShimmer 7s ease-in-out infinite;
     }
 
-    h3 {
-      margin-bottom: 8px;
-      font-size: 19px;
-      letter-spacing: 0;
+    @keyframes accentShimmer {
+      0%, 100% { background-position: 0% 0; }
+      50% { background-position: 100% 0; }
     }
 
-    .subtitle {
-      max-width: 760px;
-      color: #383633;
-      font-size: clamp(18px, 2.1vw, 23px);
-      line-height: 1.72;
+    .hero-lead {
+      max-width: 54ch;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.62;
+      font-weight: 460;
     }
 
-    .hero-note {
-      margin-top: 28px;
-      padding: 18px 20px;
-      border-left: 5px solid var(--green);
-      background: rgba(255, 253, 247, 0.78);
-      color: #31302d;
-      font-size: 17px;
-      line-height: 1.76;
-    }
-
-    .actions {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 10px;
+      margin-top: 34px;
     }
 
     .button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 18px;
-      border: 1px solid var(--ink);
-      color: #fff;
-      background: var(--ink);
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .button.secondary {
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 19px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
       color: var(--ink);
-      background: transparent;
+      font-size: 14px;
+      font-weight: 620;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, transform 140ms ease;
     }
 
-    .snapshot {
-      padding: 16px;
-      border: 1px solid #b9ad9c;
-      background: rgba(255, 253, 247, 0.74);
-      box-shadow: 12px 12px 0 rgba(21, 21, 21, 0.08);
+    .button:hover,
+    .button:focus-visible {
+      outline: none;
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--accent-strong);
     }
 
-    .snapshot-title {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
+    .button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .button.primary:hover,
+    .button.primary:focus-visible {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.72);
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(22, 28, 38, 0.07);
+    }
+
+    .panel-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 20px;
       border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
+    }
+
+    .panel-row:last-child { border-bottom: 0; }
+
+    .panel-row .idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 640;
+      letter-spacing: 0.08em;
+      color: var(--faint);
       text-transform: uppercase;
     }
 
-    .result-list {
-      display: grid;
-      gap: 10px;
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
+    .panel-row strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 650;
     }
 
-    .result-list li {
-      display: grid;
-      grid-template-columns: 30px minmax(0, 1fr);
-      gap: 12px;
-      padding: 12px;
+    .panel-row span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .action-panel {
+      padding: clamp(22px, 4vw, 34px);
       border: 1px solid var(--line);
-      background: var(--panel);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: 0 18px 48px rgba(22, 28, 38, 0.05);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-button {
+      min-height: 38px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 620;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+
+    .tab-button:hover,
+    .tab-button:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .tab-button.is-active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+
+    .tab-panel h3 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.8vw, 30px);
+      line-height: 1.16;
+      letter-spacing: 0;
+      font-weight: 680;
+    }
+
+    .tab-panel p {
+      max-width: 680px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.66;
+      font-weight: 440;
+    }
+
+    .tab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .block {
+      padding: 80px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.12;
+      letter-spacing: 0;
+      font-weight: 680;
+    }
+
+    .section-subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.64;
+      font-weight: 440;
+    }
+
+    .why-text {
+      max-width: 790px;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(19px, 2.4vw, 26px);
+      line-height: 1.5;
+      font-weight: 480;
+    }
+
+    .why-text .dim { color: var(--faint); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      min-height: 168px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .card .idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 640;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.22;
+      letter-spacing: 0;
+      font-weight: 620;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 440;
+    }
+
+    .flow {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 62px 220px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 24px;
+      padding: 24px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .flow-step .num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 640;
+      color: var(--accent);
+    }
+
+    .flow-step h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+      letter-spacing: 0;
+      font-weight: 600;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 440;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .file-list li {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.45fr) minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .file-list code {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 620;
+      overflow-wrap: anywhere;
+    }
+
+    .file-list span {
       color: var(--muted);
       font-size: 14px;
       line-height: 1.58;
     }
 
-    .num {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      color: #fff;
-      background: var(--ink);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    main { padding: 54px 0 78px; }
-
-    .section {
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      gap: clamp(24px, 5vw, 64px);
-      padding: 46px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-label {
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .lead {
-      max-width: 760px;
-      color: #383633;
-      font-size: 19px;
-      line-height: 1.78;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .card {
-      min-height: 138px;
-      padding: 20px;
+    .note {
+      padding: 24px;
       border: 1px solid var(--line);
-      background: var(--panel);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
     }
 
-    .card p,
-    .stack li,
-    .checklist li {
+    .note p {
+      margin: 0;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.68;
+      font-size: 14px;
+      line-height: 1.66;
     }
 
-    .stack {
-      display: grid;
-      gap: 12px;
-      padding: 0;
-      margin: 22px 0 0;
-      list-style: none;
-    }
-
-    .stack li {
-      padding: 16px 18px;
-      border-left: 5px solid var(--blue);
-      background: rgba(255, 253, 247, 0.82);
-    }
-
-    .stack strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink);
-      font-size: 16px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .step {
-      padding: 20px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-    }
-
-    .step b {
-      display: block;
-      margin-bottom: 12px;
-      color: var(--green);
-      font-size: 13px;
-      text-transform: uppercase;
-    }
-
-    .step span {
-      display: block;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
+    .note strong { color: var(--ink); }
 
     .prompt-block {
-      margin-top: 20px;
-      border: 1px solid #b9ad9c;
-      background: var(--panel);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
     }
 
     .prompt-head {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--line);
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 640;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .copy-btn {
-      border: 1px solid var(--ink);
-      background: transparent;
+      min-height: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
       color: var(--ink);
-      cursor: pointer;
-      font: inherit;
+      font-family: var(--sans);
       font-size: 12px;
-      font-weight: 800;
-      padding: 5px 10px;
+      font-weight: 620;
+      transition: border-color 140ms ease, color 140ms ease;
     }
 
-    .prompt-block pre,
-    .code {
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    pre {
       margin: 0;
-      padding: 16px;
+      padding: 18px;
       overflow-x: auto;
       white-space: pre-wrap;
-      font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--ink-soft);
+      font: 13px/1.62 var(--mono);
     }
 
-    .prompt-block pre {
-      color: #222;
+    .closing {
+      padding: clamp(30px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
     }
 
-    .code {
-      margin-top: 22px;
-      border: 1px solid #b9ad9c;
-      background: #151515;
-      color: #f7f4ec;
+    .closing h2 {
+      max-width: 20ch;
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.16;
+      letter-spacing: 0;
+      font-weight: 680;
     }
 
-    .checklist {
-      columns: 2;
-      column-gap: 28px;
-      padding-left: 18px;
-      margin-top: 18px;
-    }
-
-    .cta {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 20px;
-      align-items: center;
-      margin-top: 26px;
-      padding: 22px;
-      border: 1px solid #b9ad9c;
-      background: var(--warm);
-    }
-
-    .cta p {
+    .closing p {
+      max-width: 660px;
       margin: 0;
-      color: #383633;
-      line-height: 1.65;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.66;
+      font-weight: 440;
     }
 
-    footer {
-      padding: 30px 0 46px;
-      color: var(--muted);
+    .site-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--faint);
       font-size: 13px;
     }
 
-    @media (max-width: 860px) {
-      .topbar,
-      .hero-grid,
-      .section,
-      .cta {
+    .footer-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-sign .mark {
+      width: 26px;
+      height: 26px;
+      transform-origin: 50% 72%;
+      transition: color 160ms ease;
+    }
+
+    .footer-sign:hover { color: var(--ink); }
+    .footer-sign:hover .mark-pig { animation: pigWiggle 700ms ease-in-out; color: var(--accent); }
+
+    @keyframes pigWiggle {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-8deg); }
+      60% { transform: rotate(8deg); }
+    }
+
+    .hero > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    body.is-loaded .hero > * { opacity: 1; transform: none; }
+    body.is-loaded .hero-copy { transition-delay: 0.1s; }
+    body.is-loaded .hero-panel { transition-delay: 0.26s; }
+
+    .reveal,
+    .card,
+    .flow-step {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible,
+    .is-visible .card,
+    .is-visible .flow-step {
+      opacity: 1;
+      transform: none;
+    }
+
+    .is-visible .card:nth-child(2),
+    .is-visible .flow-step:nth-child(2) { transition-delay: 0.07s; }
+    .is-visible .card:nth-child(3),
+    .is-visible .flow-step:nth-child(3) { transition-delay: 0.14s; }
+    .is-visible .card:nth-child(4),
+    .is-visible .flow-step:nth-child(4) { transition-delay: 0.21s; }
+    .is-visible .card:nth-child(5),
+    .is-visible .flow-step:nth-child(5) { transition-delay: 0.28s; }
+    .is-visible .card:nth-child(6) { transition-delay: 0.35s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+      .hero > *, .reveal, .card, .flow-step,
+      .reveal.is-visible, .is-visible .card, .is-visible .flow-step {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .card-grid {
         grid-template-columns: 1fr;
       }
 
-      .nav { justify-content: flex-start; }
+      .hero { align-items: start; }
+      .flow-step { grid-template-columns: 44px 1fr; row-gap: 6px; }
+      .flow-step p { grid-column: 2; }
+    }
 
-      .hero { min-height: auto; }
-
-      .grid,
-      .steps {
+    @media (max-width: 640px) {
+      .shell { width: min(calc(100% - 32px), var(--content)); }
+      .page { padding-top: 20px; }
+      .block { padding: 58px 0; }
+      .hero {
+        gap: 24px;
+        padding: 10px 0 34px;
+      }
+      .hero h1 {
+        max-width: 12ch;
+        font-size: 44px;
+      }
+      .hero-lead {
+        margin-top: 18px;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .cta-row {
+        margin-top: 22px;
+      }
+      .hero-panel {
+        display: none;
+        border-radius: var(--radius-md);
+      }
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 15px; }
+      .topnav { gap: 14px; }
+      .lang-toggle { padding-left: 0; border-left: 0; }
+      .tab-list { align-items: stretch; flex-direction: column; }
+      .tab-button { width: 100%; }
+      .file-list li {
         grid-template-columns: 1fr;
+        gap: 8px;
       }
-
-      .checklist {
-        columns: 1;
+      .panel-row {
+        padding: 14px 16px;
       }
+      .prompt-head { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <header class="shell">
-    <div class="topbar">
-      <a class="brand" href="/">yukiyuki.ai</a>
-      <nav class="nav" aria-label="Page navigation">
-        <a href="#fit">Fit</a>
-        <a href="#start">Start</a>
-        <a href="#steps">Steps</a>
-        <a href="#advanced">Advanced</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+    <span class="glow glow-3"></span>
+  </div>
+  <div class="bg-marks" aria-hidden="true">
+    <span class="bmark bmark-1">
+      <svg class="mark" viewBox="0 0 48 48">
+        <g class="ln">
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(0 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(45 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(90 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(135 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(180 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(225 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(270 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(315 24 24)"/>
+        </g>
+        <circle class="seed" cx="24" cy="24" r="6"/>
+      </svg>
+    </span>
+    <span class="bmark bmark-2">
+      <svg class="mark" viewBox="0 0 64 64">
+        <path class="ln" d="M20 21 C15 10 25 10 27 20 Z"/>
+        <path class="ln" d="M44 21 C49 10 39 10 37 20 Z"/>
+        <ellipse class="ln" cx="32" cy="36" rx="21" ry="18"/>
+        <circle class="dot" cx="25" cy="33" r="2.1"/>
+        <circle class="dot" cx="39" cy="33" r="2.1"/>
+        <ellipse class="ln" cx="32" cy="41" rx="9.5" ry="7"/>
+        <circle class="dot" cx="29" cy="41" r="1.5"/>
+        <circle class="dot" cx="35" cy="41" r="1.5"/>
+      </svg>
+    </span>
+    <span class="bmark bmark-3">
+      <svg class="mark" viewBox="0 0 48 48">
+        <g class="ln">
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(0 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(45 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(90 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(135 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(180 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(225 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(270 24 24)"/>
+          <ellipse cx="24" cy="9" rx="2.6" ry="6" transform="rotate(315 24 24)"/>
+        </g>
+        <circle class="seed" cx="24" cy="24" r="6"/>
+      </svg>
+    </span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="/"><span class="logo-mark" aria-hidden="true"><svg class="mark" viewBox="0 0 64 64"><path class="ln" d="M20 21 C15 10 25 10 27 20 Z"/><path class="ln" d="M44 21 C49 10 39 10 37 20 Z"/><ellipse class="ln" cx="32" cy="36" rx="21" ry="18"/><circle class="cheek" cx="18" cy="41" r="3.4"/><circle class="cheek" cx="46" cy="41" r="3.4"/><circle class="dot" cx="25" cy="33" r="2.1"/><circle class="dot" cx="39" cy="33" r="2.1"/><ellipse class="ln" cx="32" cy="41" rx="9.5" ry="7"/><circle class="dot" cx="29" cy="41" r="1.5"/><circle class="dot" cx="35" cy="41" r="1.5"/></svg></span>yukiyuki.ai</a>
+      <nav class="topnav" aria-label="Founder Content OS navigation">
+        <span class="nav-links">
+          <a href="#why" data-i18n="navWhy">为什么</a>
+          <a href="#setup" data-i18n="navSetup">怎么跑通</a>
+          <a href="#workflows" data-i18n="navWorkflows">流程</a>
+          <a href="#package" data-i18n="navPackage">包里有什么</a>
+          <a href="#start" data-i18n="navStart">开始使用</a>
+        </span>
+        <span class="lang-toggle" aria-label="Language">
+          <button class="lang-button is-active" type="button" data-lang="zh">中文</button>
+          <span aria-hidden="true">/</span>
+          <button class="lang-button" type="button" data-lang="en">EN</button>
+        </span>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="shell hero-grid">
-      <div>
-        <div class="eyebrow">Codex Starter Kit / Founder IP</div>
-        <h1>用 Codex 搭一套属于你的 Founder Content OS</h1>
-        <p class="subtitle">
-          30 分钟完成定位、受众、内容支柱和第一组选题，让你的行业判断开始稳定变成内容。
-        </p>
-        <div class="hero-note">
-          适合有观点、有行业经验，但缺少稳定内容流程的 founder。不是 AI 代写，而是让 Codex 帮你把判断力整理成可持续输出的系统。
+  <div class="shell page">
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">给 Codex 用的 Founder IP Skill</p>
+          <h1><span class="accent">Founder</span> Content OS</h1>
+          <p class="hero-lead" data-i18n="heroLead">一套给 Codex 用的内容工作流，帮 founder 把散落在会议、聊天和脑子里的判断，整理成可持续输出的内容系统。</p>
+          <div class="cta-row">
+            <a class="button primary" href="https://github.com/Stablehunter/yukiyuki/releases/latest/download/founder-contentos.zip" target="_blank" rel="noreferrer"><span data-i18n="heroPrimary">下载 Skill</span><span aria-hidden="true">↗</span></a>
+            <a class="button" href="#start" data-i18n="heroSecondary">复制 Prompt</a>
+          </div>
         </div>
-        <div class="actions">
-          <a class="button" href="#start">复制启动 Prompt</a>
-          <a class="button secondary" href="#fit">先看适不适合</a>
-        </div>
-      </div>
 
-      <aside class="snapshot" aria-label="What you will get">
-        <div class="snapshot-title">
-          <span>After 30 Minutes</span>
-          <span>Output</span>
+        <aside class="hero-panel" aria-label="Skill summary">
+          <div class="panel-row">
+            <span class="idx" data-i18n="panelNameLabel">名字</span>
+            <div><strong>founder-contentos</strong><span data-i18n="panelNameText">文件夹名保留成这个，安装和调用都更清楚。</span></div>
+          </div>
+          <div class="panel-row">
+            <span class="idx" data-i18n="panelUseLabel">适合</span>
+            <div><strong data-i18n="panelUseTitle">Founder IP 与内容流程</strong><span data-i18n="panelUseText">不是 AI 代写器，也不是自动发帖工具。</span></div>
+          </div>
+          <div class="panel-row">
+            <span class="idx" data-i18n="panelPrincipleLabel">原则</span>
+            <div><strong data-i18n="panelPrincipleTitle">先定位，再找信号，再写稿。</strong><span data-i18n="panelPrincipleText">发布要放在判断、匹配度和质量检查之后。</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="start" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="startKicker">开始使用</p>
+          <h2 class="section-title" data-i18n="startTitle">开始试用</h2>
+          <p class="section-subtitle" data-i18n="startSubtitle">选择一个入口：复制第一段 Prompt、下载安装包，或者提交安装问题。</p>
         </div>
-        <ul class="result-list">
-          <li><span class="num">01</span><span>一句清楚的 founder positioning。</span></li>
-          <li><span class="num">02</span><span>目标读者和 non-audience 定义。</span></li>
-          <li><span class="num">03</span><span>3-5 个内容支柱和拒绝标准。</span></li>
-          <li><span class="num">04</span><span>信息源、关键词和信号过滤规则。</span></li>
-          <li><span class="num">05</span><span>第一组选题方向和下一步共写流程。</span></li>
+        <div class="action-panel">
+          <div class="tab-list" role="tablist" aria-label="Founder Content OS actions">
+            <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-prompt" id="tab-button-prompt" data-tab="prompt" data-i18n="tabPrompt">复制第一段 Prompt</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="tab-download" id="tab-button-download" data-tab="download" data-i18n="tabDownload">下载安装包</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="tab-feedback" id="tab-button-feedback" data-tab="feedback" data-i18n="tabFeedback">反馈入口</button>
+          </div>
+
+          <div class="tab-panel is-active" role="tabpanel" id="tab-prompt" aria-labelledby="tab-button-prompt" data-tab-panel="prompt">
+            <h3 data-i18n="promptTabTitle">复制到 Codex 里开始第一轮。</h3>
+            <p data-i18n="promptTabText">适合已经安装好 skill 的用户。Codex 会先问问题，不会直接开始写稿。</p>
+            <div class="prompt-block" style="margin-top: 18px;">
+              <div class="prompt-head">
+                <span data-i18n="firstPromptHead">推荐第一段 Prompt</span>
+                <button class="copy-btn" type="button" data-copy="first-prompt" data-i18n="copyButton">复制</button>
+              </div>
+              <pre id="first-prompt" data-prompt="firstPrompt">Use $founder-contentos 来帮我做个人 IP 定位校准。请先问我最少但必要的问题，定义我的 positioning、目标读者、内容支柱、anti-goals 和 voice。一次只问一个问题，最后把我的内容策略总结成一页。</pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-download" aria-labelledby="tab-button-download" data-tab-panel="download">
+            <h3 data-i18n="downloadTabTitle">下载 founder-contentos.zip</h3>
+            <p data-i18n="downloadTabText">安装包托管在 GitHub Release。每次下载都会记录在 release asset 的 download count 里。</p>
+            <div class="tab-actions">
+              <a class="button primary" href="https://github.com/Stablehunter/yukiyuki/releases/latest/download/founder-contentos.zip" target="_blank" rel="noreferrer" data-i18n="downloadButton">下载 zip</a>
+              <a class="button" href="https://github.com/Stablehunter/yukiyuki/releases/latest" target="_blank" rel="noreferrer" data-i18n="releaseButton">查看 Release</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-feedback" aria-labelledby="tab-button-feedback" data-tab-panel="feedback">
+            <h3 data-i18n="feedbackTabTitle">安装失败或用完一轮，可以直接反馈。</h3>
+            <p data-i18n="feedbackTabText">反馈入口放在 GitHub Issues。最有用的信息是：是否加载成功、放到了哪个目录、第一轮输出哪里有帮助、哪里太泛。</p>
+            <div class="tab-actions">
+              <a class="button primary" href="https://github.com/Stablehunter/yukiyuki/issues/new?title=founder-contentos%20feedback" target="_blank" rel="noreferrer" data-i18n="feedbackButton">提交反馈</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="whyKicker">为什么需要它</p>
+          <h2 class="section-title" data-i18n="whyTitle">大多数 founder 的内容问题，不是不会写。</h2>
+        </div>
+        <p class="why-text"><span data-i18n="whyTextMain">真正难的是：你希望别人反复把你和什么问题联系起来；内容应该吸引谁、过滤谁；哪些想法值得署上你的名字。</span> <span class="dim" data-i18n="whyTextDim">Founder Content OS 给 Codex 一套稳定流程，让它帮你整理判断、找选题、共写和复盘，但不把你的声音压成一篇普通 AI 文。</span></p>
+      </section>
+
+      <section id="setup" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="setupKicker">怎么跑通</p>
+          <h2 class="section-title" data-i18n="setupTitle">怎么跑通？五步完成第一次使用。</h2>
+          <p class="section-subtitle" data-i18n="setupSubtitle">这不是一个网页工具。它是一个放进 Codex 本地 skills 目录的文件夹。装好以后，你需要在 Codex 里用 <code>$founder-contentos</code> 点名调用它。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="num">01</span>
+            <h3 data-i18n="setup1Title">拿到 skill 包</h3>
+            <p data-i18n="setup1Text">下载或收到 <code>founder-contentos.zip</code>，先解压。你最后需要的是一个叫 <code>founder-contentos</code> 的文件夹。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">02</span>
+            <h3 data-i18n="setup2Title">放进 Codex skills 目录</h3>
+            <p data-i18n="setup2Text">在 Mac 上，通常是 <code>~/.codex/skills/</code>。把整个 <code>founder-contentos</code> 文件夹复制进去，不要只复制里面的 <code>SKILL.md</code>。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">03</span>
+            <h3 data-i18n="setup3Title">重新打开 Codex</h3>
+            <p data-i18n="setup3Text">安装后开一个新的 Codex 对话，或者重启 Codex，让它重新读取本地 skills。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">04</span>
+            <h3 data-i18n="setup4Title">先做安装检查</h3>
+            <p data-i18n="setup4Text">如果 Codex 提示找不到 skill，通常是文件夹位置不对，或者装好后没有重新打开 Codex。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">05</span>
+            <h3 data-i18n="setup5Title">再跑第一轮定位</h3>
+            <p data-i18n="setup5Text">检查通过后，再让它问你定位、受众、内容支柱和语气。第一次的目标不是发文，而是建立你的内容底层规则。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflows" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="workflowsKicker">它做什么</p>
+          <h2 class="section-title" data-i18n="workflowsTitle">从定位到复盘，一套小而清楚的工作流。</h2>
+          <p class="section-subtitle" data-i18n="workflowsSubtitle">当你想让 Codex 帮你做个人定位、选题判断、素材整理、共写、改稿、复用或发布后复盘时，用这个 skill。</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <span class="idx">01</span>
+            <h3 data-i18n="card1Title">IP 定位校准</h3>
+            <p data-i18n="card1Text">先弄清楚你是谁、想被谁记住、希望吸引谁、拒绝吸引谁，以及哪些主题值得反复讲。</p>
+          </article>
+          <article class="card">
+            <span class="idx">02</span>
+            <h3 data-i18n="card2Title">选题雷达</h3>
+            <p data-i18n="card2Text">把链接、笔记、对话、产品发布和市场信号先整理成 topic cards，而不是一上来就写正文。</p>
+          </article>
+          <article class="card">
+            <span class="idx">03</span>
+            <h3 data-i18n="card3Title">共写 Brief</h3>
+            <p data-i18n="card3Text">先追问几个关键问题，提炼你的真实判断、个人触发点和读者问题，再进入长文草稿。</p>
+          </article>
+          <article class="card">
+            <span class="idx">04</span>
+            <h3 data-i18n="card4Title">质量检查</h3>
+            <p data-i18n="card4Text">检查这篇内容是否符合定位、有没有原创判断、对读者是否有用、事实是否需要核对、语气是否像你。</p>
+          </article>
+          <article class="card">
+            <span class="idx">05</span>
+            <h3 data-i18n="card5Title">内容复用</h3>
+            <p data-i18n="card5Text">只有在核心内容确认后，才改写成 X、LinkedIn、newsletter、短视频或归档版本。</p>
+          </article>
+          <article class="card">
+            <span class="idx">06</span>
+            <h3 data-i18n="card6Title">发布后复盘</h3>
+            <p data-i18n="card6Text">看真正有价值的反馈：评论、收藏、DM、机会和高质量读者信号，再决定系统要不要更新。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="process" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="processKicker">运行顺序</p>
+          <h2 class="section-title" data-i18n="processTitle">这套 skill 最重要的价值，是让 Codex 不要跑偏。</h2>
+        </div>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="num">00</span>
+            <h3 data-i18n="step0Title">IP Strategy Layer</h3>
+            <p data-i18n="step0Text">先读本地说明和已有笔记，不从记忆里猜你的受众、账号或发布目标。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">01</span>
+            <h3 data-i18n="step1Title">Signal / Source Collection</h3>
+            <p data-i18n="step1Text">素材先被总结、分类和判断价值，不把每条信息都硬拗成一篇内容。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">02</span>
+            <h3 data-i18n="step2Title">Routing Review</h3>
+            <p data-i18n="step2Text">选题会被标记成待确认、通过、暂存或拒绝。只有你选了，才进入后面的写作流程。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">03</span>
+            <h3 data-i18n="step3Title">Draft / Revision</h3>
+            <p data-i18n="step3Text">复杂内容按段落推进，事实、判断和不确定性分开写，不把文章写成一团漂亮但空的 AI 文。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">04</span>
+            <h3 data-i18n="step4Title">Publishing Assistance</h3>
+            <p data-i18n="step4Text">Codex 可以准备标题、开头、标签和发布检查清单，但不会在没有确认时替你发布或排程。</p>
+          </div>
+          <div class="flow-step">
+            <span class="num">05</span>
+            <h3 data-i18n="step5Title">System Learning</h3>
+            <p data-i18n="step5Text">只有反复出现、真的有用的模式，才会进入内容系统；一次性的反应只作为笔记保留。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="package" class="block reveal">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="packageKicker">Skill 包</p>
+          <h2 class="section-title" data-i18n="packageTitle">Founder Content OS 里面有什么。</h2>
+          <p class="section-subtitle"><span data-i18n="packageSubtitleBefore">可转发的文件夹叫</span> <code>founder-contentos</code><span data-i18n="packageSubtitleAfter">。zip 版本是</span> <code>founder-contentos.zip</code><span data-i18n="packageSubtitleEnd">；收到 zip 后，先解压，再安装文件夹。</span></p>
+        </div>
+        <ul class="file-list">
+          <li><code>SKILL.md</code><span data-i18n="file1Text">主流程：定位、选题雷达、素材 intake、路由判断、共写、草稿、质量检查、复用、发布辅助和发布后复盘。</span></li>
+          <li><code>references/positioning-intake.md</code><span data-i18n="file2Text">定位访谈问题：你想被谁记住、目标读者是谁、non-audience 是谁、内容支柱和语气边界是什么。</span></li>
+          <li><code>references/quality-gates.md</code><span data-i18n="file3Text">发布前检查表：定位匹配度、原创判断、读者价值、事实证据、结构、语气和平台适配。</span></li>
+          <li><code>templates/topic-card.md</code><span data-i18n="file4Text">把信号整理成选题卡，先判断为什么值得写，再决定要不要写。</span></li>
+          <li><code>templates/co-writing-brief.md</code><span data-i18n="file5Text">单个选题的共写 brief：核心判断、个人触发点、读者问题、证据、语气和 outline。</span></li>
+          <li><code>templates/post-publish-review.md</code><span data-i18n="file6Text">发布后复盘模板：记录高质量反馈、读者变化、可复用 insight 和后续选题。</span></li>
         </ul>
-      </aside>
-    </div>
-  </section>
+      </section>
 
-  <main class="shell">
-    <section class="section" id="fit">
-      <div class="section-label">Is This For You</div>
-      <div>
-        <h2>如果你有很多判断，但一直没有稳定写出来，这套流程适合你。</h2>
-        <p class="lead">
-          Founder Content OS 不是让你变成内容博主，而是把你已经在客户、投资人、团队和同行交流里反复讲的东西，变成市场能持续看见的表达。
-        </p>
-        <div class="grid">
-          <article class="card">
-            <h3>你经常有观点</h3>
-            <p>你会判断趋势、产品、市场和机会，但这些判断大多停留在聊天、会议或脑子里。</p>
-          </article>
-          <article class="card">
-            <h3>你不想追热点</h3>
-            <p>你不想做搬运号、教程号或情绪号，但希望被正确的人持续看见。</p>
-          </article>
-          <article class="card">
-            <h3>你缺少流程</h3>
-            <p>你不是不会写，而是缺一套从信号、选题、提纲到发布复盘的固定机制。</p>
-          </article>
-          <article class="card">
-            <h3>你愿意保留判断</h3>
-            <p>Codex 可以整理、追问、起草和改写，但最终观点、边界和发布仍然由你决定。</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    </main>
 
-    <section class="section" id="start">
-      <div class="section-label">Start Here</div>
-      <div>
-        <h2>第一步只做一件事：把这段复制给 Codex。</h2>
-        <p class="lead">
-          不要一上来让 Codex 写文章。先让它问你问题，建立你的内容系统。配置清楚后，后面的选题、共写和分发才不会变成泛泛的 AI 内容。
-        </p>
-        <div class="prompt-block">
-          <div class="prompt-head">
-            <span>Prompt 01 / Build My Founder Content OS</span>
-            <button class="copy-btn" type="button" data-copy="start-prompt">Copy</button>
-          </div>
-          <pre id="start-prompt">你现在是我的 Founder Content OS PM。
-
-请不要直接帮我写文章。
-请先通过一轮访谈，帮我建立我的内容系统。
-
-一次只问我一个问题。
-
-目标是在 30 分钟内帮我完成：
-1. 我的定位
-2. 我的目标读者
-3. 我的 non-audience
-4. 我的内容支柱
-5. 我的信息源和关键词
-6. 我的 voice guide
-7. 我的第一组选题方向
-
-请把最后结果整理成这些文件：
-- config/founder-profile.md
-- config/audience.md
-- config/content-pillars.md
-- config/sources.md
-- config/voice.md
-- config/platform-strategy.md
-
-要求：
-- 不要把我包装成泛内容博主。
-- 不要替我编造经历。
-- 不要追热点。
-- 所有规则都要写成以后 Codex 可以读取和执行的格式。
-
-先问我第一个问题：我想被谁记住？</pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="steps">
-      <div class="section-label">How It Runs</div>
-      <div>
-        <h2>第一次跑通，只需要 3 步。</h2>
-        <div class="steps">
-          <div class="step">
-            <b>Step 1 / Define</b>
-            <span>Codex 通过访谈帮你定义定位、目标读者、non-audience、内容支柱和 voice。</span>
-          </div>
-          <div class="step">
-            <b>Step 2 / Find Signals</b>
-            <span>Codex 根据你的领域、信息源和关键词，生成第一批 signal cards 和 topic cards。</span>
-          </div>
-          <div class="step">
-            <b>Step 3 / Co-write</b>
-            <span>你选一个 topic，Codex 先追问，再出 brief、outline 和草稿。你确认后才继续改写和分发。</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="outputs">
-      <div class="section-label">What You Get</div>
-      <div>
-        <h2>跑完第一轮，你会得到一套能继续运行的内容基础设施。</h2>
-        <ul class="stack">
-          <li><strong>Founder Profile</strong>你是谁、想被谁记住、长期回答什么问题、绝不想变成什么。</li>
-          <li><strong>Audience Map</strong>目标读者、non-audience、读者痛点、读者正在做的决策。</li>
-          <li><strong>Content Pillars</strong>3-5 个可持续写 6-12 个月的主题支柱。</li>
-          <li><strong>Source Radar</strong>信息源、关键词、优先账号、排除项和信号判断标准。</li>
-          <li><strong>Voice Guide</strong>什么听起来像你，什么听起来像 AI 或营销号。</li>
-          <li><strong>First Topic Set</strong>第一批可写选题，以及每个选题为什么值得写。</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="prompts">
-      <div class="section-label">Next Prompts</div>
-      <div>
-        <h2>配置完成后，再用这两段。</h2>
-        <div class="prompt-block">
-          <div class="prompt-head">
-            <span>Prompt 02 / Run Topic Radar</span>
-            <button class="copy-btn" type="button" data-copy="radar-prompt">Copy</button>
-          </div>
-          <pre id="radar-prompt">请读取我的 Founder Content OS 配置文件：
-- config/founder-profile.md
-- config/audience.md
-- config/content-pillars.md
-- config/sources.md
-- config/voice.md
-- config/platform-strategy.md
-
-然后帮我跑一次 topic radar。
-
-输出：
-1. 5 个 signal cards
-2. 3 个 topic cards
-3. 每个 topic 的目标读者、核心判断、为什么现在值得写、需要我补充的问题、事实风险
-4. 推荐我最应该写的 1 个主题
-
-规则：
-- 不要追热点。
-- 不要选择会吸引错误受众的话题。
-- 不要开始写正文。
-- 先让我选择 topic。</pre>
-        </div>
-        <div class="prompt-block">
-          <div class="prompt-head">
-            <span>Prompt 03 / Co-write One Topic</span>
-            <button class="copy-btn" type="button" data-copy="cowrite-prompt">Copy</button>
-          </div>
-          <pre id="cowrite-prompt">我选择这个 topic：[粘贴 topic card]
-
-请启动 co-writing workflow。
-
-流程：
-1. 先问我 3-5 个关键问题，一次只问一个。
-2. 提炼我的真实判断、个人触发点和目标读者。
-3. 生成 co-writing brief。
-4. 生成 outline。
-5. 等我确认 outline 后再写初稿。
-
-写作规则：
-- 不要编造我的经历。
-- 不要写成 AI 味很重的文章。
-- 不要为了流量牺牲判断。
-- 事实、判断和猜测要区分清楚。</pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="advanced">
-      <div class="section-label">Advanced</div>
-      <div>
-        <h2>跑通手动流程后，再接自动化。</h2>
-        <p class="lead">
-          自动化不是第一步。先用 Codex 跑通定位、选题和共写，再考虑把 X radar、Lark 推送或定时任务接进来。
-        </p>
-        <pre class="code">foundercontentos/
-  config/
-    founder-profile.md
-    audience.md
-    content-pillars.md
-    sources.md
-    voice.md
-    platform-strategy.md
-  workflows/
-    weekly-radar.md
-    signal-to-post.md
-    longform-co-writing.md
-    repurpose.md
-    review.md
-  templates/
-    signal-card.md
-    topic-card.md
-    co-writing-brief.md
-    quality-review.md
-    repurpose-pack.md
-    post-publish-review.md
-  scripts/
-    x_signal_radar.sh
-    lark_push.sh</pre>
-        <div class="cta">
-          <p>建议顺序：先 Codex 手动跑通一次，再把重复性的信号搜索和推送交给自动化。</p>
-          <a class="button" href="#start">从第一个 Prompt 开始</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="shell">
-    Founder Content OS by yukiyuki.ai. Built for founder-led thinking in public.
-  </footer>
+    <footer class="site-footer">
+      <span class="footer-sign"><svg class="mark mark-pig" viewBox="0 0 64 64" aria-hidden="true"><path class="ln" d="M20 21 C15 10 25 10 27 20 Z"/><path class="ln" d="M44 21 C49 10 39 10 37 20 Z"/><ellipse class="ln" cx="32" cy="36" rx="21" ry="18"/><circle class="cheek" cx="18" cy="41" r="3.4"/><circle class="cheek" cx="46" cy="41" r="3.4"/><circle class="dot" cx="25" cy="33" r="2.1"/><circle class="dot" cx="39" cy="33" r="2.1"/><ellipse class="ln" cx="32" cy="41" rx="9.5" ry="7"/><circle class="dot" cx="29" cy="41" r="1.5"/><circle class="dot" cx="35" cy="41" r="1.5"/></svg>yukiyuki.ai</span>
+      <span data-i18n="footerText">Founder Content OS Skill for Codex</span>
+    </footer>
+  </div>
 
   <script>
+    const translations = {
+      zh: {
+        pageTitle: "Founder Content OS Skill | yukiyuki.ai",
+        metaDescription: "Founder Content OS 是一套给 Codex 用的 Founder IP skill，帮助 founder 做定位、选题、共写、复用和发布前质量检查。",
+        navWhy: "为什么",
+        navSetup: "怎么跑通",
+        navWorkflows: "流程",
+        navPackage: "包里有什么",
+        navStart: "开始使用",
+        heroEyebrow: "给 Codex 用的 Founder IP Skill",
+        heroLead: "一套给 Codex 用的内容工作流，帮 founder 把散落在会议、聊天和脑子里的判断，整理成可持续输出的内容系统。",
+        heroPrimary: "下载 Skill",
+        heroSecondary: "复制 Prompt",
+        panelNameLabel: "名字",
+        panelNameText: "文件夹名保留成这个，安装和调用都更清楚。",
+        panelUseLabel: "适合",
+        panelUseTitle: "Founder IP 与内容流程",
+        panelUseText: "不是 AI 代写器，也不是自动发帖工具。",
+        panelPrincipleLabel: "原则",
+        panelPrincipleTitle: "先定位，再找信号，再写稿。",
+        panelPrincipleText: "发布要放在判断、匹配度和质量检查之后。",
+        whyKicker: "为什么需要它",
+        whyTitle: "大多数 founder 的内容问题，不是不会写。",
+        whyTextMain: "真正难的是：你想让别人记住你什么；你希望吸引什么样的人，又不想吸引什么样的人；哪些判断值得被反复表达，哪些只是临时想法。",
+        whyTextDim: "Founder Content OS 给 Codex 一套顺序，让它先帮你问清楚问题，再整理素材和选题。这样 AI 做的是辅助判断，而不是替你制造一种看起来很顺、但其实很空的表达。",
+        setupKicker: "怎么跑通",
+        setupTitle: "怎么跑通？五步完成第一次使用。",
+        setupSubtitle: "这不是一个网页工具。它是一个放进 Codex 本地 skills 目录的文件夹。装好以后，你需要在 Codex 里用 $founder-contentos 点名调用它。",
+        setup1Title: "拿到 skill 包",
+        setup1Text: "下载或收到 founder-contentos.zip，先解压。你最后需要的是一个叫 founder-contentos 的文件夹。",
+        setup2Title: "放进 Codex skills 目录",
+        setup2Text: "在 Mac 上，通常是 ~/.codex/skills/。把整个 founder-contentos 文件夹复制进去，不要只复制里面的 SKILL.md。",
+        setup3Title: "重新打开 Codex",
+        setup3Text: "安装后开一个新的 Codex 对话，或者重启 Codex，让它重新读取本地 skills。",
+        setup4Title: "先做安装检查",
+        setup4Text: "如果 Codex 提示找不到 skill，通常是文件夹位置不对，或者装好后没有重新打开 Codex。",
+        setup5Title: "再跑第一轮定位",
+        setup5Text: "检查通过后，再让它问你定位、受众、内容支柱和语气。第一次的目标不是发文，而是建立你的内容底层规则。",
+        workflowsKicker: "它做什么",
+        workflowsTitle: "从定位到复盘，一套小而清楚的工作流。",
+        workflowsSubtitle: "当你想让 Codex 帮你做个人定位、选题判断、素材整理、共写、改稿、复用或发布后复盘时，用这个 skill。",
+        card1Title: "IP 定位校准",
+        card1Text: "先弄清楚你是谁、想被谁记住、希望吸引谁、拒绝吸引谁，以及哪些主题值得反复讲。",
+        card2Title: "选题雷达",
+        card2Text: "把链接、笔记、对话、产品发布和市场信号先整理成 topic cards，而不是一上来就写正文。",
+        card3Title: "共写 Brief",
+        card3Text: "先追问几个关键问题，提炼你的真实判断、个人触发点和读者问题，再进入长文草稿。",
+        card4Title: "质量检查",
+        card4Text: "检查这篇内容是否符合定位、有没有原创判断、对读者是否有用、事实是否需要核对、语气是否像你。",
+        card5Title: "内容复用",
+        card5Text: "只有在核心内容确认后，才改写成 X、LinkedIn、newsletter、短视频或归档版本。",
+        card6Title: "发布后复盘",
+        card6Text: "看真正有价值的反馈：评论、收藏、DM、机会和高质量读者信号，再决定系统要不要更新。",
+        processKicker: "运行顺序",
+        processTitle: "这套 skill 最重要的价值，是让 Codex 不要跑偏。",
+        step0Title: "IP Strategy Layer",
+        step0Text: "先读本地说明和已有笔记，不从记忆里猜你的受众、账号或发布目标。",
+        step1Title: "Signal / Source Collection",
+        step1Text: "素材先被总结、分类和判断价值，不把每条信息都硬拗成一篇内容。",
+        step2Title: "Routing Review",
+        step2Text: "选题会被标记成待确认、通过、暂存或拒绝。只有你选了，才进入后面的写作流程。",
+        step3Title: "Draft / Revision",
+        step3Text: "复杂内容按段落推进，事实、判断和不确定性分开写，不把文章写成一团漂亮但空的 AI 文。",
+        step4Title: "Publishing Assistance",
+        step4Text: "Codex 可以准备标题、开头、标签和发布检查清单，但不会在没有确认时替你发布或排程。",
+        step5Title: "System Learning",
+        step5Text: "只有反复出现、真的有用的模式，才会进入内容系统；一次性的反应只作为笔记保留。",
+        packageKicker: "Skill 包",
+        packageTitle: "Founder Content OS 里面有什么。",
+        packageSubtitleBefore: "可转发的文件夹叫",
+        packageSubtitleAfter: "。zip 版本是",
+        packageSubtitleEnd: "；收到 zip 后，先解压，再安装文件夹。",
+        file1Text: "主流程：定位、选题雷达、素材 intake、路由判断、共写、草稿、质量检查、复用、发布辅助和发布后复盘。",
+        file2Text: "定位访谈问题：你想被谁记住、目标读者是谁、non-audience 是谁、内容支柱和语气边界是什么。",
+        file3Text: "发布前检查表：定位匹配度、原创判断、读者价值、事实证据、结构、语气和平台适配。",
+        file4Text: "把信号整理成选题卡，先判断为什么值得写，再决定要不要写。",
+        file5Text: "单个选题的共写 brief：核心判断、个人触发点、读者问题、证据、语气和 outline。",
+        file6Text: "发布后复盘模板：记录高质量反馈、读者变化、可复用 insight 和后续选题。",
+        startKicker: "开始使用",
+        startTitle: "开始试用",
+        startSubtitle: "选择一个入口：复制第一段 Prompt、下载安装包，或者提交安装问题。",
+        tabPrompt: "复制第一段 Prompt",
+        tabDownload: "下载安装包",
+        tabFeedback: "反馈入口",
+        promptTabTitle: "复制到 Codex 里开始第一轮。",
+        promptTabText: "适合已经安装好 skill 的用户。Codex 会先问问题，不会直接开始写稿。",
+        downloadTabTitle: "下载 founder-contentos.zip",
+        downloadTabText: "下载后先解压，把整个 founder-contentos 文件夹放进 Codex 的 skills 目录。",
+        downloadButton: "下载 zip",
+        releaseButton: "查看 Release",
+        feedbackTabTitle: "安装失败或用完一轮，可以直接反馈。",
+        feedbackTabText: "反馈入口放在 GitHub Issues。最有用的信息是：是否加载成功、放到了哪个目录、第一轮输出哪里有帮助、哪里太泛。",
+        feedbackButton: "提交反馈",
+        firstPromptHead: "推荐第一段 Prompt",
+        copyButton: "复制",
+        copiedButton: "已复制",
+        footerText: "Founder Content OS Skill for Codex",
+      },
+      en: {
+        pageTitle: "Founder Content OS Skill | yukiyuki.ai",
+        metaDescription: "Founder Content OS is a Codex skill for founder IP: positioning, topic discovery, co-writing, repurposing, and quality review before publishing.",
+        navWhy: "Why",
+        navSetup: "Setup",
+        navWorkflows: "Workflows",
+        navPackage: "Package",
+        navStart: "Start",
+        heroEyebrow: "Founder IP Skill for Codex",
+        heroLead: "A Codex skill that turns founder judgment into a repeatable content operating system: positioning, signal radar, topic cards, co-writing briefs, revision gates, repurposing, and post-publish learning.",
+        heroPrimary: "Download skill",
+        heroSecondary: "Copy prompt",
+        panelNameLabel: "Name",
+        panelNameText: "The folder name stays practical for Codex skills.",
+        panelUseLabel: "Use for",
+        panelUseTitle: "Founder IP and content workflow",
+        panelUseText: "Not a generic AI writer, not a posting bot.",
+        panelPrincipleLabel: "Principle",
+        panelPrincipleTitle: "Positioning first. Signals second. Drafting third.",
+        panelPrincipleText: "Publishing only after judgment, fit, and quality checks.",
+        whyKicker: "Why it exists",
+        whyTitle: "Most founder content problems are not writing problems.",
+        whyTextMain: "The harder part is knowing what you should be known for, who the content should attract, what it should filter out, and which ideas deserve your name on them.",
+        whyTextDim: "Founder Content OS gives Codex a stable operating model so it can help with content without flattening your judgment into generic AI prose.",
+        setupKicker: "How to use it",
+        setupTitle: "Get it running in five steps.",
+        setupSubtitle: "This is not a web app. It is a folder you place inside your local Codex skills directory. After installation, invoke it in Codex with $founder-contentos.",
+        setup1Title: "Get the skill package",
+        setup1Text: "Download or receive founder-contentos.zip, then unzip it. The final folder you need is named founder-contentos.",
+        setup2Title: "Move it into Codex skills",
+        setup2Text: "On Mac, this is usually ~/.codex/skills/. Copy the full founder-contentos folder into it, not only the SKILL.md file.",
+        setup3Title: "Reopen Codex",
+        setup3Text: "Open a new Codex conversation or restart Codex so it can reload local skills.",
+        setup4Title: "Run the installation check",
+        setup4Text: "If Codex says the skill cannot be found, the folder is usually in the wrong place, or Codex needs to be reopened.",
+        setup5Title: "Run the first positioning pass",
+        setup5Text: "After the check passes, ask it to calibrate positioning, audience, pillars, and voice. The first run is for building the rules, not publishing content.",
+        workflowsKicker: "What it does",
+        workflowsTitle: "A small set of workflows for the full content loop.",
+        workflowsSubtitle: "Use the skill when you want Codex to help with IP positioning, topic discovery, drafting, revision, repurposing, or learning from what happened after publishing.",
+        card1Title: "IP Positioning Intake",
+        card1Text: "Clarifies who you are, who you want to reach, what you refuse to become, and the pillars worth repeating.",
+        card2Title: "Topic Radar",
+        card2Text: "Turns links, notes, conversations, launches, and market signals into topic cards before drafting starts.",
+        card3Title: "Co-Writing Brief",
+        card3Text: "Asks focused questions first, extracts your actual argument, and produces a brief before any long draft.",
+        card4Title: "Quality Gates",
+        card4Text: "Checks positioning fit, original judgment, reader value, evidence, structure, voice, and platform fit.",
+        card5Title: "Repurposing",
+        card5Text: "Adapts approved ideas for X, LinkedIn, newsletter, short video, or archive without copy-pasting.",
+        card6Title: "Post-Publish Review",
+        card6Text: "Turns comments, saves, DMs, opportunities, and weak signals into reusable content-system learning.",
+        processKicker: "Operating model",
+        processTitle: "The skill keeps Codex in the right order.",
+        step0Title: "IP Strategy Layer",
+        step0Text: "Codex inspects local instructions and existing notes before assuming audience, account, or publishing targets.",
+        step1Title: "Signal / Source Collection",
+        step1Text: "Raw material is summarized, routed, and checked for reusable insight instead of being forced into a post.",
+        step2Title: "Routing Review",
+        step2Text: "Ideas are marked as needs review, approved, hold, or reject. The user chooses before downstream writing.",
+        step3Title: "Draft / Revision",
+        step3Text: "Complex pieces are drafted section by section, with facts, judgment, and uncertainty kept separate.",
+        step4Title: "Publishing Assistance",
+        step4Text: "Codex prepares copy, titles, hooks, tags, and checklists. It does not publish or schedule without explicit confirmation.",
+        step5Title: "System Learning",
+        step5Text: "Only durable patterns become content-system updates; one-off reactions stay as notes.",
+        packageKicker: "Package",
+        packageTitle: "What is inside the Founder Content OS skill pack.",
+        packageSubtitleBefore: "The shareable folder is named",
+        packageSubtitleAfter: ". The zip version is",
+        packageSubtitleEnd: "; if you received the zip, unzip it first and install the folder.",
+        file1Text: "Main workflow: positioning, topic radar, material intake, routing, co-writing, drafting, quality gates, repurposing, publishing assistance, and post-publish review.",
+        file2Text: "Question set for clarifying positioning, target readers, non-audience, pillars, voice, and anti-goals.",
+        file3Text: "Publishing checklist for fit, judgment, reader value, evidence, structure, voice, and platform suitability.",
+        file4Text: "Reusable structure for turning signals into topic cards before drafting.",
+        file5Text: "Brief format for one selected topic: argument, personal trigger, reader problem, evidence, tone, and outline.",
+        file6Text: "Review format for tracking qualitative signal, audience learning, and follow-up topics.",
+        startKicker: "Start here",
+        startTitle: "Start using it",
+        startSubtitle: "Choose one entry point: copy the first prompt, download the package, or report an installation issue.",
+        tabPrompt: "Copy first prompt",
+        tabDownload: "Download package",
+        tabFeedback: "Feedback",
+        promptTabTitle: "Copy this into Codex to start the first run.",
+        promptTabText: "For users who already installed the skill. Codex will ask questions first instead of drafting immediately.",
+        downloadTabTitle: "Download founder-contentos.zip",
+        downloadTabText: "After downloading, unzip it and move the full founder-contentos folder into your Codex skills directory.",
+        downloadButton: "Download zip",
+        releaseButton: "View Release",
+        feedbackTabTitle: "If installation fails or the first run feels off, send feedback.",
+        feedbackTabText: "Feedback goes through GitHub Issues. Useful details include whether the skill loaded, where you placed the folder, what helped, and what felt too generic.",
+        feedbackButton: "Submit feedback",
+        firstPromptHead: "Recommended first prompt",
+        copyButton: "Copy",
+        copiedButton: "Copied",
+        footerText: "Founder Content OS Skill for Codex",
+      },
+    };
+
+    const prompts = {
+      zh: {
+        firstPrompt: "Use $founder-contentos 来帮我做个人 IP 定位校准。请先问我最少但必要的问题，定义我的 positioning、目标读者、内容支柱、anti-goals 和 voice。一次只问一个问题，最后把我的内容策略总结成一页。",
+      },
+      en: {
+        firstPrompt: "Use $founder-contentos to ask me the minimum questions needed to define my positioning, audience, pillars, anti-goals, and voice. Then summarize my content strategy in one page.",
+      },
+    };
+
+    let currentLang = "zh";
+
+    function t(key) {
+      return translations[currentLang][key];
+    }
+
+    function renderLanguage() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.title = t("pageTitle");
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute("content", t("metaDescription"));
+
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = t(node.dataset.i18n);
+      });
+
+      document.querySelectorAll("[data-prompt]").forEach((node) => {
+        node.textContent = prompts[currentLang][node.dataset.prompt];
+      });
+
+      document.querySelectorAll(".lang-button").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.lang === currentLang);
+      });
+    }
+
+    const topbar = document.getElementById("topbar");
+    const setTopbarState = () => {
+      topbar.classList.toggle("is-stuck", window.scrollY > 8);
+    };
+
+    renderLanguage();
+
+    window.addEventListener("scroll", setTopbarState, { passive: true });
+    setTopbarState();
+
+    window.addEventListener("load", () => {
+      document.body.classList.add("is-loaded");
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
     async function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch (error) {
+          // Fall through to the legacy copy path when browser permissions block Clipboard API.
+        }
       }
+
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.setAttribute("readonly", "");
@@ -699,12 +1416,33 @@
       button.addEventListener("click", async () => {
         const target = document.getElementById(button.dataset.copy);
         if (!target) return;
+
         await copyText(target.innerText);
-        const previous = button.innerText;
-        button.innerText = "Copied";
+        button.innerText = t("copiedButton");
         setTimeout(() => {
-          button.innerText = previous;
+          button.innerText = t(button.dataset.i18n || "copyButton");
         }, 1400);
+      });
+    });
+
+    document.querySelectorAll("[data-tab]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((tab) => {
+          const isActive = tab.dataset.tab === selected;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+        document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
+          panel.classList.toggle("is-active", panel.dataset.tabPanel === selected);
+        });
+      });
+    });
+
+    document.querySelectorAll(".lang-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        currentLang = button.dataset.lang;
+        renderLanguage();
       });
     });
   </script>
