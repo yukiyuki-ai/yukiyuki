@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T6FC3C47');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Native Team Playbooks | Founder AI Coach</title>
+  <meta name="description" content="AI-native team playbooks for founders, product, engineering, marketing, GTM, customer, ops, and finance workflows.">
+  <link rel="canonical" href="https://yukiyuki.ai/founderaicoach/playbooks">
+  <meta name="theme-color" content="#F6F7F9">
+  <style>
+    :root { --bg:#F6F7F9; --surface:#fff; --ink:#11151C; --soft:#3B434E; --muted:#626C7A; --faint:#99A1AD; --line:#E4E7ED; --strong:#D2D7E0; --accent:#C98322; --accent-strong:#A5681A; --content:1100px; --radius:14px; --sans:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; --mono:"SFMono-Regular","Cascadia Mono","Roboto Mono",Consolas,monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:var(--sans); background:radial-gradient(circle at 84% -12%, rgba(201,131,34,.17), transparent 31%), var(--bg); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    .shell { width:min(calc(100% - 40px), var(--content)); margin:0 auto; }
+    .topbar { position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(228,231,237,.82); background:rgba(246,247,249,.86); backdrop-filter:blur(12px); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:15px 0; }
+    .brand { font-weight:720; letter-spacing:-.01em; }
+    .nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:18px; color:var(--muted); font-size:14px; font-weight:560; }
+    .lang-toggle { display:inline-flex; align-items:center; min-height:24px; padding:0 10px; border:1px solid var(--strong); border-radius:999px; background:rgba(255,255,255,.72); color:var(--soft); font:inherit; font-size:13px; font-weight:650; cursor:pointer; }
+    .lang-toggle:hover, .lang-toggle:focus-visible { outline:none; border-color:var(--accent); color:var(--accent-strong); }
+    main { padding:52px 0 86px; }
+    .hero { max-width:820px; padding:28px 0 58px; }
+    .eyebrow { margin:0 0 14px; color:var(--accent); font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(40px,6.4vw,74px); line-height:1.03; letter-spacing:-.045em; }
+    .lead { margin:22px 0 0; max-width:700px; color:var(--muted); font-size:clamp(17px,2vw,21px); line-height:1.58; }
+    .button, .tab { display:inline-flex; align-items:center; min-height:40px; padding:0 16px; border:1px solid var(--strong); border-radius:999px; background:var(--surface); font:inherit; font-size:14px; font-weight:650; cursor:pointer; }
+    .button.primary, .tab[aria-selected="true"] { color:#fff; background:var(--accent); border-color:var(--accent); }
+    .cta-row, .tabs { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .block { padding:58px 0; border-top:1px solid var(--line); }
+    .section-head { max-width:740px; margin-bottom:28px; }
+    h2 { margin:0; font-size:clamp(27px,3.4vw,40px); line-height:1.12; letter-spacing:-.03em; }
+    .sub { margin:12px 0 0; color:var(--muted); font-size:15px; line-height:1.64; }
+    .panel { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:16px; align-items:start; margin-top:20px; }
+    .team-card, .detail-card { padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+    .team-card h3, .detail-card h3 { margin:0 0 12px; font-size:24px; line-height:1.18; letter-spacing:-.025em; }
+    .team-card p, .detail-card p { margin:0; color:var(--muted); font-size:14px; line-height:1.62; }
+    .list { display:grid; gap:0; margin:18px 0 0; padding:0; list-style:none; border-top:1px solid var(--line); }
+    .list li { padding:13px 0; border-bottom:1px solid var(--line); color:var(--soft); font-size:14px; line-height:1.46; }
+    .badge { display:inline-flex; align-items:center; min-height:26px; padding:0 9px; border-radius:999px; background:#F2E1C2; color:#7D4B10; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+    .matrix { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .mini { padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(255,255,255,.78); }
+    .mini h3 { margin:0 0 8px; font-size:18px; }
+    .mini p { margin:0; color:var(--muted); font-size:14px; line-height:1.58; }
+    footer { padding:26px 0 48px; border-top:1px solid var(--line); color:var(--faint); font-size:13px; }
+    @media (max-width:900px) { .panel, .matrix { grid-template-columns:1fr; } .topbar-inner { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6FC3C47" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../founderaicoach.html">Founder AI Coach</a>
+      <nav class="nav" aria-label="Founder AI Coach pages">
+        <a href="methodology.html">Methodology</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="operatingreview.html">Review demo</a>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">AI-native organization</p>
+      <h1>AI-native is a set of team playbooks, not a score.</h1>
+      <p class="lead">The coach should help a founder see how product, engineering, marketing, GTM, customer, ops, and finance work needs to change with AI.</p>
+      <div class="cta-row">
+        <a class="button primary" href="operatingreview.html">Try the review demo</a>
+        <a class="button" href="capabilities.html">Capability map</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Team tabs</p>
+        <h2>Choose a team to inspect its AI-native upgrade path.</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="AI-native team playbooks">
+        <button class="tab" role="tab" aria-selected="true" data-team="founder">Founder / CEO</button>
+        <button class="tab" role="tab" aria-selected="false" data-team="product">Product & Research</button>
+        <button class="tab" role="tab" aria-selected="false" data-team="marketing">Marketing</button>
+        <button class="tab" role="tab" aria-selected="false" data-team="gtm">GTM / Sales</button>
+        <button class="tab" role="tab" aria-selected="false" data-team="engineering">Engineering</button>
+        <button class="tab" role="tab" aria-selected="false" data-team="ops">Customer / Ops</button>
+      </div>
+      <div class="panel" id="team-panel" aria-live="polite">
+        <article class="team-card">
+          <span class="badge">Active</span>
+          <h3>Founder / CEO</h3>
+          <p>Shift the founder from reactive problem-solving to an AI-assisted operating rhythm that preserves context, decisions, and blind spots.</p>
+          <ul class="list">
+            <li>CEO context profile</li>
+            <li>Blind spot reminder loop</li>
+            <li>Decision memory</li>
+          </ul>
+        </article>
+        <article class="detail-card">
+          <h3>Upgrade question</h3>
+          <p>Which recurring founder decision keeps happening without enough evidence, context, or memory?</p>
+          <ul class="list">
+            <li>Turn the issue into a validation plan.</li>
+            <li>Record assumptions and next actions.</li>
+            <li>Review whether the same blind spot returns next week.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Playbook pattern</p>
+        <h2>Every team playbook uses the same upgrade logic.</h2>
+      </div>
+      <div class="matrix">
+        <article class="mini"><h3>Context</h3><p>What does the team need AI to know before it can help without re-explaining everything?</p></article>
+        <article class="mini"><h3>Workflow</h3><p>Which repeated process should become a reusable skill, automation, or agent?</p></article>
+        <article class="mini"><h3>Review</h3><p>How does the team know whether the AI-native workflow improved speed, quality, or decision-making?</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">Founder AI Coach · AI-Native Team Playbooks</div></footer>
+  <script>
+    const textTranslations = {
+      "Methodology": "方法论",
+      "Capabilities": "能力图",
+      "Playbooks": "Playbooks",
+      "Review demo": "Review demo",
+      "AI-native organization": "AI-native 组织",
+      "AI-native is a set of team playbooks, not a score.": "AI-native 是一组团队 playbooks，而不是一个分数。",
+      "The coach should help a founder see how product, engineering, marketing, GTM, customer, ops, and finance work needs to change with AI.": "coach 应帮助创始人看见产品、工程、Marketing、GTM、客户、运营和财务工作如何因 AI 改变。",
+      "Try the review demo": "试用 Review demo",
+      "Capability map": "能力全景图",
+      "Team tabs": "团队 Tabs",
+      "Choose a team to inspect its AI-native upgrade path.": "选择一个团队，查看它的 AI-native 升级路径。",
+      "Founder / CEO": "Founder / CEO",
+      "Product & Research": "产品与研究",
+      "Marketing": "Marketing",
+      "GTM / Sales": "GTM / Sales",
+      "Engineering": "Engineering",
+      "Customer / Ops": "客户 / 运营",
+      "Playbook pattern": "Playbook 模式",
+      "Every team playbook uses the same upgrade logic.": "每个团队 playbook 都使用同一套升级逻辑。",
+      "Context": "上下文",
+      "What does the team need AI to know before it can help without re-explaining everything?": "为了不反复解释一切，团队需要 AI 先知道什么？",
+      "Workflow": "工作流",
+      "Which repeated process should become a reusable skill, automation, or agent?": "哪个重复流程应该变成可复用 skill、automation 或 agent？",
+      "Review": "Review",
+      "How does the team know whether the AI-native workflow improved speed, quality, or decision-making?": "团队如何知道 AI-native 工作流是否提升了速度、质量或决策？",
+      "Founder AI Coach · AI-Native Team Playbooks": "Founder AI Coach · AI-Native 团队 Playbooks"
+    };
+
+    const originalTextNodes = new Map();
+    const getLang = () => localStorage.getItem("facLang") === "zh" ? "zh" : "en";
+
+    function translateStatic(lang) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest("script, style, [data-no-translate]")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        const original = originalTextNodes.get(node);
+        const key = original.trim();
+        node.nodeValue = lang === "zh" && textTranslations[key] ? original.replace(key, textTranslations[key]) : original;
+      });
+      document.querySelector(".nav")?.setAttribute("aria-label", lang === "zh" ? "Founder AI Coach 页面" : "Founder AI Coach pages");
+      document.querySelector(".tabs")?.setAttribute("aria-label", lang === "zh" ? "AI-native 团队 playbooks" : "AI-native team playbooks");
+      const toggle = document.querySelector("[data-lang-toggle]");
+      if (toggle) toggle.textContent = lang === "zh" ? "EN" : "中文";
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem("facLang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      translateStatic(lang);
+      renderTeam(currentTeam);
+    }
+
+    const teams = {
+      en: {
+        founder: { status:"Active", name:"Founder / CEO", intro:"Shift the founder from reactive problem-solving to an AI-assisted operating rhythm that preserves context, decisions, and blind spots.", items:["CEO context profile","Blind spot reminder loop","Decision memory"], question:"Which recurring founder decision keeps happening without enough evidence, context, or memory?", actions:["Turn the issue into a validation plan.","Record assumptions and next actions.","Review whether the same blind spot returns next week."] },
+        product: { status:"In progress", name:"Product & Research", intro:"Help product teams continuously read users, competitors, market signals, data, and experiments instead of relying on scattered anecdotes.", items:["User feedback synthesis","Research brief generation","Experiment planner"], question:"Which user or market assumption is driving the roadmap without enough evidence?", actions:["Cluster customer language and objections.","Define the smallest validation test.","Feed findings into product decisions."] },
+        marketing: { status:"Active", name:"Marketing", intro:"Turn founder judgment, market signals, SEO, and social distribution into an AI-assisted content operating system.", items:["Founder Content OS","SEO launch workflow","Signal radar"], question:"Which narrative or channel is being repeated without evidence that the audience cares?", actions:["Mine search and social signals.","Draft a content route from evidence.","Review traffic, replies, and conversion signals."] },
+        gtm: { status:"Active", name:"GTM / Sales", intro:"Clarify ICP, offer, sales narrative, competitive pressure, and outbound readiness before adding more sales automation.", items:["ICP hypothesis","Competitive research","Sales narrative review"], question:"Is the GTM issue a lead problem, offer problem, trust problem, or timing problem?", actions:["Map buyer alternatives.","Define the offer test.","Choose one measurable GTM motion."] },
+        engineering: { status:"In progress", name:"Engineering", intro:"Use AI coding agents through specs, plans, reviews, tests, and delivery gates instead of unstructured prompting.", items:["Spec-to-implementation","Code review loop","QA automation"], question:"Which engineering workflow fails because context, tests, or review gates are missing?", actions:["Write a tighter spec.","Route work through a repeatable agent workflow.","Verify with tests and local previews."] },
+        ops: { status:"Planned", name:"Customer / Ops", intro:"Turn support, operations, reporting, and finance loops into structured context and repeatable review workflows.", items:["Support insight mining","Ops automation backlog","Reporting agent"], question:"Which repeated internal request should stop being handled manually?", actions:["Map the source data and decision owner.","Define a human-in-the-loop automation.","Review exceptions and quality gaps."] }
+      },
+      zh: {
+        founder: { status:"已启用", name:"Founder / CEO", intro:"把创始人从被动解决问题，转向 AI 辅助的经营节奏，并保留上下文、决策和盲区。", items:["CEO 上下文画像","盲区提醒循环","决策记忆"], question:"哪个反复出现的创始人决策，总是在缺少证据、上下文或记忆的情况下发生？", actions:["把问题转成验证计划。","记录假设和下一步行动。","下周 review 同一个盲区是否又回来了。"] },
+        product: { status:"进行中", name:"产品与研究", intro:"帮助产品团队持续读取用户、竞品、市场信号、数据和实验，而不是依赖零散 anecdotes。", items:["用户反馈 synthesis","研究 brief 生成","实验计划器"], question:"哪个用户或市场假设正在驱动 roadmap，但证据还不够？", actions:["聚类客户语言和 objections。","定义最小验证测试。","把发现喂回产品决策。"] },
+        marketing: { status:"已启用", name:"Marketing", intro:"把创始人判断、市场信号、SEO 和社媒分发，转成 AI 辅助内容操作系统。", items:["Founder Content OS","SEO launch workflow","Signal radar"], question:"哪个叙事或渠道正在被重复使用，但还没有证据证明受众在乎？", actions:["挖掘搜索和社媒信号。","从证据生成内容路线。","review 流量、回复和转化信号。"] },
+        gtm: { status:"已启用", name:"GTM / Sales", intro:"在增加更多销售自动化前，先澄清 ICP、offer、销售叙事、竞争压力和 outbound 准备度。", items:["ICP 假设","Competitive research","销售叙事 review"], question:"GTM 问题到底是 leads、offer、信任，还是时机问题？", actions:["映射买方替代方案。","定义 offer 测试。","选择一个可衡量的 GTM motion。"] },
+        engineering: { status:"进行中", name:"Engineering", intro:"通过 specs、plans、reviews、tests 和 delivery gates 使用 AI coding agents，而不是无结构 prompting。", items:["Spec-to-implementation","Code review loop","QA automation"], question:"哪个工程工作流因为缺上下文、测试或 review gate 而失败？", actions:["写出更清晰的 spec。","把工作路由到可重复 agent workflow。","用测试和本地预览验证。"] },
+        ops: { status:"计划中", name:"客户 / 运营", intro:"把支持、运营、报告和财务循环转成结构化上下文和可重复 review 工作流。", items:["支持洞察挖掘","运营自动化 backlog","Reporting agent"], question:"哪个重复内部请求不应该继续手动处理？", actions:["映射源数据和决策 owner。","定义 human-in-the-loop automation。","review 异常和质量缺口。"] }
+      }
+    };
+    const panel = document.getElementById("team-panel");
+    let currentTeam = "founder";
+
+    function renderTeam(teamKey) {
+      currentTeam = teamKey;
+      document.querySelectorAll("[data-team]").forEach((item) => item.setAttribute("aria-selected", item.dataset.team === teamKey ? "true" : "false"));
+      const team = teams[getLang()][teamKey];
+      panel.innerHTML = `<article class="team-card"><span class="badge">${team.status}</span><h3>${team.name}</h3><p>${team.intro}</p><ul class="list">${team.items.map((item) => `<li>${item}</li>`).join("")}</ul></article><article class="detail-card"><h3>${getLang() === "zh" ? "升级问题" : "Upgrade question"}</h3><p>${team.question}</p><ul class="list">${team.actions.map((item) => `<li>${item}</li>`).join("")}</ul></article>`;
+    }
+
+    document.querySelectorAll("[data-team]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        renderTeam(tab.dataset.team);
+      });
+    });
+
+    document.querySelector("[data-lang-toggle]")?.addEventListener("click", () => {
+      setLanguage(getLang() === "zh" ? "en" : "zh");
+    });
+
+    setLanguage(getLang());
+  </script>
+</body>
+</html>

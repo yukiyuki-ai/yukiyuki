@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T6FC3C47');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology | Founder AI Coach</title>
+  <meta name="description" content="The Founder AI Coach methodology: Sense, Remind, Validate, Upgrade, Remember.">
+  <link rel="canonical" href="https://yukiyuki.ai/founderaicoach/methodology">
+  <meta name="theme-color" content="#F6F7F9">
+  <style>
+    :root { --bg:#F6F7F9; --surface:#fff; --ink:#11151C; --soft:#3B434E; --muted:#626C7A; --faint:#99A1AD; --line:#E4E7ED; --strong:#D2D7E0; --accent:#C98322; --accent-strong:#A5681A; --content:1080px; --radius:14px; --sans:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; --mono:"SFMono-Regular","Cascadia Mono","Roboto Mono",Consolas,monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:var(--sans); background:radial-gradient(circle at 12% -10%, rgba(201,131,34,.18), transparent 34%), radial-gradient(circle at 90% 0%, rgba(201,131,34,.12), transparent 26%), var(--bg); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    .shell { width:min(calc(100% - 40px), var(--content)); margin:0 auto; }
+    .topbar { position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(228,231,237,.82); background:rgba(246,247,249,.84); backdrop-filter:blur(12px); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:15px 0; }
+    .brand { font-weight:720; letter-spacing:-.01em; }
+    .nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:18px; color:var(--muted); font-size:14px; font-weight:560; }
+    .nav a:hover { color:var(--ink); }
+    .lang-toggle { display:inline-flex; align-items:center; min-height:24px; padding:0 10px; border:1px solid var(--strong); border-radius:999px; background:rgba(255,255,255,.72); color:var(--soft); font:inherit; font-size:13px; font-weight:650; cursor:pointer; }
+    .lang-toggle:hover, .lang-toggle:focus-visible { outline:none; border-color:var(--accent); color:var(--accent-strong); }
+    main { padding:52px 0 84px; }
+    .hero { max-width:780px; padding:28px 0 64px; }
+    .eyebrow { margin:0 0 14px; color:var(--accent); font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(42px,7vw,76px); line-height:1.02; letter-spacing:-.045em; }
+    .lead { margin:24px 0 0; max-width:650px; color:var(--muted); font-size:clamp(17px,2vw,21px); line-height:1.58; }
+    .button { display:inline-flex; align-items:center; min-height:42px; padding:0 18px; border:1px solid var(--strong); border-radius:999px; background:var(--surface); font-size:14px; font-weight:650; }
+    .button.primary { color:#fff; background:var(--accent); border-color:var(--accent); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
+    .block { padding:64px 0; border-top:1px solid var(--line); }
+    .section-head { max-width:720px; margin-bottom:30px; }
+    h2 { margin:0; font-size:clamp(27px,3.4vw,40px); line-height:1.12; letter-spacing:-.03em; }
+    .sub { margin:12px 0 0; color:var(--muted); font-size:15px; line-height:1.64; }
+    .loop { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--line); }
+    .loop button { border:0; text-align:left; padding:22px; min-height:176px; background:rgba(255,255,255,.85); cursor:pointer; font:inherit; transition:background .15s ease, color .15s ease; }
+    .loop button[aria-pressed="true"] { background:#F7E9CF; color:var(--accent-strong); }
+    .loop strong { display:block; margin-bottom:10px; font-size:18px; letter-spacing:-.02em; }
+    .loop span { display:block; color:var(--muted); font-size:13px; line-height:1.55; }
+    .detail { margin-top:18px; padding:26px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+    .detail h3 { margin:0 0 10px; font-size:23px; letter-spacing:-.02em; }
+    .detail p { margin:0; color:var(--soft); line-height:1.65; }
+    .principles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card { padding:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+    .card h3 { margin:0 0 10px; font-size:19px; letter-spacing:-.02em; }
+    .card p { margin:0; color:var(--muted); font-size:14px; line-height:1.62; }
+    footer { padding:26px 0 48px; border-top:1px solid var(--line); color:var(--faint); font-size:13px; }
+    @media (max-width:860px) { .loop, .principles { grid-template-columns:1fr; } .topbar-inner { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6FC3C47" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../founderaicoach.html">Founder AI Coach</a>
+      <nav class="nav" aria-label="Founder AI Coach pages">
+        <a href="methodology.html">Methodology</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="operatingreview.html">Review demo</a>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Operating methodology</p>
+      <h1>Sense. Remind. Validate. Upgrade. Remember.</h1>
+      <p class="lead">Founder AI Coach does not force a CEO into a rigid system. It gives founders an outside operating signal that adapts to messy work and brings critical blind spots back into view.</p>
+      <div class="cta-row">
+        <a class="button primary" href="https://calendly.com/yukiyukiai" target="_blank" rel="noreferrer">Talk to Yuki</a>
+        <a class="button" href="operatingreview.html">Try the review</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Interactive loop</p>
+        <h2>Click each step to see what the coach is responsible for.</h2>
+        <p class="sub">This is the baseline that future skills, integrations, and agents should map back to.</p>
+      </div>
+      <div class="loop" role="group" aria-label="Founder AI Coach methodology steps">
+        <button type="button" data-step="sense" aria-pressed="true"><strong>Sense</strong><span>Read founder, company, market, launch, data, and workflow signals.</span></button>
+        <button type="button" data-step="remind" aria-pressed="false"><strong>Remind</strong><span>Surface important questions the founder may not be asking.</span></button>
+        <button type="button" data-step="validate" aria-pressed="false"><strong>Validate</strong><span>Turn fuzzy concerns into testable assumptions and evidence needs.</span></button>
+        <button type="button" data-step="upgrade" aria-pressed="false"><strong>Upgrade</strong><span>Move teams toward AI-native workflows, skills, and agents.</span></button>
+        <button type="button" data-step="remember" aria-pressed="false"><strong>Remember</strong><span>Keep decisions, assumptions, and outcomes from disappearing.</span></button>
+      </div>
+      <article class="detail" id="method-detail" aria-live="polite">
+        <h3>Sense</h3>
+        <p>Read signals from founder input, website data, launch results, meetings, documents, customer feedback, market signals, and internal workflows. The goal is to understand the company stage, current operating bottleneck, and repeated patterns before giving advice.</p>
+      </article>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Design principles</p>
+        <h2>The coach is a reminder layer before it is an automation layer.</h2>
+      </div>
+      <div class="principles">
+        <article class="card"><h3>Founder-controlled</h3><p>The agent reminds, interprets, and suggests. The founder keeps control over final decisions, public actions, team direction, and commitments.</p></article>
+        <article class="card"><h3>Evidence-disciplined</h3><p>Every recommendation should distinguish behavior data, direct user evidence, market signals, and assumptions that still need validation.</p></article>
+        <article class="card"><h3>AI-native by default</h3><p>Every review should ask whether a repeated workflow can become better context, a reusable skill, an automation, or an agent.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">Founder AI Coach · The Founder Operating Agent for AI-native companies.</div></footer>
+  <script>
+    const textTranslations = {
+      "Methodology": "方法论",
+      "Capabilities": "能力图",
+      "Playbooks": "Playbooks",
+      "Review demo": "Review demo",
+      "Operating methodology": "经营方法论",
+      "Sense. Remind. Validate. Upgrade. Remember.": "感知。提醒。验证。升级。记住。",
+      "Founder AI Coach does not force a CEO into a rigid system. It gives founders an outside operating signal that adapts to messy work and brings critical blind spots back into view.": "Founder AI Coach 不把 CEO 塞进僵硬系统。它给创始人一个外部经营信号，能适应混乱工作，并把关键盲区重新带回视野。",
+      "Talk to Yuki": "和 Yuki 聊聊",
+      "Try the review": "试用 Review",
+      "Interactive loop": "交互式循环",
+      "Click each step to see what the coach is responsible for.": "点击每一步，查看 coach 在这一环负责什么。",
+      "This is the baseline that future skills, integrations, and agents should map back to.": "这是未来 skills、integrations 和 agents 都应映射回来的 baseline。",
+      "Sense": "感知",
+      "Read founder, company, market, launch, data, and workflow signals.": "读取创始人、公司、市场、发布、数据和工作流信号。",
+      "Remind": "提醒",
+      "Surface important questions the founder may not be asking.": "提出创始人可能没有问出的重要问题。",
+      "Validate": "验证",
+      "Turn fuzzy concerns into testable assumptions and evidence needs.": "把模糊担忧转成可测试假设和证据需求。",
+      "Upgrade": "升级",
+      "Move teams toward AI-native workflows, skills, and agents.": "推动团队走向 AI-native 工作流、skills 和 agents。",
+      "Remember": "记住",
+      "Keep decisions, assumptions, and outcomes from disappearing.": "让决策、假设和结果不再消失。",
+      "Design principles": "设计原则",
+      "The coach is a reminder layer before it is an automation layer.": "Coach 首先是提醒层，然后才是自动化层。",
+      "Founder-controlled": "创始人掌控",
+      "The agent reminds, interprets, and suggests. The founder keeps control over final decisions, public actions, team direction, and commitments.": "Agent 负责提醒、解释和建议。最终决策、公开行动、团队方向和承诺仍由创始人掌控。",
+      "Evidence-disciplined": "证据纪律",
+      "Every recommendation should distinguish behavior data, direct user evidence, market signals, and assumptions that still need validation.": "每个建议都应区分行为数据、直接用户证据、市场信号，以及仍需验证的假设。",
+      "AI-native by default": "默认 AI-native",
+      "Every review should ask whether a repeated workflow can become better context, a reusable skill, an automation, or an agent.": "每次 review 都应追问：一个重复工作是否可以变成更好的上下文、可复用 skill、自动化或 agent。",
+      "Founder AI Coach · The Founder Operating Agent for AI-native companies.": "Founder AI Coach · 面向 AI-native 公司的 Founder Operating Agent。"
+    };
+
+    const originalTextNodes = new Map();
+    const getLang = () => localStorage.getItem("facLang") === "zh" ? "zh" : "en";
+
+    function translateStatic(lang) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest("script, style, [data-no-translate]")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        const original = originalTextNodes.get(node);
+        const key = original.trim();
+        node.nodeValue = lang === "zh" && textTranslations[key] ? original.replace(key, textTranslations[key]) : original;
+      });
+      const toggle = document.querySelector("[data-lang-toggle]");
+      if (toggle) toggle.textContent = lang === "zh" ? "EN" : "中文";
+      document.querySelector(".nav")?.setAttribute("aria-label", lang === "zh" ? "Founder AI Coach 页面" : "Founder AI Coach pages");
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem("facLang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      translateStatic(lang);
+      setMethodStep(currentStep);
+    }
+
+    const details = {
+      en: {
+        sense: ["Sense", "Read signals from founder input, website data, launch results, meetings, documents, customer feedback, market signals, and internal workflows. The goal is to understand the company stage, current operating bottleneck, and repeated patterns before giving advice."],
+        remind: ["Remind", "Surface blind spots the founder may not be asking about. The coach should work through both fixed reminders and event-triggered reminders when the same issue keeps resurfacing."],
+        validate: ["Validate", "Use a YC and Lean Startup lens: convert important questions into hypotheses that can be tested, clarify what evidence would change the decision, and avoid treating assumptions as conclusions."],
+        upgrade: ["Upgrade", "Push the organization toward AI-native ways of working. Ask whether repeated work should become structured context, a reusable skill, an automation, or a specialized agent."],
+        remember: ["Remember", "Store decisions, hypotheses, evidence, actions, outcomes, and repeated blind spots so the founder and team stop re-learning the same lesson."]
+      },
+      zh: {
+        sense: ["感知", "读取创始人输入、网站数据、发布结果、会议、文档、客户反馈、市场信号和内部工作流。目标是在给建议前，先理解公司阶段、当前经营瓶颈和反复出现的模式。"],
+        remind: ["提醒", "提出创始人可能没有问出的盲区。Coach 应同时支持固定频率提醒，以及当同一问题反复出现时触发的事件提醒。"],
+        validate: ["验证", "用 YC 和 Lean Startup 的视角，把重要问题转成可测试假设，明确什么证据会改变决策，并避免把假设当成结论。"],
+        upgrade: ["升级", "推动组织走向 AI-native 的工作方式。追问重复工作是否应该变成结构化上下文、可复用 skill、自动化或专门 agent。"],
+        remember: ["记住", "保存决策、假设、证据、行动、结果和反复出现的盲区，让创始人和团队不再重复学习同一课。"]
+      }
+    };
+    const detail = document.getElementById("method-detail");
+    let currentStep = "sense";
+
+    function setMethodStep(step) {
+      currentStep = step;
+      document.querySelectorAll("[data-step]").forEach((item) => item.setAttribute("aria-pressed", item.dataset.step === step ? "true" : "false"));
+      const [title, body] = details[getLang()][step];
+      detail.innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    }
+
+    document.querySelectorAll("[data-step]").forEach((button) => {
+      button.addEventListener("click", () => {
+        setMethodStep(button.dataset.step);
+      });
+    });
+
+    document.querySelector("[data-lang-toggle]")?.addEventListener("click", () => {
+      setLanguage(getLang() === "zh" ? "en" : "zh");
+    });
+
+    setLanguage(getLang());
+  </script>
+</body>
+</html>

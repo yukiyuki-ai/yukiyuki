@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T6FC3C47');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Founder Operating Review | Founder AI Coach</title>
+  <meta name="description" content="Try a local Founder Operating Review demo for blind spots, hypothesis validation, and AI-native workflow upgrades.">
+  <link rel="canonical" href="https://yukiyuki.ai/founderaicoach/operatingreview">
+  <meta name="theme-color" content="#F6F7F9">
+  <style>
+    :root { --bg:#F6F7F9; --surface:#fff; --ink:#11151C; --soft:#3B434E; --muted:#626C7A; --faint:#99A1AD; --line:#E4E7ED; --strong:#D2D7E0; --accent:#C98322; --accent-strong:#A5681A; --content:1120px; --radius:14px; --sans:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; --mono:"SFMono-Regular","Cascadia Mono","Roboto Mono",Consolas,monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:var(--sans); background:linear-gradient(180deg,#F8F9FB 0%,var(--bg) 50%,#F2F3F6 100%); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    label { display:block; margin:0 0 8px; color:var(--soft); font-size:13px; font-weight:650; }
+    input, textarea, select { width:100%; border:1px solid var(--strong); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:15px; line-height:1.45; padding:12px 13px; }
+    textarea { min-height:96px; resize:vertical; }
+    input:focus, textarea:focus, select:focus { outline:2px solid rgba(201,131,34,.22); border-color:var(--accent); }
+    .shell { width:min(calc(100% - 40px), var(--content)); margin:0 auto; }
+    .topbar { position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(228,231,237,.82); background:rgba(246,247,249,.86); backdrop-filter:blur(12px); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:15px 0; }
+    .brand { font-weight:720; letter-spacing:-.01em; }
+    .nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:18px; color:var(--muted); font-size:14px; font-weight:560; }
+    .lang-toggle { display:inline-flex; align-items:center; min-height:24px; padding:0 10px; border:1px solid var(--strong); border-radius:999px; background:rgba(255,255,255,.72); color:var(--soft); font:inherit; font-size:13px; font-weight:650; cursor:pointer; }
+    .lang-toggle:hover, .lang-toggle:focus-visible { outline:none; border-color:var(--accent); color:var(--accent-strong); }
+    main { padding:52px 0 86px; }
+    .hero { max-width:840px; padding:28px 0 50px; }
+    .eyebrow { margin:0 0 14px; color:var(--accent); font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(40px,6.4vw,74px); line-height:1.03; letter-spacing:-.045em; }
+    .lead { margin:22px 0 0; max-width:720px; color:var(--muted); font-size:clamp(17px,2vw,21px); line-height:1.58; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 18px; border:1px solid var(--strong); border-radius:999px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px; font-weight:650; cursor:pointer; }
+    .button.primary { color:#fff; background:var(--accent); border-color:var(--accent); }
+    .button:hover { border-color:var(--accent); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .block { padding:56px 0; border-top:1px solid var(--line); }
+    .review-grid { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:18px; align-items:start; }
+    .panel { padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+    .panel h2 { margin:0 0 10px; font-size:25px; line-height:1.18; letter-spacing:-.025em; }
+    .panel p { margin:0; color:var(--muted); font-size:14px; line-height:1.62; }
+    .field { margin-top:18px; }
+    .result { display:grid; gap:14px; margin-top:20px; }
+    .result-card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#FBFCFD; }
+    .result-card h3 { margin:0 0 10px; font-size:18px; letter-spacing:-.02em; }
+    .result-card ul { margin:0; padding-left:18px; color:var(--soft); font-size:14px; line-height:1.62; }
+    .empty { min-height:360px; display:grid; place-items:center; padding:34px; border:1px dashed var(--strong); border-radius:var(--radius); color:var(--muted); text-align:center; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .pill { display:inline-flex; min-height:26px; align-items:center; padding:0 9px; border-radius:999px; background:#F2E1C2; color:#7D4B10; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+    .note { margin-top:14px; color:var(--faint); font-size:12px; line-height:1.5; }
+    footer { padding:26px 0 48px; border-top:1px solid var(--line); color:var(--faint); font-size:13px; }
+    @media (max-width:920px) { .review-grid { grid-template-columns:1fr; } .topbar-inner { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6FC3C47" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../founderaicoach.html">Founder AI Coach</a>
+      <nav class="nav" aria-label="Founder AI Coach pages">
+        <a href="methodology.html">Methodology</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="operatingreview.html">Review demo</a>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Local demo</p>
+      <h1>Founder Operating Review</h1>
+      <p class="lead">A lightweight local version of the first product workflow. Fill in context, generate a structured preview, then decide whether to book a deeper review with Yuki.</p>
+    </section>
+
+    <section class="block">
+      <div class="review-grid">
+        <form class="panel" id="review-form">
+          <h2>Founder context</h2>
+          <p>This demo runs in your browser. It does not submit or save your inputs.</p>
+          <div class="field">
+            <label for="stage">Current stage</label>
+            <select id="stage" name="stage">
+              <option value="idea">Idea / problem discovery</option>
+              <option value="mvp">MVP</option>
+              <option value="prepmf">Pre-PMF</option>
+              <option value="pmf">PMF search</option>
+              <option value="gtm">Early GTM</option>
+              <option value="scale">Scale</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stuck">What feels stuck right now?</label>
+            <textarea id="stuck" name="stuck" placeholder="Example: We have interest, but conversion is weak and I am not sure if it is ICP, offer, trust, or channel."></textarea>
+          </div>
+          <div class="field">
+            <label for="launch">Most recent launch / GTM / product move</label>
+            <textarea id="launch" name="launch" placeholder="Example: Published a landing page, posted on X, talked to 5 users, started outbound, shipped a feature."></textarea>
+          </div>
+          <div class="field">
+            <label for="aiuse">How is the organization using AI today?</label>
+            <textarea id="aiuse" name="aiuse" placeholder="Example: Mostly individual ChatGPT use, some Codex coding, no shared context or workflow memory."></textarea>
+          </div>
+          <div class="field">
+            <label for="repeat">Which problem keeps repeating?</label>
+            <textarea id="repeat" name="repeat" placeholder="Example: We keep discussing the same customer segment, but nobody writes down what we learned."></textarea>
+          </div>
+          <div class="cta-row">
+            <button class="button primary" type="submit">Generate review preview</button>
+            <button class="button" type="button" id="load-beta">Load beta user scenario</button>
+            <button class="button" type="reset">Clear</button>
+          </div>
+          <p class="note">For a real review, the next step is still a conversation. This page is a product prototype, not a final diagnosis engine.</p>
+        </form>
+
+        <aside class="panel" aria-live="polite">
+          <h2>Review preview</h2>
+          <p>The output follows the 1.0 product loop: blind spots, hypotheses, AI-native upgrade, and next action.</p>
+          <div id="review-output" class="empty">Fill in the context and generate a preview.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">Founder AI Coach · Founder Operating Review</div></footer>
+  <script>
+    const form = document.getElementById("review-form");
+    const output = document.getElementById("review-output");
+    const getLang = () => localStorage.getItem("facLang") === "zh" ? "zh" : "en";
+
+    const textTranslations = {
+      "Methodology": "方法论",
+      "Capabilities": "能力图",
+      "Playbooks": "Playbooks",
+      "Review demo": "Review demo",
+      "Local demo": "本地 Demo",
+      "Founder Operating Review": "Founder Operating Review",
+      "A lightweight local version of the first product workflow. Fill in context, generate a structured preview, then decide whether to book a deeper review with Yuki.": "第一版产品工作流的轻量本地版本。填写语境，生成结构化 preview，再决定是否和 Yuki 做一次更深的 review。",
+      "Founder context": "创始人语境",
+      "This demo runs in your browser. It does not submit or save your inputs.": "这个 demo 只在浏览器本地运行，不提交也不保存你的输入。",
+      "Current stage": "当前阶段",
+      "Idea / problem discovery": "想法 / 问题发现",
+      "MVP": "MVP",
+      "Pre-PMF": "Pre-PMF",
+      "PMF search": "PMF 搜索",
+      "Early GTM": "早期 GTM",
+      "Scale": "规模化",
+      "What feels stuck right now?": "现在最卡的是什么？",
+      "Most recent launch / GTM / product move": "最近一次发布 / GTM / 产品动作",
+      "How is the organization using AI today?": "组织现在如何使用 AI？",
+      "Which problem keeps repeating?": "哪个问题一直反复出现？",
+      "Generate review preview": "生成 Review Preview",
+      "Load beta user scenario": "载入内测用户场景",
+      "Clear": "清空",
+      "For a real review, the next step is still a conversation. This page is a product prototype, not a final diagnosis engine.": "真正的 review 下一步仍然是对话。这个页面是产品原型，不是最终诊断引擎。",
+      "Review preview": "Review Preview",
+      "The output follows the 1.0 product loop: blind spots, hypotheses, AI-native upgrade, and next action.": "输出遵循 1.0 产品循环：盲区、假设、AI-native 升级和下一步行动。",
+      "Fill in the context and generate a preview.": "填写语境并生成 preview。",
+      "Founder AI Coach · Founder Operating Review": "Founder AI Coach · Founder Operating Review"
+    };
+
+    const placeholderTranslations = [
+      { id:"stuck", en:"Example: We have interest, but conversion is weak and I am not sure if it is ICP, offer, trust, or channel.", zh:"例如：有人感兴趣，但转化很弱。我不确定问题是 ICP、offer、信任还是渠道。" },
+      { id:"launch", en:"Example: Published a landing page, posted on X, talked to 5 users, started outbound, shipped a feature.", zh:"例如：上线了落地页、发了 X、访谈了 5 个用户、开始 outbound、发了一个新功能。" },
+      { id:"aiuse", en:"Example: Mostly individual ChatGPT use, some Codex coding, no shared context or workflow memory.", zh:"例如：主要是个人用 ChatGPT，有一些 Codex coding，但没有共享上下文或工作流记忆。" },
+      { id:"repeat", en:"Example: We keep discussing the same customer segment, but nobody writes down what we learned.", zh:"例如：我们反复讨论同一个客户群，但没人记录我们到底学到了什么。" }
+    ];
+
+    const originalTextNodes = new Map();
+    const stageNames = {
+      en: { idea:"Idea / problem discovery", mvp:"MVP", prepmf:"Pre-PMF", pmf:"PMF search", gtm:"Early GTM", scale:"Scale" },
+      zh: { idea:"想法 / 问题发现", mvp:"MVP", prepmf:"Pre-PMF", pmf:"PMF 搜索", gtm:"早期 GTM", scale:"规模化" }
+    };
+
+    function translateStatic(lang) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest("script, style, [data-no-translate]")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        const original = originalTextNodes.get(node);
+        const key = original.trim();
+        node.nodeValue = lang === "zh" && textTranslations[key] ? original.replace(key, textTranslations[key]) : original;
+      });
+      placeholderTranslations.forEach((item) => {
+        const input = document.getElementById(item.id);
+        if (input) input.placeholder = lang === "zh" ? item.zh : item.en;
+      });
+      document.querySelector(".nav")?.setAttribute("aria-label", lang === "zh" ? "Founder AI Coach 页面" : "Founder AI Coach pages");
+      const toggle = document.querySelector("[data-lang-toggle]");
+      if (toggle) toggle.textContent = lang === "zh" ? "EN" : "中文";
+      if (output.classList.contains("empty")) output.textContent = lang === "zh" ? "填写语境并生成 preview。" : "Fill in the context and generate a preview.";
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem("facLang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      translateStatic(lang);
+      if (output.classList.contains("result")) form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    }
+
+    const includesAny = (text, terms) => terms.some((term) => text.includes(term));
+
+    function buildReview(data) {
+      const text = Object.values(data).join(" ").toLowerCase();
+      const lang = getLang();
+      const blindSpots = [];
+      const hypotheses = [];
+      const upgrades = [];
+
+      if (includesAny(text, ["conversion", "convert", "signup", "pricing", "price", "pay", "revenue", "转化", "注册", "定价", "付费", "收入"])) {
+        blindSpots.push(lang === "zh" ? "瓶颈可能不是流量，而是 offer 清晰度、信任、紧迫性、定价或 ICP 匹配。" : "The bottleneck may not be traffic. It may be offer clarity, trust, urgency, pricing, or ICP fit.");
+        hypotheses.push(lang === "zh" ? "如果把 offer 收窄到一个 ICP 和一个紧急 use case，转化质量应该会改善。" : "If the offer is made more specific to one ICP and one urgent use case, conversion quality should improve.");
+      }
+      if (includesAny(text, ["traffic", "seo", "content", "x", "reddit", "launch", "landing", "流量", "内容", "发布", "落地页"])) {
+        blindSpots.push(lang === "zh" ? "发布可能带来了注意力，但还没有足够证据说明谁感兴趣，以及为什么感兴趣。" : "The launch may be producing attention without enough evidence about who is interested and why.");
+        hypotheses.push(lang === "zh" ? "如果每个发布物都绑定一个证据问题，团队会比单纯多发内容学得更快。" : "If each launch artifact is tied to one evidence question, the team will learn faster than by publishing more.");
+      }
+      if (includesAny(text, ["sales", "outbound", "lead", "demo", "pipeline", "gtm", "销售", "线索", "管道", "演示"])) {
+        blindSpots.push(lang === "zh" ? "GTM 问题可能在 outbound 数量之前：ICP、时机信号、叙事或买方 trigger。" : "The GTM issue may be upstream of outbound volume: ICP, timing signal, narrative, or buyer trigger.");
+        hypotheses.push(lang === "zh" ? "如果 outreach 面向更窄的 trigger-based segment，回复质量应先于规模提升。" : "If outreach targets a narrower trigger-based segment, reply quality should improve before volume scales.");
+      }
+      if (includesAny(text, ["team", "meeting", "repeat", "again", "context", "docs", "notion", "lark", "团队", "会议", "反复", "重复", "上下文", "文档", "飞书"])) {
+        blindSpots.push(lang === "zh" ? "组织可能正在丢失记忆。反复讨论说明上下文和决策还不能被复用。" : "The organization may be losing memory. Repeated discussions are a sign that context and decisions are not reusable.");
+        upgrades.push(lang === "zh" ? "建立决策记忆：为反复问题记录假设、证据、owner、下一步行动和 review 日期。" : "Create a decision memory: assumptions, evidence, owner, next action, and review date for recurring issues.");
+      }
+      if (includesAny(text, ["seed", "user", "users", "icp", "retention", "activation", "cohort", "usage", "种子", "用户", "留存", "激活", "使用", "行为"])) {
+        blindSpots.push(lang === "zh" ? "ICP 可能过早按身份标签定义，而不是按重复行为和真实项目使用定义。" : "The ICP may be defined too early by profile labels instead of repeated behavior and real project usage.");
+        hypotheses.push(lang === "zh" ? "如果按使用深度和重复工作流分层种子用户，最强 ICP 会比按 job title 更清晰。" : "If seed users are segmented by usage depth and recurring workflows, the strongest ICP should become clearer than by job title.");
+      }
+      if (includesAny(text, ["base", "memory", "project", "client", "file", "files", "deliverable", "report", "pdf", "记忆", "项目", "客户", "文件", "交付物", "报告"])) {
+        blindSpots.push(lang === "zh" ? "留存机制可能不是通用聊天质量，而是项目记忆和交付物连续性。" : "The retention mechanism may be project memory and deliverable continuity, not generic chat quality.");
+        upgrades.push(lang === "zh" ? "建立一个可复用项目工作区模式：context base、分析 threads、任务状态和最终交付物。" : "Create one reusable project workspace pattern: context base, analysis threads, task state, and final deliverable.");
+      }
+      if (includesAny(text, ["ai", "agent", "automation", "codex", "workflow", "chatgpt", "自动化", "工作流"])) {
+        blindSpots.push(lang === "zh" ? "AI 可能仍停留在个人效率工具，而不是重复工作流的经营层。" : "AI may still be used as individual productivity instead of an operating layer for repeated workflows.");
+        upgrades.push(lang === "zh" ? "选择一个重复工作流，把它变成可复用 AI-native 循环：上下文、prompt/skill、review gate 和 owner。" : "Pick one repeated workflow and turn it into a reusable AI-native loop: context, prompt/skill, review gate, owner.");
+      }
+
+      if (!blindSpots.length) {
+        blindSpots.push(lang === "zh" ? "第一个盲区可能是证据纪律：当前问题需要被表达成可测试假设。" : "The first blind spot is likely evidence discipline: the current issue needs to be framed as a testable assumption.");
+        blindSpots.push(lang === "zh" ? "第二个盲区可能是阶段错配：团队可能过早使用了后期阶段 playbook。" : "The second blind spot may be stage mismatch: the team may be applying a later-stage playbook too early.");
+      }
+      if (!hypotheses.length) {
+        hypotheses.push(lang === "zh" ? "如果团队为未来七天定义一个可衡量的证据问题，下一步行动会更清晰。" : "If the team defines one measurable evidence question for the next seven days, the next action will become clearer.");
+      }
+      if (!upgrades.length) {
+        upgrades.push(lang === "zh" ? "从轻量 AI-native 升级开始：把这次 review 转成可复用 context note 和 decision log。" : "Start with a lightweight AI-native upgrade: turn this review into a reusable context note and decision log.");
+      }
+
+      const nextActions = lang === "zh"
+        ? ["选择一个本周要验证的盲区。", "定义什么证据会改变决策。", "如果问题影响战略、GTM 或团队工作流，预约一次更深的 review。"]
+        : ["Choose one blind spot to validate this week.", "Define the evidence that would change the decision.", "Book a deeper review if the issue affects strategy, GTM, or team workflow."];
+
+      return { blindSpots: blindSpots.slice(0, 4), hypotheses: hypotheses.slice(0, 3), upgrades: upgrades.slice(0, 2), nextActions };
+    }
+
+    function renderList(title, items) {
+      return `<article class="result-card"><h3>${title}</h3><ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul></article>`;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const review = buildReview(data);
+      const lang = getLang();
+      output.className = "result";
+      output.innerHTML = `
+        <div class="pill-row"><span class="pill">${stageNames[lang][data.stage] || data.stage}</span><span class="pill">${lang === "zh" ? "本地 preview" : "Local preview"}</span></div>
+        ${renderList(lang === "zh" ? "可能的盲区" : "Possible blind spots", review.blindSpots)}
+        ${renderList(lang === "zh" ? "需要验证的假设" : "Hypotheses to validate", review.hypotheses)}
+        ${renderList(lang === "zh" ? "AI-native 工作流升级" : "AI-native workflow upgrade", review.upgrades)}
+        ${renderList(lang === "zh" ? "下一步行动" : "Next actions", review.nextActions)}
+        <div class="cta-row"><a class="button primary" href="https://calendly.com/yukiyukiai" target="_blank" rel="noreferrer">${lang === "zh" ? "和 Yuki 聊聊" : "Talk to Yuki"}</a></div>
+      `;
+    });
+
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        output.className = "empty";
+        output.textContent = getLang() === "zh" ? "填写语境并生成 preview。" : "Fill in the context and generate a preview.";
+      }, 0);
+    });
+
+    document.getElementById("load-beta").addEventListener("click", () => {
+      const lang = getLang();
+      form.stage.value = "prepmf";
+      form.stuck.value = lang === "zh" ? "我们有一批邀请内测用户，但大多数用户只试用一两次。少数用户会带着真实项目、客户工作、研究主题或多轮工作流反复回来。我不确定 ICP 应该按 job title 定义，还是按使用行为定义。" : "We have a group of invited beta users, but most users only try the product once or twice. A smaller set returns repeatedly with real projects, client work, research topics, or multi-session workflows. I am not sure whether our ICP should be defined by job title or by usage behavior.";
+      form.launch.value = lang === "zh" ? "我们做了内测，收集了用户反馈，review 了使用天数、小时数、sessions 和 dialogs，看到 memory、project context、files 和 deliverable-oriented work 附近有强信号。" : "We launched an inner beta, collected user feedback, reviewed usage days / hours / sessions / dialogs, and saw strong signals around memory, project context, files, and deliverable-oriented work.";
+      form.aiuse.value = lang === "zh" ? "产品本身是 AI-native 的，但团队还需要更清晰的经营循环：如何把用户证据转成 ICP 假设、onboarding、workflow templates、产品优先级和 follow-up interviews。" : "The product itself is AI-native, but the team still needs a clearer operating loop: how to turn user evidence into ICP hypotheses, onboarding, workflow templates, product priorities, and follow-up interviews.";
+      form.repeat.value = lang === "zh" ? "同样的问题一直反复出现：谁是真种子用户，哪些 use cases 会留存，memory/base 是否是 wedge，如何解释任务状态，以及哪个 workflow 应该成为第一个可重复 playbook。" : "The same questions keep repeating: who are true seed users, which use cases retain, whether memory/base is the wedge, how to explain task state, and what workflow should become the first repeatable playbook.";
+      form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    });
+
+    document.querySelector("[data-lang-toggle]")?.addEventListener("click", () => {
+      setLanguage(getLang() === "zh" ? "en" : "zh");
+    });
+
+    setLanguage(getLang());
+  </script>
+</body>
+</html>

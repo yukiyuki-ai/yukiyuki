@@ -14,6 +14,10 @@
 | `GTM.html` | `https://yukiyuki.ai/GTM` | GTM 落地页 |
 | `competitiveresearch.html` | `https://yukiyuki.ai/competitiveresearch` | 竞品研究 |
 | `founderaicoach.html` | `https://yukiyuki.ai/founderaicoach` | Founder AI Coach |
+| `founderaicoach/methodology.html` | `https://yukiyuki.ai/founderaicoach/methodology` | Founder AI Coach 方法论 |
+| `founderaicoach/capabilities.html` | `https://yukiyuki.ai/founderaicoach/capabilities` | Founder AI Coach 能力全景图 |
+| `founderaicoach/playbooks.html` | `https://yukiyuki.ai/founderaicoach/playbooks` | AI-native 团队 playbooks |
+| `founderaicoach/operatingreview.html` | `https://yukiyuki.ai/founderaicoach/operatingreview` | Founder Operating Review 本地 demo |
 | `stagedistiller.html` | `https://yukiyuki.ai/stagedistiller` | Stage Distiller 阶段诊断（外部开源 skill 展示页） |
 | `founderip.html` | `https://yukiyuki.ai/founderip` | Founder IP hub |
 | `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
