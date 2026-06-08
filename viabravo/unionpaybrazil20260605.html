@@ -200,9 +200,24 @@
     }
     .table-wrap { width: 100%; overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); }
     table { width: 100%; min-width: 760px; border-collapse: collapse; background: #fff; font-size: 13px; line-height: 1.48; }
+    .high-signal-table { min-width: 1160px; }
+    .high-signal-table th:first-child, .high-signal-table td:first-child { width: 260px; }
+    .high-signal-table th:nth-child(6), .high-signal-table td:nth-child(6) { width: 260px; }
     th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
     th { position: sticky; top: 0; z-index: 1; background: #edf3f2; color: var(--ink); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: 0; }
+    .cell-links {
+      display: grid;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .cell-links a {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.32;
+    }
     .private-banner {
       margin: 0 0 24px;
       padding: 13px 15px;
@@ -340,7 +355,99 @@
 <h2 id="source-coverage">Source Coverage</h2>
 <div class="table-wrap"><table><thead><tr><th>Source</th><th>Coverage</th><th>Role</th><th>Caveat</th></tr></thead><tbody><tr><td>Reddit</td><td>50 条相关帖子 inventory，覆盖 Huawei NFC、Brazil payment、China travel、medical/check-up。</td><td>用户痛点、workflow、反对意见、现有 workaround。</td><td>Reddit native JSON / old Reddit 在当前环境超时；这是 public-search-surface scan，不是 API 全量。</td></tr><tr><td>X / Hermes</td><td>只读搜索 viaBravo/UnionPay Brazil/Huawei NFC/China payment。</td><td>快速叙事和近期传播发现。</td><td>exact viaBravo 讨论很少；X 结果不能当事实证明。</td></tr><tr><td>Official sources</td><td>China gov/PBOC/Beijing payment guide、UnionPay offers、Via Bravo/App Store。</td><td>产品事实、支付政策、优惠权益、可用性边界。</td><td>官方源不能证明用户会开卡；优惠资格需按 BIN/卡等级确认。</td></tr><tr><td>Web/news/government</td><td>Brazil-China trade、Canton Fair / sourcing context、Brazil-China business volume。</td><td>证明 B2B/importer/trade-travel 是合理 segment。</td><td>商务规模不等于消费者开卡需求。</td></tr><tr><td>GitHub</td><td>未使用。</td><td>本需求不是 developer adoption。</td><td>不相关。</td></tr><tr><td>Hacker News</td><td>未使用。</td><td>本需求不是技术早期采用或 hacker skepticism。</td><td>不相关。</td></tr></tbody></table></div>
 <h2 id="highest-signal-evidence">Highest-Signal Evidence</h2>
-<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Source</th><th>Signal Type</th><th>Strength</th><th>Actionability</th><th>Interpretation</th><th>Caveat</th></tr></thead><tbody><tr><td><a href="https://www.reddit.com/r/HuaweiWatchGT/comments/1svxknj/finalmente_pagamento_por_aproxima%C3%A7%C3%A3o_nos_relogios/" target="_blank" rel="noopener noreferrer">r/HuaweiWatchGT viaBravo + Huawei NFC setup thread</a></td><td>Reddit</td><td>Workflow / Validation</td><td>High</td><td>High</td><td>用户已经在用 Via Bravo 开户、Pix 充值、绑定 Huawei Wallet/Health、测试 NFC。</td><td>流程仍偏 early adopter，POS/机型兼容不稳定。</td></tr><tr><td><a href="https://www.reddit.com/r/Huawei/comments/1so5fyn/huawei_has_begun_testing_unionpay_cards_in_brazil/" target="_blank" rel="noopener noreferrer">r/Huawei: UnionPay cards testing in Brazil</a></td><td>Reddit</td><td>Product move / Validation</td><td>High</td><td>High</td><td>Huawei 用户有明确开卡理由：为 Huawei 支付拿到 UnionPay card。</td><td>规模未知。</td></tr><tr><td>Via Bravo app/landing positioning: Brazil + China, Pix, UnionPay virtual card</td><td>Official / App Store</td><td>Product Move</td><td>High</td><td>High</td><td>产品本身已具备“Brazil-only onboarding + global UnionPay acceptance + China use case”的叙事基础。</td><td>具体 card tier、ATM、wallet binding、优惠资格仍需确认。</td></tr><tr><td>China official visitor payment guidance says UnionPay is accepted by POS terminals while other bank cards depend on logos</td><td>Official</td><td>Product / Policy</td><td>High</td><td>High</td><td>支撑 “UnionPay-native China payment rail” 的事实基础。</td><td>仍需实测 Brazil-issued Via Bravo card。</td></tr><tr><td>Beijing payment facilitation says WeChat Pay waives 3% fee for some international-card transactions and supports Visa/MC/UnionPay</td><td>Official</td><td>Counter-evidence / Substitute</td><td>High</td><td>High</td><td>Visa/Mastercard 不是不能用；Via Bravo 应定位为 China payment backup，不是替代所有外卡。</td><td>政策/优惠会变，需要上线前刷新。</td></tr><tr><td>UnionPay China offers: merchant, metro, dining, IHG, medical benefit</td><td>Official</td><td>Product Move / Content Opportunity</td><td>Medium-High</td><td>Medium</td><td>可做 “China Benefit Tracker” 和 travel campaign hook。</td><td>Brazil-issued Via Bravo card 是否适用未确认。</td></tr><tr><td><a href="https://www.reddit.com/r/viagens/comments/1q6g3zb" target="_blank" rel="noopener noreferrer">r/viagens / r/chinatravel / r/travelchina China payment prep threads</a></td><td>Reddit</td><td>Pain / Workflow</td><td>High</td><td>High</td><td>巴西/葡语旅行者担心 Alipay/WeChat/信用卡/备用支付路径。</td><td>他们不一定主动搜索 UnionPay；需要教育和分发。</td></tr><tr><td>X/Hermes scan: exact viaBravo public discussion is niche; Huawei Wallet test is the clearest recent item</td><td>X / Hermes</td><td>Narrative / Product Move</td><td>Medium</td><td>Medium</td><td>社媒叙事不广，说明 paid budget 要买场景转化，不是蹭自然热度。</td><td>X links not treated as verified facts without official/user corroboration。</td></tr><tr><td>Brazil-China trade/government/news context</td><td>Web / Government</td><td>Buyer / Market Context</td><td>Medium</td><td>Medium</td><td>B2B/importer/Canton Fair 人群有真实中巴流动场景。</td><td>需要渠道合作或 outbound 数据验证。</td></tr></tbody></table></div>
+<div class="table-wrap">
+  <table class="high-signal-table">
+    <thead>
+      <tr><th>Evidence</th><th>Source</th><th>Signal Type</th><th>Strength</th><th>Actionability</th><th>Interpretation</th><th>Caveat</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.reddit.com/r/HuaweiWatchGT/comments/1svxknj/finalmente_pagamento_por_aproxima%C3%A7%C3%A3o_nos_relogios/" target="_blank" rel="noopener noreferrer">r/HuaweiWatchGT viaBravo + Huawei NFC setup thread</a></td>
+        <td>Reddit</td><td>Workflow / Validation</td><td>High</td><td>High</td>
+        <td>用户已经在用 Via Bravo 开户、Pix 充值、绑定 Huawei Wallet/Health、测试 NFC。</td>
+        <td>流程仍偏 early adopter，POS/机型兼容不稳定。</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.reddit.com/r/Huawei/comments/1so5fyn/huawei_has_begun_testing_unionpay_cards_in_brazil/" target="_blank" rel="noopener noreferrer">r/Huawei: UnionPay cards testing in Brazil</a></td>
+        <td>Reddit</td><td>Product move / Validation</td><td>High</td><td>High</td>
+        <td>Huawei 用户有明确开卡理由：为 Huawei 支付拿到 UnionPay card。</td>
+        <td>规模未知。</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://www.viabravo.com.br/pt-BR/app-landing/" target="_blank" rel="noopener noreferrer">Via Bravo app/landing positioning: Brazil + China, Pix, UnionPay virtual card</a>
+          <div class="cell-links">
+            <a href="https://apps.apple.com/br/app/viabravo/id6747704646" target="_blank" rel="noopener noreferrer">Via Bravo App Store listing</a>
+          </div>
+        </td>
+        <td>Official / App Store</td><td>Product Move</td><td>High</td><td>High</td>
+        <td>产品本身已具备“Brazil-only onboarding + global UnionPay acceptance + China use case”的叙事基础。</td>
+        <td>具体 card tier、ATM、wallet binding、优惠资格仍需确认。</td>
+      </tr>
+      <tr>
+        <td><a href="https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html" target="_blank" rel="noopener noreferrer">China official visitor payment guidance says UnionPay is accepted by POS terminals while other bank cards depend on logos</a></td>
+        <td>Official</td><td>Product / Policy</td><td>High</td><td>High</td>
+        <td>支撑 “UnionPay-native China payment rail” 的事实基础。</td>
+        <td>仍需实测 Brazil-issued Via Bravo card。</td>
+      </tr>
+      <tr>
+        <td><a href="https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html" target="_blank" rel="noopener noreferrer">Beijing payment facilitation says WeChat Pay waives 3% fee for some international-card transactions and supports Visa/MC/UnionPay</a></td>
+        <td>Official</td><td>Counter-evidence / Substitute</td><td>High</td><td>High</td>
+        <td>Visa/Mastercard 不是不能用；Via Bravo 应定位为 China payment backup，不是替代所有外卡。</td>
+        <td>政策/优惠会变，需要上线前刷新。</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://www.unionpayintl.com/hk/promotion/en/promo_overseas_offers_gba.html" target="_blank" rel="noopener noreferrer">UnionPay China offers: merchant, metro, dining, IHG, medical benefit</a>
+          <div class="cell-links">
+            <a href="https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/961933347521?type=1" target="_blank" rel="noopener noreferrer">UnionPay IHG China offer</a>
+            <a href="https://m.unionpayintl.com/cardholderServ/serviceCenter/merchant/1004737018464?type=1" target="_blank" rel="noopener noreferrer">UnionPay MSH China medical benefit</a>
+          </div>
+        </td>
+        <td>Official</td><td>Product Move / Content Opportunity</td><td>Medium-High</td><td>Medium</td>
+        <td>可做 “China Benefit Tracker” 和 travel campaign hook。</td>
+        <td>Brazil-issued Via Bravo card 是否适用未确认。</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://www.reddit.com/r/viagens/comments/1q6g3zb" target="_blank" rel="noopener noreferrer">r/viagens / r/chinatravel / r/travelchina China payment prep threads</a>
+          <div class="cell-links">
+            <a href="https://www.reddit.com/r/viagens/comments/18w4iqh" target="_blank" rel="noopener noreferrer">r/viagens: 30 dias na China ou metade China e Japão?</a>
+            <a href="https://www.reddit.com/r/viagens/comments/1p7gfuj/china_eu_fui_e_vou_deixar_umas_dicas/" target="_blank" rel="noopener noreferrer">r/viagens: China travel tips</a>
+            <a href="https://www.reddit.com/r/viagens/comments/1ti2q83/viagem_para_china/" target="_blank" rel="noopener noreferrer">r/viagens: Viagem para China</a>
+          </div>
+        </td>
+        <td>Reddit</td><td>Pain / Workflow</td><td>High</td><td>High</td>
+        <td>巴西/葡语旅行者担心 Alipay/WeChat/信用卡/备用支付路径。</td>
+        <td>他们不一定主动搜索 UnionPay；需要教育和分发。</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://x.com/i/status/2045169906673385921" target="_blank" rel="noopener noreferrer">X/Hermes scan: exact viaBravo public discussion is niche; Huawei Wallet test is the clearest recent item</a>
+          <div class="cell-links">
+            <a href="https://x.com/RafaelFontana/status/1947494165161332925" target="_blank" rel="noopener noreferrer">X/Hermes reference 2</a>
+            <a href="https://x.com/RafaelFontana/status/1948209773821968810" target="_blank" rel="noopener noreferrer">X/Hermes reference 3</a>
+          </div>
+        </td>
+        <td>X / Hermes</td><td>Narrative / Product Move</td><td>Medium</td><td>Medium</td>
+        <td>社媒叙事不广，说明 paid budget 要买场景转化，不是蹭自然热度。</td>
+        <td>X links not treated as verified facts without official/user corroboration。</td>
+      </tr>
+      <tr>
+        <td>
+          <a href="https://www.gov.br/agricultura/en/news/china-is-the-leading-destination-for-brazilian-exports" target="_blank" rel="noopener noreferrer">Brazil-China trade/government/news context</a>
+          <div class="cell-links">
+            <a href="https://www.gov.br/agricultura/en/news/brazil-china-dialogue-on-food-security-held-in-beijing" target="_blank" rel="noopener noreferrer">Brazil-China food security dialogue</a>
+            <a href="https://www.scmp.com/news/china/diplomacy/article/3339924/brazil-china-trade-hits-record-us171-billion-2025-us-tariffs-prompt-export-pivot" target="_blank" rel="noopener noreferrer">SCMP: Brazil-China trade record</a>
+          </div>
+        </td>
+        <td>Web / Government</td><td>Buyer / Market Context</td><td>Medium</td><td>Medium</td>
+        <td>B2B/importer/Canton Fair 人群有真实中巴流动场景。</td>
+        <td>需要渠道合作或 outbound 数据验证。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <h2 id="signal-clusters">Signal Clusters</h2>
 <h3 id="cluster-1-huawei-nfc-是最接近-现在开卡-的场景">Cluster 1: Huawei NFC 是最接近“现在开卡”的场景</h3>
 <ul><li>Evidence: Reddit Huawei/HuaweiWatchGT threads; Hermes/X 也只在 Huawei Wallet test 上找到相对贴近的 recent signal；Via Bravo 产品本身支持 Pix + UnionPay card。</li><li>Interpretation: 这不是普通金融产品购买，而是 device utility unlock。用户想让 Huawei 手机/手表在巴西能刷 NFC。</li><li>Confidence: High for pain/workflow; Medium for scalable CAC.</li><li>Implication: 第一条 campaign lane 应该是 Huawei NFC activation。做官方机型表、POS/acquirer 兼容表、首刷教程、失败反馈表、referral reward。</li></ul>
