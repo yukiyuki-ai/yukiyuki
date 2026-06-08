@@ -24,6 +24,7 @@
 | `founderip/foundercontentos.html` | `https://yukiyuki.ai/founderip/foundercontentos` | Founder Content OS |
 | `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
 | `subscriptionrecovery/reddit.html` | `https://yukiyuki.ai/subscriptionrecovery/reddit` | Subscription Recovery Reddit 分析 |
+| `viabravo/unionpaybrazil20260605.html` | `https://yukiyuki.ai/viabravo/unionpaybrazil20260605` | Via Bravo + UnionPay Brazil research brief（隐藏 noindex 页面） |
 | `vibeknow/calculator.html` | `https://yukiyuki.ai/vibeknow/calculator` | Vibeknow 计算器 |
 | `anytoken/calculator.html` | `https://yukiyuki.ai/anytoken/calculator` | Anytoken 计算器 |
 | `anytoken/gtm.html` | `https://yukiyuki.ai/anytoken/gtm` | Anytoken GTM 看板 |

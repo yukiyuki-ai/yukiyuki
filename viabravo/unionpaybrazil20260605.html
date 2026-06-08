@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Via Bravo + UnionPay Brazil Research Brief | yukiyuki.ai</title>
+  <meta name="description" content="Client research brief on Via Bravo + UnionPay Brazil 10,000-card campaign signals, GTM lanes, evidence and validation plan.">
+  <link rel="canonical" href="https://yukiyuki.ai/viabravo/unionpaybrazil20260605">
+  <meta name="theme-color" content="#f6f7f9">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f0f3f5;
+      --ink: #14191f;
+      --ink-soft: #39424d;
+      --muted: #66707d;
+      --line: #dfe5ea;
+      --line-strong: #c6d0d8;
+      --accent: #1c7c74;
+      --accent-soft: #dff2ef;
+      --gold: #c98322;
+      --gold-soft: #f7ead3;
+      --danger: #9b3f3f;
+      --radius: 8px;
+      --sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(28, 124, 116, 0.08), transparent 360px),
+        radial-gradient(circle at 12% 0%, rgba(201, 131, 34, 0.12), transparent 360px),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      letter-spacing: 0;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { width: min(calc(100% - 40px), var(--content)); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(198, 208, 216, 0.72);
+      background: rgba(246, 247, 249, 0.86);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
+      backdrop-filter: blur(12px) saturate(145%);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .wordmark { color: var(--ink); font-weight: 720; font-size: 14px; }
+    .access-note { color: var(--muted); font-size: 12px; }
+    .hero { padding: 64px 0 34px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 760;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 { max-width: 980px; margin: 0 0 18px; font-size: clamp(34px, 6vw, 68px); line-height: 0.98; letter-spacing: 0; }
+    .subtitle { max-width: 840px; margin: 0; color: var(--ink-soft); font-size: 19px; line-height: 1.55; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .summary-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 12px; margin: 20px 0 34px; }
+    .summary-card {
+      min-height: 150px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 18px 48px rgba(25, 31, 38, 0.06);
+    }
+    .summary-card strong { display: block; margin-bottom: 9px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .summary-card p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+    .summary-card.feature { background: linear-gradient(145deg, rgba(28,124,116,0.10), rgba(255,255,255,0.92)); }
+    .allocation {
+      display: grid;
+      grid-template-columns: 90px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .track { height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+    .bar { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar.gold { background: var(--gold); }
+    .bar.blue { background: #496d91; }
+    .bar.red { background: var(--danger); }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start; padding-bottom: 80px; }
+    .toc {
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 92px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .toc-title { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 760; text-transform: uppercase; letter-spacing: 0.06em; }
+    .toc a { display: block; padding: 6px 0; color: var(--ink-soft); font-size: 13px; line-height: 1.35; }
+    .toc .toc-level-3 { padding-left: 12px; color: var(--muted); font-size: 12px; }
+    .report {
+      min-width: 0;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 24px 70px rgba(25, 31, 38, 0.07);
+    }
+    .report h2 { margin: 42px 0 14px; padding-top: 8px; color: var(--ink); font-size: 27px; line-height: 1.18; }
+    .report h2:first-child { margin-top: 0; }
+    .report h3 { margin: 30px 0 12px; color: var(--ink); font-size: 20px; line-height: 1.25; }
+    .report h4 { margin: 24px 0 10px; color: var(--ink-soft); font-size: 16px; }
+    .report p { margin: 0 0 16px; color: var(--ink-soft); }
+    .report ul { margin: 0 0 18px; padding-left: 20px; }
+    .report li { margin: 7px 0; color: var(--ink-soft); }
+    .report p, .report li, .report a, .report code { overflow-wrap: anywhere; }
+    blockquote {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 650;
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      color: #283849;
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; background: #fff; font-size: 13px; line-height: 1.48; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { position: sticky; top: 0; z-index: 1; background: #edf3f2; color: var(--ink); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: 0; }
+    .private-banner {
+      margin: 0 0 24px;
+      padding: 13px 15px;
+      border: 1px solid #ead7b8;
+      border-radius: var(--radius);
+      background: var(--gold-soft);
+      color: #664515;
+      font-size: 13px;
+    }
+    .footer { padding: 0 0 42px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 940px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(calc(100% - 28px), var(--content)); }
+      .hero { padding-top: 44px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .report { padding: 22px 16px; }
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+      .allocation { grid-template-columns: 86px 1fr 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="/">yukiyuki.ai</a>
+      <span class="access-note">Unlisted client research page · noindex</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div class="eyebrow">Client Research Brief</div>
+      <h1>Multi-Source Signal Brief: Via Bravo + UnionPay Brazil 10,000-Card Campaign</h1>
+      <p class="subtitle">A multi-source signal brief for turning UnionPay market budget into Via Bravo card issuance, Pix top-up, and first-use behavior in Brazil.</p>
+      <div class="meta-row">
+        <span class="pill">Date · 2026-06-05</span>
+        <span class="pill">Scope · Brazil + China payment readiness</span>
+        <span class="pill">Target · 10,000 issued cards</span>
+        <span class="pill">Status · Unlisted online version</span>
+      </div>
+    </section>
+
+    <section class="shell summary-grid" aria-label="Executive summary">
+      <div class="summary-card feature">
+        <strong>Bottom line</strong>
+        <p>第一波预算应主打 Huawei NFC activation + China payment readiness，而不是泛泛宣传 “UnionPay 挑战 Visa/Mastercard”。</p>
+      </div>
+      <div class="summary-card">
+        <strong>Confidence</strong>
+        <p>Huawei NFC 与中国支付准备度为 Medium-High；B2B/importer travel 为 Medium；医疗权益方向仍需验证。</p>
+      </div>
+      <div class="summary-card">
+        <strong>Route</strong>
+        <p>GTM Research + Product Validation。证据足够指导 campaign lane，还不足以锁定预算规模。</p>
+      </div>
+      <div class="summary-card">
+        <strong>Next action</strong>
+        <p>用 2 周做四条 acquisition lane 的小规模测试：Huawei NFC、China kit、sourcing travel、medical pilot。</p>
+      </div>
+    </section>
+
+    <section class="shell summary-grid" aria-label="Budget allocation">
+      <div class="summary-card feature">
+        <strong>Recommended GTM allocation</strong>
+        <div class="allocation"><span>Huawei NFC</span><div class="track"><div class="bar" style="width:40%"></div></div><span>40%</span></div>
+        <div class="allocation"><span>China travel</span><div class="track"><div class="bar gold" style="width:30%"></div></div><span>30%</span></div>
+        <div class="allocation"><span>B2B/importer</span><div class="track"><div class="bar blue" style="width:20%"></div></div><span>20%</span></div>
+        <div class="allocation"><span>Medical pilot</span><div class="track"><div class="bar red" style="width:10%"></div></div><span>10%</span></div>
+      </div>
+      <div class="summary-card">
+        <strong>Strongest signal</strong>
+        <p>Huawei 用户已经有具体 workflow：Via Bravo 开户、Pix 充值、绑定 Huawei Wallet/Health、测试 NFC。</p>
+      </div>
+      <div class="summary-card">
+        <strong>Main positioning</strong>
+        <p>Alipay + WeChat Pay + Via Bravo UnionPay backup，而不是“替代 Visa”。</p>
+      </div>
+      <div class="summary-card">
+        <strong>Key risk</strong>
+        <p>不是用户不知道 UnionPay，而是开卡后首次使用失败，伤害 referral 和社群信任。</p>
+      </div>
+    </section>
+
+    <section class="shell layout">
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">Sections</p>
+        <a class="toc-level-2" href="#decision-question">Decision Question</a><a class="toc-level-2" href="#executive-read">Executive Read</a><a class="toc-level-2" href="#source-coverage">Source Coverage</a><a class="toc-level-2" href="#highest-signal-evidence">Highest-Signal Evidence</a><a class="toc-level-2" href="#signal-clusters">Signal Clusters</a><a class="toc-level-3" href="#cluster-1-huawei-nfc-是最接近-现在开卡-的场景">Cluster 1: Huawei NFC 是最接近“现在开卡”的场景</a><a class="toc-level-3" href="#cluster-2-中国旅行支付是更大的开卡理由-但要做成-checklist-而不是卡广告">Cluster 2: 中国旅行支付是更大的开卡理由，但要做成 checklist 而不是卡广告</a><a class="toc-level-3" href="#cluster-3-visa-mastercard-是替代品-不是失效品">Cluster 3: Visa/Mastercard 是替代品，不是失效品</a><a class="toc-level-3" href="#cluster-4-中巴商务-进口-展会人群可能比普通游客更高质量">Cluster 4: 中巴商务/进口/展会人群可能比普通游客更高质量</a><a class="toc-level-3" href="#cluster-5-医疗-牙科-植发-体检是高意图-pilot-不是第一波规模引擎">Cluster 5: 医疗/牙科/植发/体检是高意图 pilot，不是第一波规模引擎</a><a class="toc-level-2" href="#cross-source-confirmation">Cross-Source Confirmation</a><a class="toc-level-2" href="#competitor-or-substitute-map">Competitor Or Substitute Map</a><a class="toc-level-2" href="#strategic-implications">Strategic Implications</a><a class="toc-level-2" href="#suggested-downstream-route">Suggested Downstream Route</a><a class="toc-level-2" href="#validation-plan">Validation Plan</a><a class="toc-level-2" href="#evidence-notes-and-uncertainty">Evidence Notes And Uncertainty</a><a class="toc-level-2" href="#source-links">Source Links</a>
+      </aside>
+      <article class="report">
+        <div class="private-banner">This page is intentionally unlisted and marked noindex. It is still a static web page: anyone with the exact URL can access it unless Cloudflare Access or another server-side gate is added.</div>
+        <p>Related artifacts:</p>
+<ul><li>Reddit-only brief: <code>reddit-signal-brief-viabravo-unionpay-10000-cards-2026-06-05.md</code></li><li>Reddit evidence scan: <code>reddit-unionpay-brazil-scan-2026-06-05.md</code></li><li>Reddit posts workbook: <code>outputs/viabravo_reddit_posts_xlsx/viabravo_unionpay_reddit_posts_inventory_2026-06-05.xlsx</code></li></ul>
+<h2 id="decision-question">Decision Question</h2>
+<p>Via Bravo 当前开卡量少。UnionPay 已提供市场预算，目标是帮助 Via Bravo 在巴西新增 10,000 张 UnionPay card。</p>
+<p>本轮 multi-source signal 要回答：</p>
+<blockquote>哪些巴西本地人有足够具体的理由现在注册 Via Bravo UnionPay card？哪些中国使用场景、本地 Huawei NFC 场景、优惠权益、商务旅行场景和渠道，可以把预算转化成开卡、Pix 充值和首刷？</blockquote>
+<p>强证据标准：</p>
+<ul><li>多个来源支持同一个使用场景。</li><li>至少一个来源是官方/primary source，能确认产品、政策或权益事实。</li><li>至少一个用户讨论来源能证明真实痛点或 workflow。</li><li>能直接导向 campaign test，而不是只说明“大家知道 UnionPay”。</li></ul>
+<h2 id="executive-read">Executive Read</h2>
+<ul><li>Bottom line: multi-source 后结论比 Reddit-only 更清楚。第一波预算应主打 <strong>Huawei NFC activation + China payment readiness</strong>，而不是泛泛宣传 “UnionPay 挑战 Visa/Mastercard”。</li><li>Confidence: Medium-High for Huawei NFC and China payment readiness; Medium for B2B/importer travel; Low-Medium for medical/dental/hair/check-up as acquisition lane until eligibility and partners are confirmed.</li><li>Recommended route: <code>GTM Research</code> + <code>Product Validation</code>。这不是纯内容选题，而是发卡增长 campaign 的渠道/定位/实验设计。</li><li>Next action: 用 2 周做 4 条 acquisition lane 的小规模测试：Huawei NFC、China Payment Kit、China sourcing/Canton Fair、medical/check-up pilot。</li></ul>
+<h2 id="source-coverage">Source Coverage</h2>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Coverage</th><th>Role</th><th>Caveat</th></tr></thead><tbody><tr><td>Reddit</td><td>50 条相关帖子 inventory，覆盖 Huawei NFC、Brazil payment、China travel、medical/check-up。</td><td>用户痛点、workflow、反对意见、现有 workaround。</td><td>Reddit native JSON / old Reddit 在当前环境超时；这是 public-search-surface scan，不是 API 全量。</td></tr><tr><td>X / Hermes</td><td>只读搜索 viaBravo/UnionPay Brazil/Huawei NFC/China payment。</td><td>快速叙事和近期传播发现。</td><td>exact viaBravo 讨论很少；X 结果不能当事实证明。</td></tr><tr><td>Official sources</td><td>China gov/PBOC/Beijing payment guide、UnionPay offers、Via Bravo/App Store。</td><td>产品事实、支付政策、优惠权益、可用性边界。</td><td>官方源不能证明用户会开卡；优惠资格需按 BIN/卡等级确认。</td></tr><tr><td>Web/news/government</td><td>Brazil-China trade、Canton Fair / sourcing context、Brazil-China business volume。</td><td>证明 B2B/importer/trade-travel 是合理 segment。</td><td>商务规模不等于消费者开卡需求。</td></tr><tr><td>GitHub</td><td>未使用。</td><td>本需求不是 developer adoption。</td><td>不相关。</td></tr><tr><td>Hacker News</td><td>未使用。</td><td>本需求不是技术早期采用或 hacker skepticism。</td><td>不相关。</td></tr></tbody></table></div>
+<h2 id="highest-signal-evidence">Highest-Signal Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Source</th><th>Signal Type</th><th>Strength</th><th>Actionability</th><th>Interpretation</th><th>Caveat</th></tr></thead><tbody><tr><td>r/HuaweiWatchGT viaBravo + Huawei NFC setup thread</td><td>Reddit</td><td>Workflow / Validation</td><td>High</td><td>High</td><td>用户已经在用 Via Bravo 开户、Pix 充值、绑定 Huawei Wallet/Health、测试 NFC。</td><td>流程仍偏 early adopter，POS/机型兼容不稳定。</td></tr><tr><td>r/Huawei: UnionPay cards testing in Brazil</td><td>Reddit</td><td>Product move / Validation</td><td>High</td><td>High</td><td>Huawei 用户有明确开卡理由：为 Huawei 支付拿到 UnionPay card。</td><td>规模未知。</td></tr><tr><td>Via Bravo app/landing positioning: Brazil + China, Pix, UnionPay virtual card</td><td>Official / App Store</td><td>Product Move</td><td>High</td><td>High</td><td>产品本身已具备“Brazil-only onboarding + global UnionPay acceptance + China use case”的叙事基础。</td><td>具体 card tier、ATM、wallet binding、优惠资格仍需确认。</td></tr><tr><td>China official visitor payment guidance says UnionPay is accepted by POS terminals while other bank cards depend on logos</td><td>Official</td><td>Product / Policy</td><td>High</td><td>High</td><td>支撑 “UnionPay-native China payment rail” 的事实基础。</td><td>仍需实测 Brazil-issued Via Bravo card。</td></tr><tr><td>Beijing payment facilitation says WeChat Pay waives 3% fee for some international-card transactions and supports Visa/MC/UnionPay</td><td>Official</td><td>Counter-evidence / Substitute</td><td>High</td><td>High</td><td>Visa/Mastercard 不是不能用；Via Bravo 应定位为 China payment backup，不是替代所有外卡。</td><td>政策/优惠会变，需要上线前刷新。</td></tr><tr><td>UnionPay China offers: merchant, metro, dining, IHG, medical benefit</td><td>Official</td><td>Product Move / Content Opportunity</td><td>Medium-High</td><td>Medium</td><td>可做 “China Benefit Tracker” 和 travel campaign hook。</td><td>Brazil-issued Via Bravo card 是否适用未确认。</td></tr><tr><td>r/viagens / r/chinatravel / r/travelchina China payment prep threads</td><td>Reddit</td><td>Pain / Workflow</td><td>High</td><td>High</td><td>巴西/葡语旅行者担心 Alipay/WeChat/信用卡/备用支付路径。</td><td>他们不一定主动搜索 UnionPay；需要教育和分发。</td></tr><tr><td>X/Hermes scan: exact viaBravo public discussion is niche; Huawei Wallet test is the clearest recent item</td><td>X / Hermes</td><td>Narrative / Product Move</td><td>Medium</td><td>Medium</td><td>社媒叙事不广，说明 paid budget 要买场景转化，不是蹭自然热度。</td><td>X links not treated as verified facts without official/user corroboration。</td></tr><tr><td>Brazil-China trade/government/news context</td><td>Web / Government</td><td>Buyer / Market Context</td><td>Medium</td><td>Medium</td><td>B2B/importer/Canton Fair 人群有真实中巴流动场景。</td><td>需要渠道合作或 outbound 数据验证。</td></tr></tbody></table></div>
+<h2 id="signal-clusters">Signal Clusters</h2>
+<h3 id="cluster-1-huawei-nfc-是最接近-现在开卡-的场景">Cluster 1: Huawei NFC 是最接近“现在开卡”的场景</h3>
+<ul><li>Evidence: Reddit Huawei/HuaweiWatchGT threads; Hermes/X 也只在 Huawei Wallet test 上找到相对贴近的 recent signal；Via Bravo 产品本身支持 Pix + UnionPay card。</li><li>Interpretation: 这不是普通金融产品购买，而是 device utility unlock。用户想让 Huawei 手机/手表在巴西能刷 NFC。</li><li>Confidence: High for pain/workflow; Medium for scalable CAC.</li><li>Implication: 第一条 campaign lane 应该是 Huawei NFC activation。做官方机型表、POS/acquirer 兼容表、首刷教程、失败反馈表、referral reward。</li></ul>
+<h3 id="cluster-2-中国旅行支付是更大的开卡理由-但要做成-checklist-而不是卡广告">Cluster 2: 中国旅行支付是更大的开卡理由，但要做成 checklist 而不是卡广告</h3>
+<ul><li>Evidence: r/viagens、r/chinatravel、r/travelchina 中反复出现 Alipay/WeChat、外卡绑定、eSIM/VPN、Nubank/Wise、支付失败和多备份讨论；中国官方支付指南确认 UnionPay 和其他支付路径并存。</li><li>Interpretation: 用户痛点是“不知道到中国能不能顺利付款”，不是“我想办 UnionPay”。Via Bravo 需要嵌入 pre-trip payment preparation。</li><li>Confidence: High for payment anxiety; Medium for Via Bravo conversion until landing page/partner tests。</li><li>Implication: 做葡语 <code>Kit de Pagamentos na China para Brasileiros</code>，把开卡嵌入出发前准备流程。</li></ul>
+<h3 id="cluster-3-visa-mastercard-是替代品-不是失效品">Cluster 3: Visa/Mastercard 是替代品，不是失效品</h3>
+<ul><li>Evidence: Beijing inbound payment page显示 WeChat Pay 对国际卡有手续费减免，并支持 Visa/Mastercard/UnionPay 等；Reddit 旅行帖里 Visa/Nubank/Wise/国际卡仍是默认选择。</li><li>Interpretation: “Visa 不能用”是错误定位；更好的定位是 “China payment redundancy + UnionPay-native acceptance + eligible UnionPay benefits”。</li><li>Confidence: High.</li><li>Implication: 文案应写成 “Alipay + WeChat Pay + Via Bravo UnionPay backup”，而不是 “换掉 Visa”。</li></ul>
+<h3 id="cluster-4-中巴商务-进口-展会人群可能比普通游客更高质量">Cluster 4: 中巴商务/进口/展会人群可能比普通游客更高质量</h3>
+<ul><li>Evidence: Brazil-China trade 官方/新闻资料支持中巴商务流动；r/empreendedorismo 出现中国进口付款讨论；Canton Fair / sourcing 是明确 travel moment。</li><li>Interpretation: 这类用户可能 CAC 更高，但更懂中国支付和备份支付价值，且交易额/复用可能更高。</li><li>Confidence: Medium.</li><li>Implication: 做 <code>China sourcing trip payment kit</code>，绑定 Canton Fair、义乌/广州/深圳采购、进口社群、商会、WhatsApp/LinkedIn outbound。</li></ul>
+<h3 id="cluster-5-医疗-牙科-植发-体检是高意图-pilot-不是第一波规模引擎">Cluster 5: 医疗/牙科/植发/体检是高意图 pilot，不是第一波规模引擎</h3>
+<ul><li>Evidence: Reddit 有中国医院/体检体验讨论；UnionPay 有 MSH China 私立医疗机构权益；但可见 eligibility list 未显示 Brazil。</li><li>Interpretation: 这个方向有内容和高客单价潜力，但不能承诺权益。</li><li>Confidence: Low-Medium.</li><li>Implication: 先做 5-10 个合作方/用户 pilot，确认 Brazil-issued Via Bravo card 是否 eligible，再决定是否扩大。</li></ul>
+<h2 id="cross-source-confirmation">Cross-Source Confirmation</h2>
+<p>Confirmed by multiple sources:</p>
+<ul><li>Huawei NFC 是最接近当前开卡的具体需求：Reddit 用户 workflow + X/Hermes recent test + Via Bravo/UnionPay/Huawei 产品叙事互相支撑。</li><li>中国旅行支付需要多路径备份：Reddit 用户痛点 + 中国官方支付指南 + Beijing WeChat Pay 国际卡政策共同支持。</li><li>Via Bravo 不应主打政治/宏大替代叙事：Reddit/X 上政治噪音多，但直接转化信号弱。</li></ul>
+<p>Supported by one source only:</p>
+<ul><li>Brazil-issued Via Bravo cards 是否适用 UnionPay 医疗权益：目前只看到 UnionPay 医疗权益官方页，不足以确认 Brazil 适用。</li><li>具体 POS/acquirer 覆盖，如 Cielo/Stone/Rede/Getnet：主要来自 Reddit 用户测试和评论，需要 Via Bravo 实测。</li></ul>
+<p>Contradicted or uncertain:</p>
+<ul><li>“UnionPay 比 Visa 在所有中国场景更有优势”：不成立。官方信息显示 Visa/MC 通过 WeChat Pay/Alipay 已明显可用。</li><li>“医疗旅游能快速拉 10,000 张卡”：证据不足。适合 pilot，不适合第一波主预算。</li></ul>
+<h2 id="competitor-or-substitute-map">Competitor Or Substitute Map</h2>
+<div class="table-wrap"><table><thead><tr><th>Competitor / Substitute</th><th>Evidence</th><th>User Sentiment</th><th>Gap / Opportunity</th></tr></thead><tbody><tr><td>Pix</td><td>Brazil Reddit payment threads</td><td>巴西默认支付方式，低摩擦。</td><td>Via Bravo 不要和 Pix 打日常转账；要用 Pix funding + UnionPay spending 做组合。</td></tr><tr><td>Visa / Mastercard</td><td>Reddit travel threads + Beijing official payment page</td><td>仍是巴西用户默认国际卡；中国可用性改善。</td><td>Via Bravo 定位为 China-native backup 和 UnionPay benefits，不是全面替代。</td></tr><tr><td>Alipay / WeChat Pay</td><td>Reddit travel threads + China official guide</td><td>中国旅行核心工具，但外卡绑定、验证、手续费、失败风险让用户焦虑。</td><td>Via Bravo 作为第三条支付路径嵌入 checklist。</td></tr><tr><td>Nubank / Wise / international cards</td><td>r/viagens 讨论</td><td>出国常用，但限额、失败、汇率和中国兼容性会被担心。</td><td>Via Bravo 可做中国专项支付备份。</td></tr><tr><td>Elo</td><td>Brazil payment Reddit</td><td>常被拿来类比 UnionPay/JCB。</td><td>需要解释 Via Bravo 的差异是 China acceptance + Huawei NFC。</td></tr><tr><td>Quicko / Curve / Huawei Wallet workarounds</td><td>Huawei Reddit</td><td>可用性、地区限制、费用和支持不稳定。</td><td>Via Bravo 可用 Brazil-local Pix funding 和官方兼容表做差异。</td></tr></tbody></table></div>
+<h2 id="strategic-implications">Strategic Implications</h2>
+<ul><li>Product: 必须先把 Huawei NFC 和 China payment 的基础链路产品化。尤其是支持机型、POS/acquirer、credit/debit mode、Alipay/WeChat bind、ATM、China POS 实测。</li><li>GTM: 预算分为四条 acquisition lane：Huawei NFC 40%、China travel readiness 30%、Brazil-China business/importer 20%、medical/check-up pilot 10%。</li><li>Content: 最重要资产是葡语 <code>Kit de Pagamentos na China para Brasileiros</code>，其次是 <code>Huawei NFC First Payment Guide</code> 和 <code>Via Bravo China Benefit Tracker</code>。</li><li>Risk: 最大风险不是“没人知道 UnionPay”，而是用户开卡后首次使用失败。失败会直接伤害 referral 和社群信任。</li></ul>
+<h2 id="suggested-downstream-route">Suggested Downstream Route</h2>
+<ul><li>Route: <code>GTM Research</code> + <code>Product Validation</code></li><li>Why: 这轮 evidence 已经足够指导 campaign lane 和首轮实验，但还不足以直接确定预算规模和渠道 CPA。</li><li>Required approval before external action: 不写入 Feishu/Notion，不发 X/Reddit，不联系合作方，不投放广告，除非 Yuki 明确确认。</li></ul>
+<h2 id="validation-plan">Validation Plan</h2>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Test</th><th>Success signal</th><th>Confidence upgrade</th></tr></thead><tbody><tr><td>Huawei NFC 能否低 CAC 拉开卡？</td><td>10-20 个 Huawei creator/community post + referral code + POS compatibility form。</td><td>KYC、Pix top-up、first NFC attempt、first successful payment 高于泛广告。</td><td>High</td></tr><tr><td>China Payment Kit 能否转化旅行者？</td><td>SEO landing + travel agency QR + YouTube/TikTok Portuguese creator test。</td><td>Landing-to-KYC 转化、trip-date capture、pre-trip Pix top-up。</td><td>High</td></tr><tr><td>Via Bravo 中国实际使用链路是否稳定？</td><td>上海/北京实测 POS、ATM、Alipay、WeChat Pay、地铁、酒店、餐厅、药店、诊所。</td><td>核心场景可形成公开 checklist。</td><td>High</td></tr><tr><td>UnionPay offers 是否能成为开卡理由？</td><td>按 Via Bravo BIN/卡等级确认 U Rewards、metro、dining、IHG、MSH medical。</td><td>至少 3 个可确认适用 Brazil-issued Via Bravo cards 的权益。</td><td>Medium-High</td></tr><tr><td>B2B/importer 是否高质量？</td><td>Canton Fair / sourcing trip payment kit + import社群/商会/WhatsApp outbound。</td><td>开卡 CAC 可接受，top-up/transaction value 高于普通旅行 lane。</td><td>Medium</td></tr><tr><td>医疗/牙科/植发/体检能否转化？</td><td>5-10 个诊所/医疗旅行/代理合作 pilot。</td><td>有咨询、开卡、充值或预约转化。</td><td>Medium</td></tr></tbody></table></div>
+<h2 id="evidence-notes-and-uncertainty">Evidence Notes And Uncertainty</h2>
+<p>Source gaps:</p>
+<ul><li>Reddit API 全量不可用，本轮 Reddit 是公开检索面。</li><li>X/Hermes 可发现叙事，但 exact viaBravo 讨论少，不能作为主证据。</li><li>没有拿到 Via Bravo 内部开卡、KYC、充值、首刷、失败原因、渠道来源数据。</li></ul>
+<p>Assumptions:</p>
+<ul><li>Via Bravo 的产品边界按 Yuki 提供的信息处理：只允许巴西用户注册/开户，但消费可在全球银联受理场景使用，包括中国境内支持银联的场景。</li><li>10,000 张卡目标是新增 issued cards，但真正 campaign 应同时优化 activated cards。</li></ul>
+<p>Claims needing verification:</p>
+<ul><li>Brazil-issued Via Bravo card 的 BIN/卡等级是否适用各类 UnionPay China offers。</li><li>是否能稳定绑定 Alipay、WeChat Pay、Huawei Wallet/Health。</li><li>在中国 POS、ATM、metro、hotel、clinic 的实际成功率。</li><li>巴西本地 Stone/Rede/Cielo/Getnet/Bin/Mercado Pago 等 POS 成功率。</li></ul>
+<h2 id="source-links">Source Links</h2>
+<ul><li>Reddit evidence appendix: <code>reddit-unionpay-brazil-scan-2026-06-05.md</code></li><li>Via Bravo app landing: <a href="https://www.viabravo.com.br/pt-BR/app-landing/" target="_blank" rel="noopener noreferrer">https://www.viabravo.com.br/pt-BR/app-landing/</a></li><li>Via Bravo App Store: <a href="https://apps.apple.com/br/app/viabravo/id6747704646" target="_blank" rel="noopener noreferrer">https://apps.apple.com/br/app/viabravo/id6747704646</a></li><li>China State Council payment guide: <a href="https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html" target="_blank" rel="noopener noreferrer">https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html</a></li><li>PBOC Shanghai foreign visitor payment guide: <a href="https://www.pbc.gov.cn/en/3688006/5275451/5275454/2025080817505282613/index.html" target="_blank" rel="noopener noreferrer">https://www.pbc.gov.cn/en/3688006/5275451/5275454/2025080817505282613/index.html</a></li><li>Beijing inbound tourism payment facilitation: <a href="https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html" target="_blank" rel="noopener noreferrer">https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html</a></li><li>UnionPay China offers: <a href="https://www.unionpayintl.com/hk/promotion/en/promo_overseas_offers_gba.html" target="_blank" rel="noopener noreferrer">https://www.unionpayintl.com/hk/promotion/en/promo_overseas_offers_gba.html</a></li><li>UnionPay IHG China offer: <a href="https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/961933347521?type=1" target="_blank" rel="noopener noreferrer">https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/961933347521?type=1</a></li><li>UnionPay MSH China medical benefit: <a href="https://m.unionpayintl.com/cardholderServ/serviceCenter/merchant/1004737018464?type=1" target="_blank" rel="noopener noreferrer">https://m.unionpayintl.com/cardholderServ/serviceCenter/merchant/1004737018464?type=1</a></li><li>Brazil Ministry of Agriculture China export source: <a href="https://www.gov.br/agricultura/en/news/china-is-the-leading-destination-for-brazilian-exports" target="_blank" rel="noopener noreferrer">https://www.gov.br/agricultura/en/news/china-is-the-leading-destination-for-brazilian-exports</a></li><li>Brazil-China food security dialogue: <a href="https://www.gov.br/agricultura/en/news/brazil-china-dialogue-on-food-security-held-in-beijing" target="_blank" rel="noopener noreferrer">https://www.gov.br/agricultura/en/news/brazil-china-dialogue-on-food-security-held-in-beijing</a></li><li>X/Hermes read-only scan references: <a href="https://x.com/i/status/2045169906673385921" target="_blank" rel="noopener noreferrer">https://x.com/i/status/2045169906673385921</a>, <a href="https://x.com/RafaelFontana/status/1947494165161332925" target="_blank" rel="noopener noreferrer">https://x.com/RafaelFontana/status/1947494165161332925</a>, <a href="https://x.com/RafaelFontana/status/1948209773821968810" target="_blank" rel="noopener noreferrer">https://x.com/RafaelFontana/status/1948209773821968810</a></li></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    Generated from the local research brief in /Users/yiji/Documents/Consenso*Viabravo. This online page is not linked from the public site navigation or sitemap.
+  </footer>
+</body>
+</html>
