@@ -22,6 +22,7 @@
 | `founderip.html` | `https://yukiyuki.ai/founderip` | Founder IP hub |
 | `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
 | `founderip/foundercontentos.html` | `https://yukiyuki.ai/founderip/foundercontentos` | Founder Content OS |
+| `founderip/sourcetosignal.html` | `https://yukiyuki.ai/founderip/sourcetosignal` | Source to Signal 内容管线工作台 |
 | `sharing/0424aimoneychain.html` | `https://yukiyuki.ai/sharing/0424aimoneychain` | 4/24 分享：AI Money Chain |
 | `subscriptionrecovery/reddit.html` | `https://yukiyuki.ai/subscriptionrecovery/reddit` | Subscription Recovery Reddit 分析 |
 | `viabravo/unionpaybrazil20260605.html` | `https://yukiyuki.ai/viabravo/unionpaybrazil20260605` | Via Bravo + UnionPay Brazil research brief（隐藏 noindex 页面） |
@@ -118,6 +119,33 @@
 - 想删除或移动任何已存在的文件
 
 不要凭直觉操作。多问一次的成本远低于改坏一次的成本。
+
+---
+
+## Agent 协作约定(Codex / Claude 一起用)
+
+本仓库可能由多个 AI agent(Codex、Claude 等)协作。把**执行**交给 agent,把**判断与审查**留在闸门上。
+
+### 可以直接交给 agent 执行
+
+- 范围清楚、可验证、爆炸半径小的任务:加页面、改局部逻辑、写工具函数、按现有风格扩展。
+- 有明确验收标准(跑得起来 / 页面对了 / 测试过),结果可客观判断。
+
+### 必须先停下来问用户(不要盲自执行)
+
+- 架构决策:技术选型、目录结构、是否引入依赖或构建步骤。
+- 不可逆 / 高风险:动 `.github/workflows/` 部署脚本、删除或移动文件、改 Cloudflare / 线上配置、密钥、与钱相关的逻辑。
+- 跨文件的大改 / 重构;安全相关(认证、权限、用户数据)。
+
+(以上多数已在本文件「文件放置红线」「部署机制」「不确定时的默认行为」里列明,此处统一重申。)
+
+### 协作纪律
+
+- **改动一律走分支,不要直接 push 到 `main`**——`main` 一推送即触发线上部署。
+- **所有改动必须可 diff、可回滚**;让用户(或另一个 agent)过一遍 review 再合并。
+- **任务切小、附验收标准**:指令越像验收单,执行越可靠;越含糊越容易跑偏。
+- **生产 + 审查双层**:鼓励一个 agent 实现、另一个 agent 交叉审(self-review 易有盲点)。
+- 碰到本文件列出的任何红线,**先停下来问用户**,不要自行处理。
 
 ---
 
