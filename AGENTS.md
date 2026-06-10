@@ -18,6 +18,7 @@
 | `founderaicoach/capabilities.html` | `https://yukiyuki.ai/founderaicoach/capabilities` | Founder AI Coach 能力全景图 |
 | `founderaicoach/playbooks.html` | `https://yukiyuki.ai/founderaicoach/playbooks` | AI-native 团队 playbooks |
 | `founderaicoach/operatingreview.html` | `https://yukiyuki.ai/founderaicoach/operatingreview` | Founder Operating Review 本地 demo |
+| `ainative/organizationevolution.html` | `https://yukiyuki.ai/ainative/organizationevolution` | AI Native 组织进化论 |
 | `stagedistiller.html` | `https://yukiyuki.ai/stagedistiller` | Stage Distiller 阶段诊断（外部开源 skill 展示页） |
 | `founderip.html` | `https://yukiyuki.ai/founderip` | Founder IP hub |
 | `founderip/a16zguide.html` | `https://yukiyuki.ai/founderip/a16zguide` | a16z 创始人指南 |
