@@ -63,7 +63,6 @@ temp/
 .claude.json
 AGENTS.*
 !AGENTS.md
-CLAUDE.md
 
 # ===== logs =====
 logs/
